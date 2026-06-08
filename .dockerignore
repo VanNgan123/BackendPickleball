@@ -1,0 +1,43 @@
+# Dependencies (will be installed inside container)
+node_modules
+
+# Environment files (secrets should be injected at runtime)
+.env
+.env.local
+.env.test
+.env.example
+
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+
+# Uploads (runtime data, not part of image)
+uploads/
+
+# Tests (not needed in production)
+test/
+__tests__/
+*.test.js
+jest.config.js
+.babelrc
+
+# Documentation
+README.md
+*.md
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Coverage
+coverage/
+.nyc_output/
