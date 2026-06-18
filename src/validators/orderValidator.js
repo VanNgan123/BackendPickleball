@@ -33,7 +33,6 @@ const orderItemSchema = Joi.object({
         "number.min": "Số lượng phải ít nhất là 1",
         "any.required": "Số lượng là bắt buộc",
     }),
-    price: Joi.number().min(0).optional(),
 });
 
 // Schema tạo đơn hàng

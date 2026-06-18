@@ -50,6 +50,11 @@ const orderSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+    paymentExpiresAt: {
+      type: Date,
+      default: null,
+      index: true,
+    },
     stockReserved: {
       type: Boolean,
       default: false,

@@ -171,6 +171,28 @@ const deleteOrder = async (req, res) => {
   }
 };
 
+/**
+ * User tự hủy đơn hàng Pending
+ */
+const cancelMyOrder = async (req, res) => {
+  try {
+    const order = await orderService.cancelOrderByUser(
+      req.params.id,
+      req.user.id
+    );
+    res.json({
+      status: "OK",
+      message: "Đã hủy đơn hàng thành công",
+      data: order,
+    });
+  } catch (error) {
+    res.status(400).json({
+      status: "ERR",
+      message: error.message,
+    });
+  }
+};
+
 module.exports = {
   createOrder,
   getAllOrders,
@@ -180,4 +202,5 @@ module.exports = {
   updateOrderStatus,
   deleteOrder,
   createOrderFromCart,
+  cancelMyOrder,
 };
