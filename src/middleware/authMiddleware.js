@@ -46,12 +46,12 @@ const authMiddleware = async (req, res, next) => {
 };
 
 const Admin = (req, res, next) => {
-  if (req.user && req.user.role === "admin") {
+  if (req.user && (req.user.role === "admin" || req.user.role === "manager")) {
     next();
   } else {
     res.status(403).json({
       status: "ERR",
-      message: "Chỉ Admin mới thực hiện được",
+      message: "Chỉ Admin hoặc Manager mới thực hiện được",
     });
   }
 };

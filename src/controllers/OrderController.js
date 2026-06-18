@@ -28,11 +28,12 @@ const createOrder = async (req, res) => {
 const createOrderFromCart = async (req, res) => {
   try {
     const userId = req.user.id;
-    const { shippingAddress, paymentMethod } = req.body;
+    const { shippingAddress, paymentMethod, couponCode } = req.body;
     const order = await orderService.createOrderFromCart(
       userId,
       shippingAddress,
       paymentMethod,
+      couponCode
     );
     res.status(201).json({
       status: "OK",
@@ -41,6 +42,35 @@ const createOrderFromCart = async (req, res) => {
     });
   } catch (error) {
     res.status(400).json({
+      status: "ERR",
+      message: error.message,
+    });
+  }
+};
+
+/**
+ * Lấy chi tiết đơn hàng theo ID
+ */
+const getOrderById = async (req, res) => {
+  try {
+    const order = await orderService.getOrderById(req.params.id);
+    // Kiểm tra quyền: admin, manager hoặc chính chủ sở hữu đơn hàng
+    if (
+      req.user.role !== "admin" &&
+      req.user.role !== "manager" &&
+      req.user.id !== order.userId._id.toString()
+    ) {
+      return res.status(403).json({
+        status: "ERR",
+        message: "Bạn không có quyền truy cập đơn hàng này.",
+      });
+    }
+    res.json({
+      status: "OK",
+      data: order,
+    });
+  } catch (error) {
+    res.status(404).json({
       status: "ERR",
       message: error.message,
     });
@@ -145,6 +175,7 @@ module.exports = {
   createOrder,
   getAllOrders,
   getOrdersByUser,
+  getOrderById,
   getMyOrders,
   updateOrderStatus,
   deleteOrder,

@@ -103,8 +103,9 @@ const validateCoupon = async (code, orderAmount, productIds = [], categoryIds = 
 
   // Kiểm tra sản phẩm/danh mục áp dụng
   if (coupon.applicableProducts.length > 0) {
+    const applicableProductStrings = coupon.applicableProducts.map((p) => p.toString());
     const isApplicable = productIds.some((id) =>
-      coupon.applicableProducts.includes(id)
+      applicableProductStrings.includes(id.toString())
     );
     if (!isApplicable) {
       throw new Error("Coupon này không áp dụng cho sản phẩm trong đơn hàng");
@@ -112,8 +113,9 @@ const validateCoupon = async (code, orderAmount, productIds = [], categoryIds = 
   }
 
   if (coupon.applicableCategories.length > 0) {
+    const applicableCategoryStrings = coupon.applicableCategories.map((c) => c.toString());
     const isApplicable = categoryIds.some((id) =>
-      coupon.applicableCategories.includes(id)
+      applicableCategoryStrings.includes(id.toString())
     );
     if (!isApplicable) {
       throw new Error("Coupon này không áp dụng cho danh mục trong đơn hàng");
@@ -124,8 +126,8 @@ const validateCoupon = async (code, orderAmount, productIds = [], categoryIds = 
 };
 
 // Tính giảm giá
-const calculateDiscount = async (code, orderAmount) => {
-  const coupon = await validateCoupon(code, orderAmount);
+const calculateDiscount = async (code, orderAmount, productIds = [], categoryIds = []) => {
+  const coupon = await validateCoupon(code, orderAmount, productIds, categoryIds);
 
   let discount = 0;
   if (coupon.discountType === "percentage") {

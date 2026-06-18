@@ -46,12 +46,13 @@ const createOrderSchema = Joi.object({
         "any.required": "Địa chỉ giao hàng là bắt buộc",
     }),
     paymentMethod: Joi.string()
-        .valid("COD", "CreditCard", "Momo", "BankTransfer")
+        .valid("COD", "VNPay", "Momo", "BankTransfer")
         .default("COD")
         .messages({
             "any.only":
-                "Phương thức thanh toán phải là COD, CreditCard, Momo hoặc BankTransfer",
+                "Phương thức thanh toán phải là COD, VNPay, Momo hoặc BankTransfer",
         }),
+    couponCode: Joi.string().allow(null, "").optional(),
 });
 
 // Schema tạo đơn hàng từ giỏ hàng
@@ -60,8 +61,9 @@ const createOrderFromCartSchema = Joi.object({
         "any.required": "Địa chỉ giao hàng là bắt buộc",
     }),
     paymentMethod: Joi.string()
-        .valid("COD", "CreditCard", "Momo", "BankTransfer")
+        .valid("COD", "VNPay", "Momo", "BankTransfer")
         .default("COD"),
+    couponCode: Joi.string().allow(null, "").optional(),
 });
 
 // Schema cập nhật trạng thái đơn hàng

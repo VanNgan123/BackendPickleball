@@ -28,8 +28,51 @@ const orderSchema = new mongoose.Schema(
     },
     paymentMethod: {
       type: String,
-      enum: ["COD", "CreditCard", "Momo", "BankTransfer"],
+      enum: ["COD", "VNPay", "Momo", "BankTransfer"],
       default: "COD",
+    },
+    paymentStatus: {
+      type: String,
+      enum: ["Unpaid", "Paid", "Failed", "Refunded"],
+      default: "Unpaid",
+    },
+    paymentInfo: {
+      provider: String,
+      transactionId: String,
+      bankCode: String,
+      cardType: String,
+      responseCode: String,
+      transactionStatus: String,
+      payDate: String,
+      rawData: Object,
+    },
+    paidAt: {
+      type: Date,
+      default: null,
+    },
+    stockReserved: {
+      type: Boolean,
+      default: false,
+    },
+    subtotal: {
+      type: Number,
+      default: 0,
+    },
+    shippingFee: {
+      type: Number,
+      default: 0,
+    },
+    couponCode: {
+      type: String,
+      default: null,
+    },
+    discountAmount: {
+      type: Number,
+      default: 0,
+    },
+    couponIncremented: {
+      type: Boolean,
+      default: false,
     },
     total: { type: Number, required: true },
     status: {

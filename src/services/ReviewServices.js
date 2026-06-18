@@ -89,7 +89,7 @@ const deleteReview = async (reviewId) => {
 // Tính rating trung bình của sản phẩm
 const getProductRating = async (productId) => {
   const result = await Review.aggregate([
-    { $match: { productId: require("mongoose").Types.ObjectId(productId), status: "approved" } },
+    { $match: { productId: new (require("mongoose").Types.ObjectId)(productId), status: "approved" } },
     {
       $group: {
         _id: "$productId",
