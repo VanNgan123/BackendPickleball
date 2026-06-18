@@ -14,6 +14,19 @@ const createReview = async (productId, userId, rating, comment, images = []) => 
   const product = await Product.findById(productId);
   if (!product) throw new Error("Sản phẩm không tồn tại");
 
+  const Order = require("../models/Order");
+  const completedOrder = await Order.exists({
+    userId,
+    status: "Completed",
+    "items.productId": productId,
+  });
+
+  if (!completedOrder) {
+    throw new Error(
+      "Bạn chỉ được đánh giá sản phẩm đã mua và nhận hàng thành công"
+    );
+  }
+
   // Kiểm tra user đã đánh giá sản phẩm này chưa
   const existingReview = await Review.findOne({ productId, userId });
   if (existingReview) {
@@ -35,7 +48,8 @@ const createReview = async (productId, userId, rating, comment, images = []) => 
 const getProductReviews = async (productId, status = "approved") => {
   const reviews = await Review.find({ productId, status })
     .populate("userId", "name email")
-    .sort({ createdAt: -1 });
+    .sort({ createdAt: -1 })
+    .lean();
   return reviews;
 };
 
@@ -44,7 +58,8 @@ const getAllReviews = async (filter = {}) => {
   const reviews = await Review.find(filter)
     .populate("productId", "name")
     .populate("userId", "name email")
-    .sort({ createdAt: -1 });
+    .sort({ createdAt: -1 })
+    .lean();
   return reviews;
 };
 

@@ -44,5 +44,8 @@ const reviewSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+reviewSchema.index({ userId: 1, productId: 1 }, { unique: true });
+reviewSchema.index({ productId: 1, status: 1 });
+
 const Review = mongoose.model("Review", reviewSchema);
 module.exports = Review;
