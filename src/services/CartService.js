@@ -25,11 +25,11 @@ const addToCart = async (userId, productId, qty = 1) => {
     await cart.save();
   }
 
-  return await cart.populate("items.productId", "name price salePrice image stock");
+  return await cart.populate("items.productId", "name price salePrice image stock categories");
 };
 
 const getCartByUser = async (userId) => {
-  const cart = await Cart.findOne({ userId }).populate("items.productId", "name price salePrice image stock");
+  const cart = await Cart.findOne({ userId }).populate("items.productId", "name price salePrice image stock categories");
   return cart || { userId, items: [] };
 };
 
@@ -51,7 +51,7 @@ const updateCartItem = async (userId, productId, qty) => {
   }
 
   await cart.save();
-  return await cart.populate("items.productId", "name price salePrice image stock");
+  return await cart.populate("items.productId", "name price salePrice image stock categories");
 };
 
 const removeFromCart = async (userId, productId) => {
@@ -63,7 +63,7 @@ const removeFromCart = async (userId, productId) => {
   );
 
   await cart.save();
-  return await cart.populate("items.productId", "name price salePrice image stock");
+  return await cart.populate("items.productId", "name price salePrice image stock categories");
 };
 
 const clearCart = async (userId) => {

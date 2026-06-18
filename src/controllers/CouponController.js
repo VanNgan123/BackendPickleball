@@ -116,9 +116,14 @@ const validateCoupon = async (req, res) => {
 // Tính giảm giá
 const calculateDiscount = async (req, res) => {
   try {
-    const { code, orderAmount } = req.body;
+    const { code, orderAmount, productIds, categoryIds } = req.body;
 
-    const discount = await CouponService.calculateDiscount(code, orderAmount);
+    const discount = await CouponService.calculateDiscount(
+      code,
+      orderAmount,
+      productIds || [],
+      categoryIds || []
+    );
 
     res.json({
       status: "OK",

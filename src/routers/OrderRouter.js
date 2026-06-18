@@ -28,6 +28,13 @@ router.post(
 router.get("/my-orders", authMiddleware, orderController.getMyOrders);
 
 router.get(
+    "/:id",
+    authMiddleware,
+    validateParams(mongoIdSchema),
+    orderController.getOrderById
+);
+
+router.get(
     "/user/:userId",
     authMiddleware,
     Admin,
