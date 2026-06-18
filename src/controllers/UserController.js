@@ -1,6 +1,16 @@
 const UserService = require("../services/UserServices");
 const { getImageUrl } = require("../middleware/uploadMiddleware");
 
+const isProduction = process.env.NODE_ENV === "production";
+
+const refreshCookieOptions = {
+  httpOnly: true,
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+  path: "/api/users",
+};
+
 /**
  * Đăng ký user mới
  */
@@ -23,8 +33,19 @@ const createUser = async (req, res) => {
 const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
-    const response = await UserService.loginUser(email, password);
-    return res.status(200).json(response);
+    const response = await UserService.loginUser(email, password, {
+      userAgent: req.get("user-agent"),
+      ipAddress: req.ip,
+    });
+
+    res.cookie("refreshToken", response.refreshToken, refreshCookieOptions);
+
+    return res.status(200).json({
+      status: response.status,
+      message: response.message,
+      accessToken: response.accessToken,
+      user: response.user,
+    });
   } catch (error) {
     return res.status(401).json({
       status: "ERR",
@@ -38,9 +59,18 @@ const loginUser = async (req, res) => {
  */
 const refreshToken = async (req, res) => {
   try {
-    const { refreshToken } = req.body;
-    const response = await UserService.refreshAccessToken(refreshToken);
-    return res.status(200).json(response);
+    const token = req.cookies.refreshToken;
+    const response = await UserService.refreshAccessToken(token, {
+      userAgent: req.get("user-agent"),
+      ipAddress: req.ip,
+    });
+
+    res.cookie("refreshToken", response.refreshToken, refreshCookieOptions);
+
+    return res.status(200).json({
+      status: "OK",
+      accessToken: response.accessToken,
+    });
   } catch (error) {
     return res.status(401).json({
       status: "ERR",
@@ -114,6 +144,103 @@ const updateProfile = async (req, res) => {
   }
 };
 
+/**
+ * Đổi mật khẩu
+ */
+const changePassword = async (req, res) => {
+  try {
+    const { oldPassword, newPassword } = req.body;
+    const response = await UserService.changePassword(req.user.id, oldPassword, newPassword);
+    return res.status(200).json({
+      status: "OK",
+      ...response,
+    });
+  } catch (error) {
+    return res.status(400).json({
+      status: "ERR",
+      message: error.message || error,
+    });
+  }
+};
+
+/**
+ * Lấy tất cả user (Admin)
+ */
+const getAllUsers = async (req, res) => {
+  try {
+    const users = await UserService.getAllUsers();
+    return res.status(200).json({
+      status: "OK",
+      data: users,
+    });
+  } catch (error) {
+    return res.status(400).json({
+      status: "ERR",
+      message: error.message || error,
+    });
+  }
+};
+
+/**
+ * Toggle active status (Admin)
+ */
+const toggleUserActive = async (req, res) => {
+  try {
+    const user = await UserService.toggleUserActive(req.params.id);
+    return res.status(200).json({
+      status: "OK",
+      message: "Cập nhật trạng thái hoạt động thành công",
+      data: user,
+    });
+  } catch (error) {
+    return res.status(400).json({
+      status: "ERR",
+      message: error.message || error,
+    });
+  }
+};
+
+/**
+ * Update role status (Admin)
+ */
+const updateUserRole = async (req, res) => {
+  try {
+    const { role } = req.body;
+    const user = await UserService.updateUserRole(req.params.id, role);
+    return res.status(200).json({
+      status: "OK",
+      message: "Cập nhật vai trò thành công",
+      data: user,
+    });
+  } catch (error) {
+    return res.status(400).json({
+      status: "ERR",
+      message: error.message || error,
+    });
+  }
+};
+
+/**
+ * Đăng xuất
+ */
+const logoutUser = async (req, res) => {
+  try {
+    await UserService.logoutUser(req.cookies.refreshToken);
+
+    res.clearCookie("refreshToken", refreshCookieOptions);
+
+    return res.status(200).json({
+      status: "OK",
+      message: "Đăng xuất thành công",
+    });
+  } catch (error) {
+    return res.status(400).json({
+      status: "ERR",
+      message: error.message || error,
+    });
+  }
+};
+
 module.exports = {
   createUser,
   loginUser,
@@ -121,4 +248,9 @@ module.exports = {
   getProfile,
   updateAvatar,
   updateProfile,
+  changePassword,
+  getAllUsers,
+  toggleUserActive,
+  updateUserRole,
+  logoutUser,
 };
