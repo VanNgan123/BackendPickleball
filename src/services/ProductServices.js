@@ -2,6 +2,7 @@ const slugify = require("slugify");
 const Product = require("../models/Product");
 const Category = require("../models/Category");
 const { deleteImageFile, getImageUrls } = require("../middleware/uploadMiddleware");
+const logger = require("../config/logger");
 
 const parseCategories = (categories) => {
   if (!categories) return [];
@@ -98,7 +99,7 @@ const getAllProduct = async (query = {}) => {
 
     // limit=0 nghĩa là lấy tất cả (dùng cho Admin)
     if (limitNumber <= 0) {
-      const products = await Product.find().populate("categories", "name slug");
+      const products = await Product.find().populate("categories", "name slug").lean();
       return {
         products,
         pagination: {
@@ -117,7 +118,8 @@ const getAllProduct = async (query = {}) => {
         .populate("categories", "name slug")
         .sort({ createdAt: -1 })
         .skip(skip)
-        .limit(limitNumber),
+        .limit(limitNumber)
+        .lean(),
       Product.countDocuments(),
     ]);
 
@@ -131,7 +133,7 @@ const getAllProduct = async (query = {}) => {
       },
     };
   } catch (error) {
-    console.log("🚀 ~ getAllProducts ~ error:", error.message);
+    logger.error({ err: error }, "Failed to get all products");
     throw error;
   }
 };
@@ -209,7 +211,8 @@ const searchAndFilterProducts = async (filters = {}) => {
       .populate("categories", "name slug")
       .sort(sortOptions)
       .skip(skip)
-      .limit(limitNumber);
+      .limit(limitNumber)
+      .lean();
 
     // Tính tổng số sản phẩm
     const total = await Product.countDocuments(query);
@@ -224,7 +227,7 @@ const searchAndFilterProducts = async (filters = {}) => {
       },
     };
   } catch (error) {
-    console.log("🚀 ~ searchAndFilterProducts ~ error:", error.message);
+    logger.error({ err: error }, "Failed to search and filter products");
     throw error;
   }
 };
@@ -234,10 +237,10 @@ const getProductById = async (id) => {
     const product = await Product.findById(id).populate(
       "categories",
       "name slug"
-    );
+    ).lean();
     return product;
   } catch (error) {
-    console.log("🚀 ~ getProductById ~ error:", error.message);
+    logger.error({ err: error }, "Failed to get product by id");
     throw error;
   }
 };
