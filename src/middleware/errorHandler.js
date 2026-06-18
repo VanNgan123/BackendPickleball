@@ -10,12 +10,10 @@ const errorHandler = (err, req, res, next) => {
     ? "Invalid JSON payload"
     : err.message || "Lỗi server nội bộ";
 
-  console.error("🚀 ~ Error:", {
-    message,
-    status,
-    path: req.path,
-    method: req.method,
-  });
+  req.log?.error(
+    { err, status, path: req.path, method: req.method },
+    "Request failed"
+  );
 
   res.status(status).json({
     status: "ERR",

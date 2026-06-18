@@ -3,7 +3,7 @@ const router = express.Router();
 const productController = require("../controllers/ProductController");
 const { authMiddleware, Admin } = require("../middleware/authMiddleware");
 const { validateBody, validateParams } = require("../middleware/validateMiddleware");
-const { uploadProductImages, handleMulterError } = require("../middleware/uploadMiddleware");
+const { uploadProductImages, handleMulterError, processUploadedImages } = require("../middleware/uploadMiddleware");
 const {
   createProductSchema,
   updateProductSchema,
@@ -24,6 +24,7 @@ router.post(
   authMiddleware,
   Admin,
   uploadProductImages,
+  processUploadedImages,
   handleMulterError,
   validateBody(createProductSchema),
   productController.createProduct
@@ -34,6 +35,7 @@ router.put(
   authMiddleware,
   Admin,
   uploadProductImages,
+  processUploadedImages,
   handleMulterError,
   validateBody(updateProductSchema),
   validateParams(mongoIdSchema),

@@ -75,7 +75,7 @@ const getCouponByCode = async (code) => {
 };
 
 // Xác thực và áp dụng coupon
-const validateCoupon = async (code, orderAmount, productIds = [], categoryIds = []) => {
+const validateCoupon = async (code, orderAmount, productIds = [], categoryIds = [], userId = null) => {
   const coupon = await Coupon.findOne({
     code: code.toUpperCase(),
     isActive: true,
@@ -89,9 +89,14 @@ const validateCoupon = async (code, orderAmount, productIds = [], categoryIds = 
     throw new Error("Mã coupon hết hạn");
   }
 
-  // Kiểm tra giới hạn sử dụng
+  // Kiểm tra giới hạn sử dụng toàn cục
   if (coupon.usageLimit && coupon.usedCount >= coupon.usageLimit) {
     throw new Error("Mã coupon đã hết lượt sử dụng");
+  }
+
+  // Kiểm tra giới hạn sử dụng per-user
+  if (userId && coupon.usedBy && coupon.usedBy.map((id) => id.toString()).includes(userId.toString())) {
+    throw new Error("Bạn đã sử dụng mã coupon này rồi");
   }
 
   // Kiểm tra giá tối thiểu
@@ -126,8 +131,8 @@ const validateCoupon = async (code, orderAmount, productIds = [], categoryIds = 
 };
 
 // Tính giảm giá
-const calculateDiscount = async (code, orderAmount, productIds = [], categoryIds = []) => {
-  const coupon = await validateCoupon(code, orderAmount, productIds, categoryIds);
+const calculateDiscount = async (code, orderAmount, productIds = [], categoryIds = [], userId = null) => {
+  const coupon = await validateCoupon(code, orderAmount, productIds, categoryIds, userId);
 
   let discount = 0;
   if (coupon.discountType === "percentage") {
@@ -149,13 +154,49 @@ const calculateDiscount = async (code, orderAmount, productIds = [], categoryIds
   };
 };
 
-// Tăng lượt sử dụng coupon
-const incrementCouponUsage = async (code) => {
-  const coupon = await Coupon.findOneAndUpdate(
-    { code: code.toUpperCase() },
-    { $inc: { usedCount: 1 } },
-    { new: true }
+// Claim lượt sử dụng coupon (atomic)
+const claimCouponUsage = async (code, userId, session = null) => {
+  const now = new Date();
+
+  const query = Coupon.findOneAndUpdate(
+    {
+      code: String(code).trim().toUpperCase(),
+      isActive: true,
+      validFrom: { $lte: now },
+      validTo: { $gte: now },
+      usedBy: { $ne: userId },
+
+      $or: [
+        { usageLimit: null },
+        { usageLimit: { $exists: false } },
+        {
+          $expr: {
+            $lt: ["$usedCount", "$usageLimit"],
+          },
+        },
+      ],
+    },
+    {
+      $inc: {
+        usedCount: 1,
+      },
+      $addToSet: {
+        usedBy: userId,
+      },
+    },
+    {
+      new: true,
+      session,
+    }
   );
+
+  const coupon = await query;
+
+  if (!coupon) {
+    throw new Error(
+      "Coupon đã hết lượt, hết hạn hoặc bạn đã sử dụng"
+    );
+  }
 
   return coupon;
 };
@@ -169,5 +210,5 @@ module.exports = {
   deleteCoupon,
   validateCoupon,
   calculateDiscount,
-  incrementCouponUsage,
+  claimCouponUsage,
 };

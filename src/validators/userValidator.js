@@ -40,16 +40,22 @@ const loginSchema = Joi.object({
     }),
 });
 
-// Schema refresh token
-const refreshTokenSchema = Joi.object({
-    refreshToken: Joi.string().required().messages({
-        "string.empty": "Refresh token không được để trống",
-        "any.required": "Refresh token là bắt buộc",
+// Schema đổi mật khẩu
+const changePasswordSchema = Joi.object({
+    oldPassword: Joi.string().required().messages({
+        "string.empty": "Mật khẩu cũ không được để trống",
+        "any.required": "Mật khẩu cũ là bắt buộc",
+    }),
+    newPassword: Joi.string().min(6).max(128).required().messages({
+        "string.empty": "Mật khẩu mới không được để trống",
+        "string.min": "Mật khẩu mới phải có ít nhất 6 ký tự",
+        "string.max": "Mật khẩu mới không được vượt quá 128 ký tự",
+        "any.required": "Mật khẩu mới là bắt buộc",
     }),
 });
 
 module.exports = {
     registerSchema,
     loginSchema,
-    refreshTokenSchema,
+    changePasswordSchema,
 };

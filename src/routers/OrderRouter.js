@@ -27,6 +27,13 @@ router.post(
 
 router.get("/my-orders", authMiddleware, orderController.getMyOrders);
 
+router.put(
+    "/my-orders/:id/cancel",
+    authMiddleware,
+    validateParams(mongoIdSchema),
+    orderController.cancelMyOrder
+);
+
 router.get(
     "/:id",
     authMiddleware,

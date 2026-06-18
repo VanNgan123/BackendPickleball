@@ -1,4 +1,6 @@
+const mongoose = require("mongoose");
 const Order = require("../models/Order");
+const PaymentAttempt = require("../models/PaymentAttempt");
 const VNPayService = require("../services/VNPayService");
 const OrderService = require("../services/OrderServices");
 
@@ -47,8 +49,23 @@ const createVNPayUrl = async (req, res) => {
       });
     }
 
+    const attemptId = new mongoose.Types.ObjectId();
+
+    const paymentAttempt = await PaymentAttempt.create({
+      _id: attemptId,
+      orderId: order._id,
+      userId: order.userId,
+      provider: "VNPay",
+      txnRef: attemptId.toString(),
+      amount: order.total,
+      status: "Pending",
+      expiresAt: new Date(Date.now() + 15 * 60 * 1000),
+    });
+
     const paymentUrl = VNPayService.createPaymentUrl({
-      order,
+      txnRef: paymentAttempt.txnRef,
+      amount: paymentAttempt.amount,
+      orderInfo: `Thanh toan don hang ${order._id}`,
       ipAddr: getIpAddress(req),
     });
 
@@ -68,16 +85,24 @@ const createVNPayUrl = async (req, res) => {
  * VNPay Return URL — Browser redirect callback
  * CHỈ verify signature và redirect về frontend hiển thị kết quả.
  * KHÔNG ghi trạng thái đơn hàng — để IPN (server-to-server) xử lý.
- * Lý do: Return URL phụ thuộc trình duyệt user (có thể đóng tab, mạng chậm),
- * không đáng tin cậy để làm nguồn xác thực thanh toán.
  */
 const vnpayReturn = async (req, res) => {
   const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
 
   try {
     const isValidSignature = VNPayService.verifyVNPaySignature(req.query);
-    const orderId = req.query.vnp_TxnRef;
+    const txnRef = req.query.vnp_TxnRef;
     const responseCode = req.query.vnp_ResponseCode;
+
+    const paymentAttempt = await PaymentAttempt.findOne({ txnRef });
+
+    if (!paymentAttempt) {
+      return res.redirect(
+        `${clientUrl}/payment-result?status=failed&reason=attempt_not_found`
+      );
+    }
+
+    const orderId = paymentAttempt.orderId.toString();
 
     if (!isValidSignature) {
       return res.redirect(
@@ -104,10 +129,6 @@ const vnpayReturn = async (req, res) => {
 /**
  * VNPay IPN — Server-to-server callback (nguồn tin cậy duy nhất)
  * Đây là nơi DUY NHẤT ghi trạng thái đơn hàng khi thanh toán VNPay.
- * - Verify chữ ký
- * - So sánh số tiền VNPay trả về với order.total (server-calculated)
- * - Dùng atomic update trong markOrderAsPaid để tránh race condition
- * - Khi giao dịch thất bại, cũng dùng atomic update để tránh ghi đè
  */
 const vnpayIpn = async (req, res) => {
   try {
@@ -120,11 +141,20 @@ const vnpayIpn = async (req, res) => {
       });
     }
 
-    const orderId = req.query.vnp_TxnRef;
+    const txnRef = req.query.vnp_TxnRef;
     const responseCode = req.query.vnp_ResponseCode;
     const transactionStatus = req.query.vnp_TransactionStatus;
 
-    const order = await Order.findById(orderId);
+    const paymentAttempt = await PaymentAttempt.findOne({ txnRef });
+
+    if (!paymentAttempt) {
+      return res.json({
+        RspCode: "01",
+        Message: "Payment attempt not found",
+      });
+    }
+
+    const order = await Order.findById(paymentAttempt.orderId);
 
     if (!order) {
       return res.json({
@@ -136,24 +166,24 @@ const vnpayIpn = async (req, res) => {
     // So sánh số tiền VNPay trả về với total do server tính
     const amountFromVNPay = Number(req.query.vnp_Amount) / 100;
 
-    if (amountFromVNPay !== order.total) {
+    if (amountFromVNPay !== paymentAttempt.amount || amountFromVNPay !== order.total) {
       return res.json({
         RspCode: "04",
         Message: "Invalid amount",
       });
     }
 
-    // Đã xử lý rồi → trả về thành công (idempotent)
-    if (order.paymentStatus === "Paid") {
+    // Đã xử lý rồi (order hoặc attempt đã Paid) → trả về thành công (idempotent)
+    if (order.paymentStatus === "Paid" || paymentAttempt.status === "Paid") {
       return res.json({
         RspCode: "02",
-        Message: "Order already confirmed",
+        Message: "Order or payment already confirmed",
       });
     }
 
     if (responseCode === "00" && transactionStatus === "00") {
       // Giao dịch thành công — atomic update qua markOrderAsPaid
-      await OrderService.markOrderAsPaid(orderId, {
+      await OrderService.markOrderAsPaid(order._id, {
         provider: "VNPay",
         transactionId: req.query.vnp_TransactionNo,
         bankCode: req.query.vnp_BankCode,
@@ -164,24 +194,38 @@ const vnpayIpn = async (req, res) => {
         rawData: req.query,
       });
 
+      // Cập nhật PaymentAttempt
+      await PaymentAttempt.findOneAndUpdate(
+        { _id: paymentAttempt._id, status: "Pending" },
+        {
+          $set: {
+            status: "Paid",
+            transactionNo: req.query.vnp_TransactionNo,
+            responseCode,
+            transactionStatus,
+            bankCode: req.query.vnp_BankCode,
+            cardType: req.query.vnp_CardType,
+            rawData: req.query,
+            paidAt: new Date(),
+          },
+        }
+      );
+
       return res.json({
         RspCode: "00",
         Message: "Confirm Success",
       });
     }
 
-    // Giao dịch thất bại — atomic update để tránh ghi đè nếu đã Paid
-    await Order.findOneAndUpdate(
-      { _id: orderId, paymentStatus: "Unpaid" },
+    // Giao dịch thất bại — chỉ cập nhật trạng thái của PaymentAttempt, không hủy đơn (để có thể thanh toán lại)
+    await PaymentAttempt.findOneAndUpdate(
+      { _id: paymentAttempt._id, status: "Pending" },
       {
         $set: {
-          paymentStatus: "Failed",
-          paymentInfo: {
-            provider: "VNPay",
-            responseCode,
-            transactionStatus,
-            rawData: req.query,
-          },
+          status: "Failed",
+          responseCode,
+          transactionStatus,
+          rawData: req.query,
         },
       }
     );

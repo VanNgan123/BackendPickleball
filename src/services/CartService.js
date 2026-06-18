@@ -66,9 +66,39 @@ const removeFromCart = async (userId, productId) => {
   return await cart.populate("items.productId", "name price salePrice image stock categories");
 };
 
-const clearCart = async (userId) => {
-  const cart = await Cart.findOneAndDelete({ userId });
+const clearCart = async (userId, session = null) => {
+  const opts = session ? { session } : {};
+  const cart = await Cart.findOneAndDelete({ userId }, opts);
   return cart;
+};
+
+const removeItemsFromCart = async (userId, productIds = [], session = null) => {
+  if (!Array.isArray(productIds) || productIds.length === 0) {
+    return getCartByUser(userId);
+  }
+
+  const opts = session ? { new: true, session } : { new: true };
+
+  const cart = await Cart.findOneAndUpdate(
+    { userId },
+    {
+      $pull: {
+        items: {
+          productId: { $in: productIds },
+        },
+      },
+    },
+    opts
+  );
+
+  if (!cart) {
+    return { userId, items: [] };
+  }
+
+  return cart.populate(
+    "items.productId",
+    "name price salePrice image stock categories"
+  );
 };
 
 module.exports = {
@@ -77,4 +107,5 @@ module.exports = {
   updateCartItem,
   removeFromCart,
   clearCart,
+  removeItemsFromCart,
 };

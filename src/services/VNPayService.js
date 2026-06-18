@@ -19,20 +19,25 @@ const sortObject = (obj) => {
 
 const getEnv = (key) => (process.env[key] || "").trim();
 
-const formatDate = (date) => {
-  const pad = (n) => String(n).padStart(2, "0");
+const formatDateGMT7 = (date = new Date()) => {
+  const vietnamDate = new Date(
+    date.getTime() + 7 * 60 * 60 * 1000
+  );
+
+  const pad = (value) =>
+    String(value).padStart(2, "0");
 
   return (
-    date.getFullYear().toString() +
-    pad(date.getMonth() + 1) +
-    pad(date.getDate()) +
-    pad(date.getHours()) +
-    pad(date.getMinutes()) +
-    pad(date.getSeconds())
+    vietnamDate.getUTCFullYear().toString() +
+    pad(vietnamDate.getUTCMonth() + 1) +
+    pad(vietnamDate.getUTCDate()) +
+    pad(vietnamDate.getUTCHours()) +
+    pad(vietnamDate.getUTCMinutes()) +
+    pad(vietnamDate.getUTCSeconds())
   );
 };
 
-const createPaymentUrl = ({ order, ipAddr }) => {
+const createPaymentUrl = ({ txnRef, amount, orderInfo, ipAddr }) => {
   const tmnCode = getEnv("VNPAY_TMN_CODE");
   const secretKey = getEnv("VNPAY_HASH_SECRET");
   const vnpUrl = getEnv("VNPAY_URL");
@@ -43,10 +48,13 @@ const createPaymentUrl = ({ order, ipAddr }) => {
   }
 
   const now = new Date();
-  const createDate = formatDate(now);
+  const createDate = formatDateGMT7(now);
 
-  const expireDate = new Date(now.getTime() + 15 * 60 * 1000);
-  const vnpExpireDate = formatDate(expireDate);
+  const expireDate = new Date(
+    now.getTime() + 15 * 60 * 1000
+  );
+
+  const vnpExpireDate = formatDateGMT7(expireDate);
 
   let vnpParams = {
     vnp_Version: "2.1.0",
@@ -54,10 +62,10 @@ const createPaymentUrl = ({ order, ipAddr }) => {
     vnp_TmnCode: tmnCode,
     vnp_Locale: "vn",
     vnp_CurrCode: "VND",
-    vnp_TxnRef: order._id.toString(),
-    vnp_OrderInfo: `Thanh toan don hang ${order._id}`,
+    vnp_TxnRef: txnRef,
+    vnp_OrderInfo: orderInfo || `Thanh toan giao dich ${txnRef}`,
     vnp_OrderType: "other",
-    vnp_Amount: Math.round(Number(order.total) * 100),
+    vnp_Amount: Math.round(Number(amount) * 100),
     vnp_ReturnUrl: returnUrl,
     vnp_IpAddr: ipAddr || "127.0.0.1",
     vnp_CreateDate: createDate,

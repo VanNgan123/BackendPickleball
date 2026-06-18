@@ -59,6 +59,12 @@ const couponSchema = new mongoose.Schema(
         ref: "Product",
       },
     ],
+    usedBy: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+      },
+    ],
   },
   { timestamps: true }
 );

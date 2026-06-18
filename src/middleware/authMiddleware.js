@@ -29,6 +29,12 @@ const authMiddleware = async (req, res, next) => {
           message: "Người dùng không tồn tại",
         });
       }
+      if (!user.isActive) {
+        return res.status(403).json({
+          status: "ERR",
+          message: "Tài khoản đã bị vô hiệu hóa",
+        });
+      }
       req.user = user;
       next();
     } catch (error) {

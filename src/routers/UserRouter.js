@@ -1,14 +1,14 @@
 const express = require("express");
 const router = express.Router();
 const userController = require("../controllers/UserController");
-const { authMiddleware } = require("../middleware/authMiddleware");
+const { authMiddleware, Admin } = require("../middleware/authMiddleware");
 const { authLimiter } = require("../middleware/rateLimiter");
 const { validateBody } = require("../middleware/validateMiddleware");
-const { uploadUserAvatar, handleMulterError } = require("../middleware/uploadMiddleware");
+const { uploadUserAvatar, handleMulterError, processUploadedImages } = require("../middleware/uploadMiddleware");
 const {
     registerSchema,
     loginSchema,
-    refreshTokenSchema,
+    changePasswordSchema,
 } = require("../validators/userValidator");
 
 router.post(
@@ -27,8 +27,12 @@ router.post(
 
 router.post(
     "/refresh-token",
-    validateBody(refreshTokenSchema),
     userController.refreshToken
+);
+
+router.post(
+    "/logout",
+    userController.logoutUser
 );
 
 router.get("/profile", authMiddleware, userController.getProfile);
@@ -38,6 +42,7 @@ router.put(
     "/avatar",
     authMiddleware,
     uploadUserAvatar,
+    processUploadedImages,
     handleMulterError,
     userController.updateAvatar
 );
@@ -47,6 +52,36 @@ router.put(
     "/profile",
     authMiddleware,
     userController.updateProfile
+);
+
+// Đổi mật khẩu
+router.put(
+    "/change-password",
+    authMiddleware,
+    validateBody(changePasswordSchema),
+    userController.changePassword
+);
+
+// Admin: Quản lý user
+router.get(
+    "/admin/all",
+    authMiddleware,
+    Admin,
+    userController.getAllUsers
+);
+
+router.put(
+    "/admin/:id/toggle-active",
+    authMiddleware,
+    Admin,
+    userController.toggleUserActive
+);
+
+router.put(
+    "/admin/:id/role",
+    authMiddleware,
+    Admin,
+    userController.updateUserRole
 );
 
 module.exports = router;
