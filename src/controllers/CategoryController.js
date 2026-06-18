@@ -39,9 +39,27 @@ const update = async (req, res) => {
   }
 };
 
+const remove = async (req, res) => {
+  try {
+    const category = await categoryService.deleteCategory(req.params.id);
+
+    return res.json({
+      status: "OK",
+      message: "Xóa danh mục thành công",
+      data: category,
+    });
+  } catch (error) {
+    return res.status(400).json({
+      status: "ERR",
+      message: error.message,
+    });
+  }
+};
+
 module.exports = {
   create,
   getAll,
   getOne,
   update,
+  remove,
 };
