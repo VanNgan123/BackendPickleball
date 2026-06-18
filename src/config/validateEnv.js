@@ -1,8 +1,20 @@
 const dotenv = require("dotenv");
+const logger = require("./logger");
 dotenv.config();
 
 // Validate required environment variables
-const requiredEnvs = ["PORT", "MONGO_DB", "ACCESS_TOKEN", "REFRESH_TOKEN"];
+const requiredEnvs = [
+  "PORT",
+  "MONGO_DB",
+  "ACCESS_TOKEN",
+  "REFRESH_TOKEN",
+  "CLIENT_URL",
+  "VNPAY_TMN_CODE",
+  "VNPAY_HASH_SECRET",
+  "VNPAY_URL",
+  "VNPAY_RETURN_URL",
+  "VNPAY_IPN_URL",
+];
 
 const validateEnv = () => {
   const missingEnvs = [];
@@ -19,7 +31,7 @@ const validateEnv = () => {
     );
   }
 
-  console.log("✅ All environment variables validated successfully");
+  logger.info("All environment variables validated successfully");
 };
 
 module.exports = validateEnv;
