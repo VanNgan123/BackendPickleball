@@ -9,17 +9,8 @@ if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }
 
-// Cấu hình storage chung cho multer
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, uploadsDir);
-  },
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname);
-    const uniqueName = `${Date.now()}-${crypto.randomBytes(8).toString("hex")}${ext}`;
-    cb(null, uniqueName);
-  },
-});
+// Cấu hình storage chung cho multer: memoryStorage để re-encode ảnh
+const storage = multer.memoryStorage();
 
 // Bộ lọc file: chỉ cho phép ảnh
 const imageFileFilter = (req, file, cb) => {
@@ -50,6 +41,94 @@ const upload = multer({
     fileSize: 5 * 1024 * 1024, // Giới hạn 5MB mỗi file
   },
 });
+
+const processImageBuffer = async (
+  file,
+  {
+    width = 1600,
+    height = 1600,
+    quality = 82,
+  } = {}
+) => {
+  if (!file || !file.buffer) return file;
+
+  const { fileTypeFromBuffer } = await import(
+    "file-type"
+  );
+
+  const detectedType = await fileTypeFromBuffer(
+    file.buffer
+  );
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+  ];
+
+  if (
+    !detectedType ||
+    !allowedTypes.includes(detectedType.mime)
+  ) {
+    throw new Error(
+      "Nội dung file không phải ảnh hợp lệ"
+    );
+  }
+
+  const filename = `${Date.now()}-${crypto
+    .randomBytes(10)
+    .toString("hex")}.webp`;
+
+  const outputPath = path.join(
+    uploadsDir,
+    filename
+  );
+
+  const sharp = require("sharp");
+
+  await sharp(file.buffer)
+    .rotate()
+    .resize({
+      width,
+      height,
+      fit: "inside",
+      withoutEnlargement: true,
+    })
+    .webp({ quality })
+    .toFile(outputPath);
+
+  file.filename = filename;
+  file.path = outputPath;
+  file.mimetype = "image/webp";
+
+  delete file.buffer;
+
+  return file;
+};
+
+const processUploadedImages = async (req, res, next) => {
+  try {
+    if (req.file) {
+      await processImageBuffer(req.file);
+    }
+
+    if (Array.isArray(req.files)) {
+      for (const file of req.files) {
+        await processImageBuffer(file);
+      }
+    } else if (req.files && typeof req.files === "object") {
+      for (const field of Object.keys(req.files)) {
+        for (const file of req.files[field]) {
+          await processImageBuffer(file);
+        }
+      }
+    }
+
+    next();
+  } catch (error) {
+    next(error);
+  }
+};
 
 // =============================================
 // Các middleware upload dùng cho từng use-case
@@ -161,4 +240,5 @@ module.exports = {
   getImageUrl,
   getImageUrls,
   deleteImageFile,
+  processUploadedImages,
 };
