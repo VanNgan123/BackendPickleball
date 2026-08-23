@@ -54,10 +54,11 @@ const createOrderFromCart = async (req, res) => {
 const getOrderById = async (req, res) => {
   try {
     const order = await orderService.getOrderById(req.params.id);
-    // Kiểm tra quyền: admin, manager hoặc chính chủ sở hữu đơn hàng
+    // Kiểm tra quyền: admin, manager, support hoặc chính chủ sở hữu đơn hàng
     if (
       req.user.role !== "admin" &&
       req.user.role !== "manager" &&
+      req.user.role !== "support" &&
       req.user.id !== order.userId._id.toString()
     ) {
       return res.status(403).json({

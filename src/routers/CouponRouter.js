@@ -4,8 +4,8 @@ const CouponController = require("../controllers/CouponController");
 const { authMiddleware, Admin } = require("../middleware/authMiddleware");
 
 // User routes
-router.post("/validate", CouponController.validateCoupon);
-router.post("/calculate-discount", CouponController.calculateDiscount);
+router.post("/validate", authMiddleware, CouponController.validateCoupon);
+router.post("/calculate-discount", authMiddleware, CouponController.calculateDiscount);
 
 // Admin routes
 router.post("/", authMiddleware, Admin, CouponController.createCoupon);

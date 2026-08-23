@@ -29,8 +29,20 @@ const addToCart = async (userId, productId, qty = 1) => {
 };
 
 const getCartByUser = async (userId) => {
-  const cart = await Cart.findOne({ userId }).populate("items.productId", "name price salePrice image stock categories");
-  return cart || { userId, items: [] };
+  const cart = await Cart.findOne({ userId }).populate(
+    "items.productId",
+    "name price salePrice image stock categories"
+  );
+  if (!cart) return { userId, items: [] };
+
+  // Lọc bỏ các sản phẩm đã bị xóa khỏi Database (productId == null)
+  const hasNullItems = cart.items.some((item) => !item.productId);
+  if (hasNullItems) {
+    cart.items = cart.items.filter((item) => item.productId != null);
+    await cart.save();
+  }
+
+  return cart;
 };
 
 const updateCartItem = async (userId, productId, qty) => {

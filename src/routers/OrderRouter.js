@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const orderController = require("../controllers/OrderController");
-const { authMiddleware, Admin } = require("../middleware/authMiddleware");
+const { authMiddleware, AdminOnly, Staff } = require("../middleware/authMiddleware");
 const { validateBody, validateParams } = require("../middleware/validateMiddleware");
 const {
     createOrderSchema,
@@ -44,27 +44,28 @@ router.get(
 router.get(
     "/user/:userId",
     authMiddleware,
-    Admin,
+    Staff,
     validateParams(userIdSchema),
     orderController.getOrdersByUser
 );
 
-// Admin routes
-router.get("/", authMiddleware, Admin, orderController.getAllOrders);
+// Staff routes (Admin, Manager, Support)
+router.get("/", authMiddleware, Staff, orderController.getAllOrders);
 
 router.put(
     "/:id",
     authMiddleware,
-    Admin,
+    Staff,
     validateBody(updateOrderStatusSchema),
     validateParams(mongoIdSchema),
     orderController.updateOrderStatus
 );
 
+// Admin Only route
 router.delete(
     "/:id",
     authMiddleware,
-    Admin,
+    AdminOnly,
     validateParams(mongoIdSchema),
     orderController.deleteOrder
 );

@@ -92,12 +92,14 @@ const deleteCoupon = async (req, res) => {
 const validateCoupon = async (req, res) => {
   try {
     const { code, orderAmount, productIds, categoryIds } = req.body;
+    const userId = req.user ? req.user.id : null;
 
     const coupon = await CouponService.validateCoupon(
       code,
       orderAmount,
       productIds || [],
-      categoryIds || []
+      categoryIds || [],
+      userId
     );
 
     res.json({
@@ -117,12 +119,14 @@ const validateCoupon = async (req, res) => {
 const calculateDiscount = async (req, res) => {
   try {
     const { code, orderAmount, productIds, categoryIds } = req.body;
+    const userId = req.user ? req.user.id : null;
 
     const discount = await CouponService.calculateDiscount(
       code,
       orderAmount,
       productIds || [],
-      categoryIds || []
+      categoryIds || [],
+      userId
     );
 
     res.json({

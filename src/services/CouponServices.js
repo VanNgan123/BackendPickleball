@@ -201,6 +201,26 @@ const claimCouponUsage = async (code, userId, session = null) => {
   return coupon;
 };
 
+// Rollback lượt sử dụng coupon (atomic)
+const releaseCouponUsage = async (code, userId, session = null) => {
+  if (!code) return null;
+  const opts = session ? { new: true, session } : { new: true };
+
+  const coupon = await Coupon.findOneAndUpdate(
+    {
+      code: String(code).trim().toUpperCase(),
+      usedCount: { $gt: 0 },
+    },
+    {
+      $inc: { usedCount: -1 },
+      $pull: { usedBy: userId },
+    },
+    opts
+  );
+
+  return coupon;
+};
+
 module.exports = {
   createCoupon,
   getAllCoupons,
@@ -211,4 +231,5 @@ module.exports = {
   validateCoupon,
   calculateDiscount,
   claimCouponUsage,
+  releaseCouponUsage,
 };

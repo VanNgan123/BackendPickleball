@@ -3,6 +3,7 @@ const Order = require("../models/Order");
 const Product = require("../models/Product");
 const CartService = require("./CartService");
 const CouponService = require("./CouponServices");
+const NotificationService = require("./NotificationService");
 const logger = require("../config/logger");
 
 /**
@@ -198,6 +199,13 @@ const createOrder = async (data) => {
       // Giữ kho
       await reserveStockForOrder(order, session);
       order.stockReserved = true;
+
+      // Chiếm slot coupon ngay khi khởi tạo đơn thành công (cho cả COD và Online Payment)
+      if (appliedCouponCode) {
+        await CouponService.claimCouponUsage(appliedCouponCode, userId, session);
+        order.couponIncremented = true;
+      }
+
       await order.save({ session });
 
       // Xóa sản phẩm đã đặt khỏi cart
@@ -209,6 +217,11 @@ const createOrder = async (data) => {
 
       createdOrder = order;
     });
+
+    // Thông báo Admin/Manager có đơn hàng mới (fire-and-forget)
+    NotificationService.createNewOrderNotification(createdOrder).catch((err) =>
+      logger.error({ err, orderId: createdOrder._id }, "Failed to send new-order notification")
+    );
 
     return createdOrder;
   } finally {
@@ -318,6 +331,13 @@ const createOrderFromCart = async (userId, shippingAddress, paymentMethod = "COD
       // Giữ kho
       await reserveStockForOrder(order, session);
       order.stockReserved = true;
+
+      // Chiếm slot coupon ngay khi khởi tạo đơn thành công (cho cả COD và Online Payment)
+      if (appliedCouponCode) {
+        await CouponService.claimCouponUsage(appliedCouponCode, userId, session);
+        order.couponIncremented = true;
+      }
+
       await order.save({ session });
 
       // Xóa giỏ hàng
@@ -325,6 +345,11 @@ const createOrderFromCart = async (userId, shippingAddress, paymentMethod = "COD
 
       createdOrder = order;
     });
+
+    // Thông báo Admin/Manager có đơn hàng mới (fire-and-forget)
+    NotificationService.createNewOrderNotification(createdOrder).catch((err) =>
+      logger.error({ err, orderId: createdOrder._id }, "Failed to send new-order notification")
+    );
 
     return createdOrder;
   } finally {
@@ -433,10 +458,20 @@ const updateOrderStatus = async (orderId, status, { skipTransitionCheck = false 
     }
   }
 
-  // Nếu hủy đơn và trước đó chưa hủy và stock đã được giữ → hoàn lại stock
-  if (status === "Cancelled" && oldStatus !== "Cancelled" && order.stockReserved) {
-    await restoreStockForOrder(order);
-    order.stockReserved = false;
+  // Nếu hủy đơn và trước đó chưa hủy → hoàn lại stock và rollback coupon
+  if (status === "Cancelled" && oldStatus !== "Cancelled") {
+    if (order.stockReserved) {
+      await restoreStockForOrder(order);
+      order.stockReserved = false;
+    }
+    if (order.couponCode && order.couponIncremented) {
+      try {
+        await CouponService.releaseCouponUsage(order.couponCode, order.userId);
+        order.couponIncremented = false;
+      } catch (err) {
+        logger.error({ err, orderId }, "Failed to release coupon usage");
+      }
+    }
   }
 
   // Tăng lượt sử dụng coupon nếu chuyển trạng thái sang Confirmed/Shipping/Completed và chưa tăng coupon
@@ -455,6 +490,14 @@ const updateOrderStatus = async (orderId, status, { skipTransitionCheck = false 
 
   order.status = status;
   await order.save();
+
+  // Thông báo cho User khi trạng thái đơn hàng thay đổi (fire-and-forget)
+  if (status !== oldStatus) {
+    NotificationService.createOrderStatusNotification(order, status).catch((err) =>
+      logger.error({ err, orderId: order._id }, "Failed to send order status notification")
+    );
+  }
+
   return order;
 };
 
@@ -483,8 +526,24 @@ const cancelOrderByUser = async (orderId, userId) => {
     order.stockReserved = false;
   }
 
+  // Rollback coupon nếu đã tính lượt dùng
+  if (order.couponCode && order.couponIncremented) {
+    try {
+      await CouponService.releaseCouponUsage(order.couponCode, order.userId);
+      order.couponIncremented = false;
+    } catch (err) {
+      logger.error({ err, orderId }, "Failed to release coupon usage");
+    }
+  }
+
   order.status = "Cancelled";
   await order.save();
+
+  // Thông báo User đơn hàng bị hủy (fire-and-forget)
+  NotificationService.createOrderStatusNotification(order, "Cancelled").catch((err) =>
+    logger.error({ err, orderId: order._id }, "Failed to send cancellation notification")
+  );
+
   return order;
 };
 
@@ -499,6 +558,15 @@ const deleteOrder = async (orderId) => {
   // Chỉ hoàn kho nếu stock đã được giữ
   if (order.stockReserved) {
     await restoreStockForOrder(order);
+  }
+
+  // Rollback coupon nếu đã tính lượt dùng
+  if (order.couponCode && order.couponIncremented) {
+    try {
+      await CouponService.releaseCouponUsage(order.couponCode, order.userId);
+    } catch (err) {
+      logger.error({ err, orderId }, "Failed to release coupon usage");
+    }
   }
 
   await Order.findByIdAndDelete(orderId);

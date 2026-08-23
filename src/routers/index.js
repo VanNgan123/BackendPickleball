@@ -7,6 +7,7 @@ const ReviewRouter = require("./ReviewRouter");
 const WishlistRouter = require("./WishlistRouter");
 const CouponRouter = require("./CouponRouter");
 const PaymentRouter = require("./PaymentRouter");
+const NotificationRouter = require("./NotificationRouter");
 
 const routes = (app) =>{
     app.use('/api/users',UserRouter);
@@ -18,6 +19,7 @@ const routes = (app) =>{
     app.use("/api/wishlist", WishlistRouter);
     app.use("/api/coupons", CouponRouter);
     app.use("/api/payments", PaymentRouter);
+    app.use("/api/notifications", NotificationRouter);
 }
 
 module.exports = routes;

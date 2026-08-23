@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const userController = require("../controllers/UserController");
-const { authMiddleware, Admin } = require("../middleware/authMiddleware");
+const { authMiddleware, AdminOnly } = require("../middleware/authMiddleware");
 const { authLimiter } = require("../middleware/rateLimiter");
 const { validateBody } = require("../middleware/validateMiddleware");
 const { uploadUserAvatar, handleMulterError, processUploadedImages } = require("../middleware/uploadMiddleware");
@@ -62,25 +62,25 @@ router.put(
     userController.changePassword
 );
 
-// Admin: Quản lý user
+// Admin Only: Quản lý user
 router.get(
     "/admin/all",
     authMiddleware,
-    Admin,
+    AdminOnly,
     userController.getAllUsers
 );
 
 router.put(
     "/admin/:id/toggle-active",
     authMiddleware,
-    Admin,
+    AdminOnly,
     userController.toggleUserActive
 );
 
 router.put(
     "/admin/:id/role",
     authMiddleware,
-    Admin,
+    AdminOnly,
     userController.updateUserRole
 );
 

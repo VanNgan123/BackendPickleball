@@ -1,5 +1,6 @@
 const { default: slugify } = require("slugify");
 const Category = require("../models/Category");
+const Product = require("../models/Product");
 const { deleteImageFile } = require("../middleware/uploadMiddleware");
 
 const createCategory = async ({ name, parentId = null }, imageUrl = null) => {
@@ -59,6 +60,11 @@ const updateCategory = async (id, data, imageUrl = null) => {
 };
 
 const deleteCategory = async (id) => {
+  const linkedProductsCount = await Product.countDocuments({ categories: id });
+  if (linkedProductsCount > 0) {
+    throw new Error(`Không thể xóa. Đang có ${linkedProductsCount} sản phẩm thuộc danh mục này.`);
+  }
+
   const category = await Category.findByIdAndDelete(id);
   if (!category) throw new Error("Không tìm thấy danh mục.");
 
