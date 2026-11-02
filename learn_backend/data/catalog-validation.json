@@ -1,0 +1,312 @@
+{
+  "source": "https://thegioipickleball.com",
+  "generatedAt": "2026-11-02T04:04:35.404Z",
+  "sitemapProductCount": 387,
+  "validPageCount": 338,
+  "selectedProductCount": 300,
+  "categoryCounts": {
+    "vot-pickleball": 126,
+    "bong-pickleball": 9,
+    "giay-pickleball": 112,
+    "phu-kien-pickleball": 44,
+    "trang-phuc-pickleball": 9
+  },
+  "duplicateSlugs": [],
+  "brokenPrimaryImages": [],
+  "excludedPages": [
+    {
+      "url": "https://thegioipickleball.com/asics-gel-resolution-x-1042a279-102/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/asics-court-ff-3-1041a370-403/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/nike-vapor-pro-3-heritage-hv1483-200/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/adidas-adizero-ubersonic-5-jq6351/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/vot-pickleball-kamito-alpha-2/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/vot-pickleball-joola-hyperion-pro-iv-asia-colorway/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/nike-vapor-lite-3-hc-mint-fz2156-106/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/bong-pickleball-gowin/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-asics-gel-resolution-x-white-black/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-tennis-pickleball-asics-gel-resolution-x-ube-white-1042a279-500/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-pickleball-asics-court-ff-3-novak-night-energy-black-1041a527-960/",
+      "errors": [
+        "request_failed: Maximum number of redirects exceeded"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-pickleball-asics-solution-speed-ff-3-white-pitch-green-1041a498-100/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-pickleball-asics-court-ff-3-novak-cream-red-1041a522-968/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-pickleball-asics-court-ff-3-men/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-tennis-pickleball-asics-court-ff-3-novak-white-tuna-blue-1041a522-967/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-pickleball-gel-resolution-x-2/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-asics-gel-resolution-x-1044a081-101-chinh-hang/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-pickleball-asics-court-ff-3-women/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-asics-gel-resolution-9-white-1041a330/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/bong-pickleball-franklin-x40-outdoor/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-pickleball-tennis-asics-court-ff-3/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-asics-court-ff-3-1041a370-020/",
+      "errors": [
+        "request_failed: Maximum number of redirects exceeded"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-asics-gel-resolution-x-men/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/asics-gel-resolution-x-wide-1041a487-500/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-pickleball-gel-resolution-x-wide/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-asics-court-ff3-womens-white-blue/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-asics-court-ff-3-novak-djokovic/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-asics-court-ff-3-novak-1041a361-961-chinh-hang/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-asics-court-ff-3-novak-1041a361-962/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-asics-court-ff-3-novak-1041a361-600-chinh-hang/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/asics-court-ff-3-novak-white-electric-red/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-asics-court-ff-3-novak-1041a361-963/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-asics-upcourt-6-pale-1074a045-701/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/vot-pickleball-facolos-life-style-him/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/vot-pickleball-facolos-life-style-her/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-yonex-power-cushion-fusionrev5-men-ac/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-yonex-power-cushion-eclipsion-5-men-ac/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/vot-pickleball-paddletek-bantam-tko-c-12-7/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/vot-pickleball-paddletek-bantam-tko-c-14-3/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/vong-nang-luong-yonex-v4-power-neo-plus/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/paddletek-bantam-alw-c-14-3-mlp-new-jersey/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/vot-pickleball-paddletek-bantam-tko-cx-14-3/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-asics-gel-dedicate-8-white-indigo-fog/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/giay-yonex-power-cushion-fusionrev5-men/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/bang-chan-mo-hoi-tay-yonex-ac489/",
+      "errors": [
+        "missing_price"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/bong-pickleball-joola-primo-chinh-hang/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/asics-gel-game-9-1041a337-401/",
+      "errors": [
+        "request_failed: Request failed with status code 404"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/tui-bao-ve-mat-vot-pickleball-legendtek/",
+      "errors": [
+        "missing_price"
+      ]
+    },
+    {
+      "url": "https://thegioipickleball.com/cuon-can-yonex-ac102-5-noi-dia-nhat-chinh-hang/",
+      "errors": [
+        "missing_or_irrelevant_image"
+      ]
+    }
+  ]
+}

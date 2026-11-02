@@ -1,0 +1,14 @@
+pandas
+numpy
+scikit-learn
+fastapi
+pydantic
+google-genai
+pyarrow
+sentence-transformers
+einops
+openpyxl
+uvicorn
+dotenv
+python-dotenv
+httpx

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Benchmark Summary Chart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 32px;
+      color: #111827;
+      background: #f8fafc;
+    }
+    h1 { margin-bottom: 20px; }
+    section {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      max-width: 900px;
+    }
+    h2 { margin: 0 0 14px; font-size: 20px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 72px;
+      gap: 12px;
+      align-items: center;
+      margin: 10px 0;
+    }
+    .track {
+      height: 18px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar { height: 100%; }
+    .value { text-align: right; font-variant-numeric: tabular-nums; }
+    p { color: #4b5563; margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <h1>Bang bieu do ket qua benchmark</h1>
+  
+            <section>
+              <h2>keyword</h2>
+              
+      <div class="bar-row">
+        <div class="label">Accuracy</div>
+        <div class="track"><div class="bar" style="width:0.0%;background:#2563eb"></div></div>
+        <div class="value">0.0%</div>
+      </div>
+    
+              
+      <div class="bar-row">
+        <div class="label">Task success</div>
+        <div class="track"><div class="bar" style="width:0.0%;background:#2563eb"></div></div>
+        <div class="value">0.0%</div>
+      </div>
+    
+              
+      <div class="bar-row">
+        <div class="label">Hallucination</div>
+        <div class="track"><div class="bar" style="width:0.0%;background:#dc2626"></div></div>
+        <div class="value">0.0%</div>
+      </div>
+    
+              <p>Rows: 110 | Scored: 0 | Avg latency: 2 ms</p>
+            </section>
+            
+            <section>
+              <h2>llm_only</h2>
+              
+      <div class="bar-row">
+        <div class="label">Accuracy</div>
+        <div class="track"><div class="bar" style="width:0.0%;background:#9333ea"></div></div>
+        <div class="value">0.0%</div>
+      </div>
+    
+              
+      <div class="bar-row">
+        <div class="label">Task success</div>
+        <div class="track"><div class="bar" style="width:0.0%;background:#9333ea"></div></div>
+        <div class="value">0.0%</div>
+      </div>
+    
+              
+      <div class="bar-row">
+        <div class="label">Hallucination</div>
+        <div class="track"><div class="bar" style="width:0.0%;background:#dc2626"></div></div>
+        <div class="value">0.0%</div>
+      </div>
+    
+              <p>Rows: 0 | Scored: 0 | Avg latency:  ms</p>
+            </section>
+            
+            <section>
+              <h2>agent</h2>
+              
+      <div class="bar-row">
+        <div class="label">Accuracy</div>
+        <div class="track"><div class="bar" style="width:0.0%;background:#16a34a"></div></div>
+        <div class="value">0.0%</div>
+      </div>
+    
+              
+      <div class="bar-row">
+        <div class="label">Task success</div>
+        <div class="track"><div class="bar" style="width:0.0%;background:#16a34a"></div></div>
+        <div class="value">0.0%</div>
+      </div>
+    
+              
+      <div class="bar-row">
+        <div class="label">Hallucination</div>
+        <div class="track"><div class="bar" style="width:0.0%;background:#dc2626"></div></div>
+        <div class="value">0.0%</div>
+      </div>
+    
+              <p>Rows: 0 | Scored: 0 | Avg latency:  ms</p>
+            </section>
+            
+</body>
+</html>
