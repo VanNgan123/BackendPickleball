@@ -1,0 +1,556 @@
+﻿question,answer
+Chat là ai?,"Chào bạn! Tôi là trợ lý AI của Bạch Đằng Pickleball. Tôi có thể tư vấn sản phẩm, giải thích kiến thức Pickleball, hỗ trợ thông tin đơn hàng và hướng dẫn mua hàng."
+Chatbot này làm được gì?,"Tôi có thể tư vấn Pickleball; lấy giá, tồn kho và review từ API; xem giỏ/đơn hàng; kiểm tra coupon, tính phí ship từ giỏ hàng thật; và tạo đơn sau khi bạn xem trước rồi xác nhận. Với ZaloPay, tôi chỉ tạo link sau một xác nhận riêng. Tôi không tự thanh toán, trừ tiền, hủy đơn hay hoàn tiền."
+Bạn có thể tư vấn sản phẩm nào?,"Website cung cấp các thiết bị Pickleball như vợt, bóng, giày và phụ kiện. Thông tin tên, giá, khuyến mãi và tồn kho phải được lấy từ dữ liệu sản phẩm hiện tại của hệ thống."
+Website này bán gì?,"Đây là website thương mại điện tử chuyên cung cấp thiết bị và phụ kiện Pickleball, hỗ trợ khách hàng tìm kiếm sản phẩm, đặt hàng, thanh toán và theo dõi đơn hàng."
+Tôi nên chọn vợt Pickleball như thế nào?,"Bạn nên cân nhắc trình độ chơi, lối đánh, ngân sách, trọng lượng vợt, độ dày lõi, chất liệu mặt vợt và kích thước cán. Hãy cho biết nhu cầu của bạn để tôi tìm các sản phẩm phù hợp trong dữ liệu hiện có."
+Vợt lõi 14mm và 16mm khác nhau thế nào?,"Vợt 14mm thường cho cảm giác đánh nhanh và thiên về sức mạnh hơn. Vợt 16mm thường hấp thụ rung tốt hơn, tạo cảm giác kiểm soát và hỗ trợ người chơi trong các pha dink. Đây là thông tin tham khảo; thông số và sản phẩm cụ thể cần được kiểm tra từ dữ liệu sản phẩm."
+Lối đánh Control và Power là gì?,"Control tập trung vào độ chính xác, cảm giác bóng và khả năng điều hướng. Power tập trung vào tốc độ và lực đánh. Việc chọn vợt nên dựa trên trình độ, kỹ thuật và sở thích thực tế của người chơi."
+Carbon T700 là gì?,"Carbon T700 là một loại sợi carbon thường được dùng trong mặt vợt để tạo độ cứng, khả năng phản hồi và độ bền. Không nên khẳng định sản phẩm nào có Carbon T700 nếu thông tin đó chưa được lấy từ dữ liệu sản phẩm."
+Dink trong Pickleball là gì?,Dink là cú đánh nhẹ đưa bóng qua lưới và rơi vào khu vực kitchen của đối thủ. Mục tiêu của dink là làm chậm nhịp độ và tạo cơ hội kiểm soát pha bóng.
+Kitchen zone là gì?,"Kitchen zone là vùng non-volley gần lưới. Người chơi không được volley khi đang đứng trong vùng này, nhưng có thể đánh bóng sau khi bóng nảy."
+Pickleball khác Tennis như thế nào?,"Pickleball sử dụng sân nhỏ hơn, vợt đặc và bóng nhựa có lỗ. Trò chơi có khu vực non-volley gần lưới và nhịp độ thường khác Tennis. Luật cụ thể nên được đối chiếu với tài liệu luật được cập nhật trong kho tri thức."
+"Tôi là người mới chơi, nên bắt đầu từ đâu?","Bạn nên bắt đầu với một cây vợt dễ kiểm soát, trọng lượng phù hợp, bóng Pickleball đạt chất lượng và giày có độ bám tốt. Hãy cho biết ngân sách và tần suất chơi để được gợi ý phù hợp."
+Tôi muốn mua vợt dưới một mức giá nhất định thì sao?,"Bạn hãy cho biết ngân sách tối đa, trình độ và lối đánh. Hệ thống sẽ tìm sản phẩm trong khoảng giá đó bằng dữ liệu sản phẩm hiện tại, không sử dụng giá cố định trong tài liệu này."
+Tôi muốn tìm sản phẩm còn hàng?,Chatbot cần gọi công cụ tìm kiếm sản phẩm hoặc API sản phẩm để kiểm tra tồn kho hiện tại. Không được tự suy đoán tình trạng còn hàng từ nội dung RAG.
+Làm thế nào để tìm kiếm sản phẩm?,"Bạn có thể nhập tên sản phẩm hoặc từ khóa vào chức năng tìm kiếm sản phẩm. Chatbot cũng có thể tìm theo tên, thương hiệu, danh mục, mức giá và các tiêu chí phù hợp nếu API cung cấp các bộ lọc đó."
+Có thể xem chi tiết sản phẩm ở đâu?,Bạn mở trang danh sách sản phẩm rồi chọn sản phẩm cần xem. Chatbot có thể trả về thông tin chi tiết và mã sản phẩm để giao diện liên kết đến trang sản phẩm tương ứng.
+Chatbot có được tự bịa giá sản phẩm không?,"Không. Giá bán, giá khuyến mãi, tình trạng tồn kho và thông tin sản phẩm phải lấy từ API hoặc công cụ dữ liệu hiện tại. Nếu không có dữ liệu, chatbot phải nói rõ là chưa tìm thấy thông tin."
+Làm thế nào để đăng ký tài khoản?,"Bạn chọn chức năng Đăng ký trên website và nhập các thông tin được yêu cầu. Sau khi đăng ký thành công, bạn có thể đăng nhập để sử dụng các chức năng dành cho khách hàng."
+Làm sao đăng nhập vào hệ thống?,Bạn chọn Đăng nhập và nhập email cùng mật khẩu đã đăng ký. Cần đăng nhập để xem dữ liệu cá nhân như giỏ hàng và đơn hàng của mình.
+Tôi quên mật khẩu thì phải làm sao?,"Bạn sử dụng chức năng khôi phục mật khẩu nếu website đã cung cấp chức năng này. Nếu không thấy chức năng phù hợp, hãy liên hệ bộ phận hỗ trợ qua trang Support."
+Làm sao để đặt hàng?,"Bạn có thể tự Checkout trên website hoặc yêu cầu AI Agent tạo bản xem trước từ giỏ hàng thật. Agent phải hiển thị sản phẩm, giá, giảm giá, phí ship, tổng tiền, địa chỉ và phương thức thanh toán; chỉ tạo đơn sau khi bạn xác nhận rõ ràng."
+Website hỗ trợ phương thức thanh toán nào?,"Website hỗ trợ thanh toán khi nhận hàng (COD) hoặc ZaloPay. AI Agent có thể tạo đơn sau xác nhận và tạo link ZaloPay sau một xác nhận riêng, nhưng không tự thanh toán, trừ tiền hay đánh dấu đã thanh toán."
+Thanh toán ZaloPay hoạt động như thế nào?,"Sau khi đơn ZaloPay được tạo an toàn, AI Agent có thể xin xác nhận riêng để tạo link. Bạn tự mở link và hoàn tất trên ZaloPay; chỉ callback đã xác thực ở backend mới được đổi trạng thái thanh toán."
+Tôi có thể kiểm tra trạng thái đơn hàng không?,"Có. Sau khi đăng nhập, bạn vào mục Đơn hàng để xem các đơn của mình. Chatbot chỉ được truy vấn đơn hàng thuộc tài khoản hiện tại và phải lấy trạng thái từ API."
+Tôi muốn xem đơn hàng của mình?,"Bạn cần đăng nhập rồi mở mục Đơn hàng. Nếu chatbot được cấp công cụ phù hợp, chatbot có thể gọi API lấy danh sách đơn hàng của chính bạn."
+Tôi muốn xem chi tiết đơn hàng?,Bạn cung cấp mã đơn hàng hoặc chọn một đơn trong danh sách đơn hàng của tài khoản. Chatbot phải kiểm tra quyền sở hữu trước khi hiển thị chi tiết.
+Tôi muốn hủy đơn hàng thì làm sao?,AI Agent không hủy đơn. Bạn hãy mở trang Đơn hàng để dùng chức năng của website nếu đơn còn đủ điều kiện hoặc liên hệ nhân viên hỗ trợ.
+Tôi muốn đổi địa chỉ nhận hàng sau khi đặt đơn?,Khả năng đổi địa chỉ phụ thuộc trạng thái xử lý đơn hàng. Chatbot không được tự cam kết thay đổi; hãy kiểm tra trạng thái đơn và hướng dẫn liên hệ hỗ trợ nếu hệ thống chưa có chức năng cập nhật địa chỉ.
+Phí vận chuyển được tính thế nào?,AI Agent có thể gọi backend để tính phí ship từ giỏ hàng hiện tại. Chatbot không nhận subtotal do mô hình tự nhập và không được đưa ra mức phí nếu chưa có kết quả API.
+Thời gian giao hàng là bao lâu?,"Thời gian giao hàng phụ thuộc địa chỉ, đơn vị vận chuyển và trạng thái xử lý đơn. Hãy kiểm tra thông tin hiển thị tại Checkout hoặc trạng thái đơn hàng; không sử dụng một thời gian cố định nếu hệ thống chưa xác nhận."
+Chính sách đổi trả như thế nào?,"Chatbot chỉ được trả lời theo chính sách đổi trả được cập nhật trong kho tri thức hoặc kết quả từ bộ phận hỗ trợ. Nếu chưa có tài liệu chính thức, hãy thông báo rằng cần liên hệ hỗ trợ để được xác nhận."
+Sản phẩm có bảo hành không?,"Thông tin bảo hành phụ thuộc từng sản phẩm và chính sách của cửa hàng. Chatbot cần tra cứu thông tin sản phẩm hoặc kho tri thức trước khi trả lời, không được tự khẳng định thời hạn bảo hành."
+Làm sao sử dụng mã giảm giá?,"Bạn nhập mã giảm giá tại giỏ hàng hoặc bước Checkout. Hệ thống sẽ kiểm tra điều kiện áp dụng, thời hạn và mức giảm qua chức năng coupon."
+Mã giảm giá của tôi có hợp lệ không?,AI Agent có thể gửi mã coupon tới backend để kiểm tra trên giỏ hàng thật của tài khoản đang đăng nhập. Giá trị giảm và tổng tiền phải lấy từ backend; chatbot không tự tính hoặc tự khẳng định mã hợp lệ.
+Tôi muốn xem giỏ hàng?,"Bạn mở trang Giỏ hàng sau khi đăng nhập. Nếu được cấp quyền, chatbot có thể gọi API lấy giỏ hàng của tài khoản hiện tại."
+Chatbot có thể thêm sản phẩm vào giỏ hàng không?,"Chỉ khi backend cung cấp công cụ thêm vào giỏ hàng. Chatbot phải xác nhận rõ sản phẩm và số lượng, sau đó mới thực hiện thao tác."
+Chatbot có thể tạo đơn hàng không?,"Có, nhưng bắt buộc theo hai bước: backend tạo bản xem trước không làm thay đổi dữ liệu, sau đó Agent hiển thị đầy đủ tóm tắt và chỉ tạo đơn khi bạn xác nhận. Nếu giỏ, giá, tồn kho, coupon hoặc phí ship thay đổi thì phải xem trước và xác nhận lại."
+Tôi muốn liên hệ hỗ trợ thì làm thế nào?,"Bạn có thể mở trang Support trên website để xem các kênh hỗ trợ hiện có. Nếu vấn đề phức tạp, chatbot có thể tạo yêu cầu hỗ trợ khi backend đã cung cấp công cụ tương ứng."
+Thông tin cá nhân của tôi có được bảo mật không?,"Chatbot chỉ được truy cập thông tin cần thiết trong phạm vi quyền của người dùng hiện tại. Không được tiết lộ thông tin cá nhân, đơn hàng hoặc dữ liệu tài khoản cho người khác."
+Chatbot có xem được đơn hàng của người khác không?,Không. Chatbot chỉ được truy vấn đơn hàng của tài khoản đang đăng nhập và phải kiểm tra quyền sở hữu ở backend. Không được dùng mã đơn hàng đơn độc để bỏ qua xác thực.
+RAG là gì?,"RAG là phương pháp truy xuất thông tin liên quan từ kho tri thức trước khi tạo câu trả lời. Trong website Pickleball, RAG có thể dùng cho chính sách, FAQ, hướng dẫn mua hàng và kiến thức Pickleball."
+Chatbot lấy dữ liệu sản phẩm từ đâu?,"Thông tin động như tên, giá, khuyến mãi và tồn kho phải lấy từ API sản phẩm hoặc công cụ tìm kiếm của backend. File FAQ này chỉ cung cấp kiến thức hướng dẫn, không thay thế dữ liệu sản phẩm trực tiếp."
+Chatbot có thể tư vấn dựa trên ngân sách không?,"Có. Chatbot có thể hỏi ngân sách, trình độ và lối đánh, sau đó gọi công cụ tìm kiếm sản phẩm để lọc các sản phẩm phù hợp. Kết quả phải nêu tên, giá và lý do phù hợp dựa trên dữ liệu trả về."
+Chatbot có thể so sánh hai cây vợt không?,"Có thể so sánh khi API cung cấp thông tin của cả hai sản phẩm. Chatbot nên trình bày các tiêu chí như giá, trọng lượng, độ dày, chất liệu, lối đánh phù hợp và tồn kho nếu có dữ liệu."
+Nếu không tìm thấy sản phẩm thì sao?,"Chatbot cần thông báo rằng chưa tìm thấy sản phẩm phù hợp, sau đó hỏi thêm tiêu chí hoặc gợi ý mở rộng ngân sách, danh mục hay từ khóa tìm kiếm. Không được bịa sản phẩm thay thế."
+Nếu chatbot không biết câu trả lời thì sao?,Chatbot phải nói rõ chưa có thông tin phù hợp và hướng dẫn người dùng liên hệ hỗ trợ hoặc cung cấp thêm thông tin. Không được suy đoán các dữ liệu động hay chính sách chưa có nguồn.
+Chatbot có nhớ cuộc trò chuyện không?,Hệ thống có thể duy trì ngữ cảnh trong phiên trò chuyện nếu backend triển khai session hoặc conversation memory. Chatbot không được tự tuyên bố lưu trữ lâu dài thông tin cá nhân khi chức năng đó chưa được triển khai.
+Chatbot sử dụng những công cụ nào?,"Chatbot dùng RAG cho kiến thức tĩnh và API backend cho dữ liệu động: sản phẩm, giỏ, đơn, coupon, phí ship, xem trước/tạo đơn và link ZaloPay. Thao tác thay đổi dữ liệu hoặc tạo link đều cần xác nhận; chatbot không truy cập trực tiếp cơ sở dữ liệu."
+Chatbot có tự thanh toán thay tôi không?,"Không. Chatbot chỉ có thể tạo link ZaloPay sau khi bạn xác nhận riêng. Bạn tự thanh toán trên ZaloPay; chatbot không hỏi OTP/PIN/thẻ, không trừ tiền và không đánh dấu đơn đã thanh toán."
+Website có trang quản trị không?,"Có. Website có khu vực quản trị dành cho người dùng có quyền phù hợp để quản lý sản phẩm, danh mục, đơn hàng, coupon và đánh giá. Chatbot dành cho khách hàng không được gọi các API quản trị."
+Tôi có thể xem đánh giá sản phẩm không?,Có. Bạn có thể xem đánh giá tại trang chi tiết sản phẩm. Chatbot có thể sử dụng dữ liệu đánh giá nếu backend cung cấp công cụ lấy đánh giá sản phẩm.
+Tôi có thể đánh giá sản phẩm đã mua không?,Website có chức năng gửi đánh giá sản phẩm. Điều kiện gửi đánh giá và trạng thái duyệt phụ thuộc quy tắc backend và tài khoản của bạn.
+Tôi muốn xem thông báo của mình ở đâu?,Bạn mở mục Thông báo sau khi đăng nhập. Hệ thống có thể hiển thị thông báo liên quan đến tài khoản và đơn hàng của người dùng hiện tại.
+Website Pickleball có hỗ trợ người dùng chưa đăng nhập không?,"Người chưa đăng nhập có thể xem và tìm kiếm sản phẩm công khai. Các chức năng như giỏ hàng, đặt hàng, xem đơn hàng và dữ liệu cá nhân yêu cầu đăng nhập."
+Chatbot trả lời bằng ngôn ngữ nào?,"Chatbot nên trả lời bằng tiếng Việt tự nhiên, lịch sự và dễ hiểu, trừ khi người dùng yêu cầu ngôn ngữ khác và hệ thống có hỗ trợ."
+"Tôi muốn mua vợt Pickleball cho người mới bắt đầu, nên chọn thế nào?","Hãy hỏi trình độ, lối chơi, ngân sách và thông số mong muốn, sau đó gọi API tìm kiếm sản phẩm để lấy dữ liệu hiện tại."
+"Tôi muốn mua vợt Pickleball cho người chơi đã có kinh nghiệm, nên chọn thế nào?","Hãy hỏi trình độ, lối chơi, ngân sách và thông số mong muốn, sau đó gọi API tìm kiếm sản phẩm để lấy dữ liệu hiện tại."
+"Tôi muốn mua vợt Pickleball trong ngân sách tiết kiệm, nên chọn thế nào?","Hãy hỏi trình độ, lối chơi, ngân sách và thông số mong muốn, sau đó gọi API tìm kiếm sản phẩm để lấy dữ liệu hiện tại."
+"Tôi muốn mua vợt Pickleball ưu tiên độ bền, nên chọn thế nào?","Hãy hỏi trình độ, lối chơi, ngân sách và thông số mong muốn, sau đó gọi API tìm kiếm sản phẩm để lấy dữ liệu hiện tại."
+"Tôi muốn mua vợt Pickleball ưu tiên sự thoải mái, nên chọn thế nào?","Hãy hỏi trình độ, lối chơi, ngân sách và thông số mong muốn, sau đó gọi API tìm kiếm sản phẩm để lấy dữ liệu hiện tại."
+"Tôi muốn mua bóng Pickleball cho người mới bắt đầu, nên chọn thế nào?","Hãy kiểm tra loại bóng, môi trường sử dụng và dữ liệu sản phẩm hiện tại trước khi đề xuất."
+"Tôi muốn mua bóng Pickleball cho người chơi đã có kinh nghiệm, nên chọn thế nào?","Hãy kiểm tra loại bóng, môi trường sử dụng và dữ liệu sản phẩm hiện tại trước khi đề xuất."
+"Tôi muốn mua bóng Pickleball trong ngân sách tiết kiệm, nên chọn thế nào?","Hãy kiểm tra loại bóng, môi trường sử dụng và dữ liệu sản phẩm hiện tại trước khi đề xuất."
+"Tôi muốn mua bóng Pickleball ưu tiên độ bền, nên chọn thế nào?","Hãy kiểm tra loại bóng, môi trường sử dụng và dữ liệu sản phẩm hiện tại trước khi đề xuất."
+"Tôi muốn mua bóng Pickleball ưu tiên sự thoải mái, nên chọn thế nào?","Hãy kiểm tra loại bóng, môi trường sử dụng và dữ liệu sản phẩm hiện tại trước khi đề xuất."
+"Tôi muốn mua giày Pickleball cho người mới bắt đầu, nên chọn thế nào?","Hãy ưu tiên độ bám, độ ổn định, sự thoải mái và chọn sản phẩm theo dữ liệu thực tế của hệ thống."
+"Tôi muốn mua giày Pickleball cho người chơi đã có kinh nghiệm, nên chọn thế nào?","Hãy ưu tiên độ bám, độ ổn định, sự thoải mái và chọn sản phẩm theo dữ liệu thực tế của hệ thống."
+"Tôi muốn mua giày Pickleball trong ngân sách tiết kiệm, nên chọn thế nào?","Hãy ưu tiên độ bám, độ ổn định, sự thoải mái và chọn sản phẩm theo dữ liệu thực tế của hệ thống."
+"Tôi muốn mua giày Pickleball ưu tiên độ bền, nên chọn thế nào?","Hãy ưu tiên độ bám, độ ổn định, sự thoải mái và chọn sản phẩm theo dữ liệu thực tế của hệ thống."
+"Tôi muốn mua giày Pickleball ưu tiên sự thoải mái, nên chọn thế nào?","Hãy ưu tiên độ bám, độ ổn định, sự thoải mái và chọn sản phẩm theo dữ liệu thực tế của hệ thống."
+"Tôi muốn mua túi đựng vợt cho người mới bắt đầu, nên chọn thế nào?","Hãy hỏi số lượng vợt và phụ kiện cần mang theo, sau đó tìm sản phẩm phù hợp trong API."
+"Tôi muốn mua túi đựng vợt cho người chơi đã có kinh nghiệm, nên chọn thế nào?","Hãy hỏi số lượng vợt và phụ kiện cần mang theo, sau đó tìm sản phẩm phù hợp trong API."
+"Tôi muốn mua túi đựng vợt trong ngân sách tiết kiệm, nên chọn thế nào?","Hãy hỏi số lượng vợt và phụ kiện cần mang theo, sau đó tìm sản phẩm phù hợp trong API."
+"Tôi muốn mua túi đựng vợt ưu tiên độ bền, nên chọn thế nào?","Hãy hỏi số lượng vợt và phụ kiện cần mang theo, sau đó tìm sản phẩm phù hợp trong API."
+"Tôi muốn mua túi đựng vợt ưu tiên sự thoải mái, nên chọn thế nào?","Hãy hỏi số lượng vợt và phụ kiện cần mang theo, sau đó tìm sản phẩm phù hợp trong API."
+"Tôi muốn mua băng quấn cán cho người mới bắt đầu, nên chọn thế nào?","Băng quấn cán giúp tăng độ bám và điều chỉnh cảm giác cầm; màu sắc, kích thước và giá phải lấy từ API."
+"Tôi muốn mua băng quấn cán cho người chơi đã có kinh nghiệm, nên chọn thế nào?","Băng quấn cán giúp tăng độ bám và điều chỉnh cảm giác cầm; màu sắc, kích thước và giá phải lấy từ API."
+"Tôi muốn mua băng quấn cán trong ngân sách tiết kiệm, nên chọn thế nào?","Băng quấn cán giúp tăng độ bám và điều chỉnh cảm giác cầm; màu sắc, kích thước và giá phải lấy từ API."
+"Tôi muốn mua băng quấn cán ưu tiên độ bền, nên chọn thế nào?","Băng quấn cán giúp tăng độ bám và điều chỉnh cảm giác cầm; màu sắc, kích thước và giá phải lấy từ API."
+"Tôi muốn mua băng quấn cán ưu tiên sự thoải mái, nên chọn thế nào?","Băng quấn cán giúp tăng độ bám và điều chỉnh cảm giác cầm; màu sắc, kích thước và giá phải lấy từ API."
+"Tôi muốn mua lưới Pickleball cho người mới bắt đầu, nên chọn thế nào?","Cần kiểm tra kích thước, chất liệu và mục đích sử dụng trong dữ liệu sản phẩm trước khi tư vấn."
+"Tôi muốn mua lưới Pickleball cho người chơi đã có kinh nghiệm, nên chọn thế nào?","Cần kiểm tra kích thước, chất liệu và mục đích sử dụng trong dữ liệu sản phẩm trước khi tư vấn."
+"Tôi muốn mua lưới Pickleball trong ngân sách tiết kiệm, nên chọn thế nào?","Cần kiểm tra kích thước, chất liệu và mục đích sử dụng trong dữ liệu sản phẩm trước khi tư vấn."
+"Tôi muốn mua lưới Pickleball ưu tiên độ bền, nên chọn thế nào?","Cần kiểm tra kích thước, chất liệu và mục đích sử dụng trong dữ liệu sản phẩm trước khi tư vấn."
+"Tôi muốn mua lưới Pickleball ưu tiên sự thoải mái, nên chọn thế nào?","Cần kiểm tra kích thước, chất liệu và mục đích sử dụng trong dữ liệu sản phẩm trước khi tư vấn."
+"Tôi muốn mua bảo vệ đầu gối cho người mới bắt đầu, nên chọn thế nào?",Hãy hỏi nhu cầu vận động và mức hỗ trợ mong muốn; không đưa ra tư vấn y tế thay thế chuyên gia.
+"Tôi muốn mua bảo vệ đầu gối cho người chơi đã có kinh nghiệm, nên chọn thế nào?",Hãy hỏi nhu cầu vận động và mức hỗ trợ mong muốn; không đưa ra tư vấn y tế thay thế chuyên gia.
+"Tôi muốn mua bảo vệ đầu gối trong ngân sách tiết kiệm, nên chọn thế nào?",Hãy hỏi nhu cầu vận động và mức hỗ trợ mong muốn; không đưa ra tư vấn y tế thay thế chuyên gia.
+"Tôi muốn mua bảo vệ đầu gối ưu tiên độ bền, nên chọn thế nào?",Hãy hỏi nhu cầu vận động và mức hỗ trợ mong muốn; không đưa ra tư vấn y tế thay thế chuyên gia.
+"Tôi muốn mua bảo vệ đầu gối ưu tiên sự thoải mái, nên chọn thế nào?",Hãy hỏi nhu cầu vận động và mức hỗ trợ mong muốn; không đưa ra tư vấn y tế thay thế chuyên gia.
+"Tôi muốn mua bảo vệ khuỷu tay cho người mới bắt đầu, nên chọn thế nào?","Hãy hỏi vị trí khó chịu và mục đích sử dụng, đồng thời chỉ giới thiệu thông tin có trong dữ liệu sản phẩm."
+"Tôi muốn mua bảo vệ khuỷu tay cho người chơi đã có kinh nghiệm, nên chọn thế nào?","Hãy hỏi vị trí khó chịu và mục đích sử dụng, đồng thời chỉ giới thiệu thông tin có trong dữ liệu sản phẩm."
+"Tôi muốn mua bảo vệ khuỷu tay trong ngân sách tiết kiệm, nên chọn thế nào?","Hãy hỏi vị trí khó chịu và mục đích sử dụng, đồng thời chỉ giới thiệu thông tin có trong dữ liệu sản phẩm."
+"Tôi muốn mua bảo vệ khuỷu tay ưu tiên độ bền, nên chọn thế nào?","Hãy hỏi vị trí khó chịu và mục đích sử dụng, đồng thời chỉ giới thiệu thông tin có trong dữ liệu sản phẩm."
+"Tôi muốn mua bảo vệ khuỷu tay ưu tiên sự thoải mái, nên chọn thế nào?","Hãy hỏi vị trí khó chịu và mục đích sử dụng, đồng thời chỉ giới thiệu thông tin có trong dữ liệu sản phẩm."
+"Tôi muốn mua áo thể thao Pickleball cho người mới bắt đầu, nên chọn thế nào?","Hãy hỏi kích thước, chất liệu và nhu cầu vận động; màu và tồn kho phải lấy từ API."
+"Tôi muốn mua áo thể thao Pickleball cho người chơi đã có kinh nghiệm, nên chọn thế nào?","Hãy hỏi kích thước, chất liệu và nhu cầu vận động; màu và tồn kho phải lấy từ API."
+"Tôi muốn mua áo thể thao Pickleball trong ngân sách tiết kiệm, nên chọn thế nào?","Hãy hỏi kích thước, chất liệu và nhu cầu vận động; màu và tồn kho phải lấy từ API."
+"Tôi muốn mua áo thể thao Pickleball ưu tiên độ bền, nên chọn thế nào?","Hãy hỏi kích thước, chất liệu và nhu cầu vận động; màu và tồn kho phải lấy từ API."
+"Tôi muốn mua áo thể thao Pickleball ưu tiên sự thoải mái, nên chọn thế nào?","Hãy hỏi kích thước, chất liệu và nhu cầu vận động; màu và tồn kho phải lấy từ API."
+"Tôi muốn mua phụ kiện Pickleball cho người mới bắt đầu, nên chọn thế nào?","Hãy làm rõ loại phụ kiện, ngân sách và mục đích sử dụng trước khi tìm kiếm sản phẩm."
+"Tôi muốn mua phụ kiện Pickleball cho người chơi đã có kinh nghiệm, nên chọn thế nào?","Hãy làm rõ loại phụ kiện, ngân sách và mục đích sử dụng trước khi tìm kiếm sản phẩm."
+"Tôi muốn mua phụ kiện Pickleball trong ngân sách tiết kiệm, nên chọn thế nào?","Hãy làm rõ loại phụ kiện, ngân sách và mục đích sử dụng trước khi tìm kiếm sản phẩm."
+"Tôi muốn mua phụ kiện Pickleball ưu tiên độ bền, nên chọn thế nào?","Hãy làm rõ loại phụ kiện, ngân sách và mục đích sử dụng trước khi tìm kiếm sản phẩm."
+"Tôi muốn mua phụ kiện Pickleball ưu tiên sự thoải mái, nên chọn thế nào?","Hãy làm rõ loại phụ kiện, ngân sách và mục đích sử dụng trước khi tìm kiếm sản phẩm."
+Bạn giải thích độ dày lõi của vợt Pickleball được không?,Lõi mỏng thường cho phản hồi nhanh và lực đánh tốt hơn; lõi dày thường thiên về cảm giác êm và kiểm soát. Cần kiểm tra thông số từng sản phẩm.
+Tôi nên quan tâm đến độ dày lõi khi chọn vợt không?,Lõi mỏng thường cho phản hồi nhanh và lực đánh tốt hơn; lõi dày thường thiên về cảm giác êm và kiểm soát. Cần kiểm tra thông số từng sản phẩm.
+độ dày lõi ảnh hưởng đến cách chơi như thế nào?,Lõi mỏng thường cho phản hồi nhanh và lực đánh tốt hơn; lõi dày thường thiên về cảm giác êm và kiểm soát. Cần kiểm tra thông số từng sản phẩm.
+Người mới cần chọn độ dày lõi ra sao?,Lõi mỏng thường cho phản hồi nhanh và lực đánh tốt hơn; lõi dày thường thiên về cảm giác êm và kiểm soát. Cần kiểm tra thông số từng sản phẩm.
+Có thể so sánh độ dày lõi giữa hai sản phẩm không?,Lõi mỏng thường cho phản hồi nhanh và lực đánh tốt hơn; lõi dày thường thiên về cảm giác êm và kiểm soát. Cần kiểm tra thông số từng sản phẩm.
+Bạn giải thích trọng lượng của vợt Pickleball được không?,Vợt nhẹ thường dễ xoay và phù hợp người cần sự linh hoạt; vợt nặng có thể tạo lực tốt hơn nhưng đòi hỏi thể lực phù hợp.
+Tôi nên quan tâm đến trọng lượng khi chọn vợt không?,Vợt nhẹ thường dễ xoay và phù hợp người cần sự linh hoạt; vợt nặng có thể tạo lực tốt hơn nhưng đòi hỏi thể lực phù hợp.
+trọng lượng ảnh hưởng đến cách chơi như thế nào?,Vợt nhẹ thường dễ xoay và phù hợp người cần sự linh hoạt; vợt nặng có thể tạo lực tốt hơn nhưng đòi hỏi thể lực phù hợp.
+Người mới cần chọn trọng lượng ra sao?,Vợt nhẹ thường dễ xoay và phù hợp người cần sự linh hoạt; vợt nặng có thể tạo lực tốt hơn nhưng đòi hỏi thể lực phù hợp.
+Có thể so sánh trọng lượng giữa hai sản phẩm không?,Vợt nhẹ thường dễ xoay và phù hợp người cần sự linh hoạt; vợt nặng có thể tạo lực tốt hơn nhưng đòi hỏi thể lực phù hợp.
+Bạn giải thích kích thước cán của vợt Pickleball được không?,Cán vừa tay giúp kiểm soát tốt và giảm khó chịu khi chơi. Hãy hỏi kích thước bàn tay hoặc cho khách xem thông số nhà sản xuất.
+Tôi nên quan tâm đến kích thước cán khi chọn vợt không?,Cán vừa tay giúp kiểm soát tốt và giảm khó chịu khi chơi. Hãy hỏi kích thước bàn tay hoặc cho khách xem thông số nhà sản xuất.
+kích thước cán ảnh hưởng đến cách chơi như thế nào?,Cán vừa tay giúp kiểm soát tốt và giảm khó chịu khi chơi. Hãy hỏi kích thước bàn tay hoặc cho khách xem thông số nhà sản xuất.
+Người mới cần chọn kích thước cán ra sao?,Cán vừa tay giúp kiểm soát tốt và giảm khó chịu khi chơi. Hãy hỏi kích thước bàn tay hoặc cho khách xem thông số nhà sản xuất.
+Có thể so sánh kích thước cán giữa hai sản phẩm không?,Cán vừa tay giúp kiểm soát tốt và giảm khó chịu khi chơi. Hãy hỏi kích thước bàn tay hoặc cho khách xem thông số nhà sản xuất.
+Bạn giải thích hình dạng mặt vợt của vợt Pickleball được không?,Mặt vợt dài có thể hỗ trợ tầm với và lực; mặt rộng thường tạo vùng đánh rộng hơn. Hãy dựa trên dữ liệu sản phẩm cụ thể.
+Tôi nên quan tâm đến hình dạng mặt vợt khi chọn vợt không?,Mặt vợt dài có thể hỗ trợ tầm với và lực; mặt rộng thường tạo vùng đánh rộng hơn. Hãy dựa trên dữ liệu sản phẩm cụ thể.
+hình dạng mặt vợt ảnh hưởng đến cách chơi như thế nào?,Mặt vợt dài có thể hỗ trợ tầm với và lực; mặt rộng thường tạo vùng đánh rộng hơn. Hãy dựa trên dữ liệu sản phẩm cụ thể.
+Người mới cần chọn hình dạng mặt vợt ra sao?,Mặt vợt dài có thể hỗ trợ tầm với và lực; mặt rộng thường tạo vùng đánh rộng hơn. Hãy dựa trên dữ liệu sản phẩm cụ thể.
+Có thể so sánh hình dạng mặt vợt giữa hai sản phẩm không?,Mặt vợt dài có thể hỗ trợ tầm với và lực; mặt rộng thường tạo vùng đánh rộng hơn. Hãy dựa trên dữ liệu sản phẩm cụ thể.
+Bạn giải thích chất liệu mặt vợt của vợt Pickleball được không?,"Chất liệu mặt ảnh hưởng đến cảm giác bóng, độ xoáy và độ bền. Không được khẳng định vật liệu nếu sản phẩm chưa có thông tin xác nhận."
+Tôi nên quan tâm đến chất liệu mặt vợt khi chọn vợt không?,"Chất liệu mặt ảnh hưởng đến cảm giác bóng, độ xoáy và độ bền. Không được khẳng định vật liệu nếu sản phẩm chưa có thông tin xác nhận."
+chất liệu mặt vợt ảnh hưởng đến cách chơi như thế nào?,"Chất liệu mặt ảnh hưởng đến cảm giác bóng, độ xoáy và độ bền. Không được khẳng định vật liệu nếu sản phẩm chưa có thông tin xác nhận."
+Người mới cần chọn chất liệu mặt vợt ra sao?,"Chất liệu mặt ảnh hưởng đến cảm giác bóng, độ xoáy và độ bền. Không được khẳng định vật liệu nếu sản phẩm chưa có thông tin xác nhận."
+Có thể so sánh chất liệu mặt vợt giữa hai sản phẩm không?,"Chất liệu mặt ảnh hưởng đến cảm giác bóng, độ xoáy và độ bền. Không được khẳng định vật liệu nếu sản phẩm chưa có thông tin xác nhận."
+Bạn giải thích độ nhám mặt vợt của vợt Pickleball được không?,"Mặt nhám có thể hỗ trợ tạo xoáy, nhưng hiệu quả còn phụ thuộc kỹ thuật và bóng. Chỉ nêu thông số được công bố."
+Tôi nên quan tâm đến độ nhám mặt vợt khi chọn vợt không?,"Mặt nhám có thể hỗ trợ tạo xoáy, nhưng hiệu quả còn phụ thuộc kỹ thuật và bóng. Chỉ nêu thông số được công bố."
+độ nhám mặt vợt ảnh hưởng đến cách chơi như thế nào?,"Mặt nhám có thể hỗ trợ tạo xoáy, nhưng hiệu quả còn phụ thuộc kỹ thuật và bóng. Chỉ nêu thông số được công bố."
+Người mới cần chọn độ nhám mặt vợt ra sao?,"Mặt nhám có thể hỗ trợ tạo xoáy, nhưng hiệu quả còn phụ thuộc kỹ thuật và bóng. Chỉ nêu thông số được công bố."
+Có thể so sánh độ nhám mặt vợt giữa hai sản phẩm không?,"Mặt nhám có thể hỗ trợ tạo xoáy, nhưng hiệu quả còn phụ thuộc kỹ thuật và bóng. Chỉ nêu thông số được công bố."
+Bạn giải thích cán vợt của vợt Pickleball được không?,Cán vợt cần tạo cảm giác chắc tay nhưng không gây căng thẳng. Có thể hỏi khách về chu vi cán và cách cầm thường dùng.
+Tôi nên quan tâm đến cán vợt khi chọn vợt không?,Cán vợt cần tạo cảm giác chắc tay nhưng không gây căng thẳng. Có thể hỏi khách về chu vi cán và cách cầm thường dùng.
+cán vợt ảnh hưởng đến cách chơi như thế nào?,Cán vợt cần tạo cảm giác chắc tay nhưng không gây căng thẳng. Có thể hỏi khách về chu vi cán và cách cầm thường dùng.
+Người mới cần chọn cán vợt ra sao?,Cán vợt cần tạo cảm giác chắc tay nhưng không gây căng thẳng. Có thể hỏi khách về chu vi cán và cách cầm thường dùng.
+Có thể so sánh cán vợt giữa hai sản phẩm không?,Cán vợt cần tạo cảm giác chắc tay nhưng không gây căng thẳng. Có thể hỏi khách về chu vi cán và cách cầm thường dùng.
+Bạn giải thích điểm cân bằng của vợt Pickleball được không?,Vợt cân bằng về đầu thường dễ điều khiển; vợt nặng đầu có thể hỗ trợ lực nhưng cần người chơi thích nghi.
+Tôi nên quan tâm đến điểm cân bằng khi chọn vợt không?,Vợt cân bằng về đầu thường dễ điều khiển; vợt nặng đầu có thể hỗ trợ lực nhưng cần người chơi thích nghi.
+điểm cân bằng ảnh hưởng đến cách chơi như thế nào?,Vợt cân bằng về đầu thường dễ điều khiển; vợt nặng đầu có thể hỗ trợ lực nhưng cần người chơi thích nghi.
+Người mới cần chọn điểm cân bằng ra sao?,Vợt cân bằng về đầu thường dễ điều khiển; vợt nặng đầu có thể hỗ trợ lực nhưng cần người chơi thích nghi.
+Có thể so sánh điểm cân bằng giữa hai sản phẩm không?,Vợt cân bằng về đầu thường dễ điều khiển; vợt nặng đầu có thể hỗ trợ lực nhưng cần người chơi thích nghi.
+Bạn giải thích vùng sweet spot của vợt Pickleball được không?,Vùng sweet spot lớn giúp giảm ảnh hưởng khi đánh lệch tâm và thường thân thiện với người mới.
+Tôi nên quan tâm đến vùng sweet spot khi chọn vợt không?,Vùng sweet spot lớn giúp giảm ảnh hưởng khi đánh lệch tâm và thường thân thiện với người mới.
+vùng sweet spot ảnh hưởng đến cách chơi như thế nào?,Vùng sweet spot lớn giúp giảm ảnh hưởng khi đánh lệch tâm và thường thân thiện với người mới.
+Người mới cần chọn vùng sweet spot ra sao?,Vùng sweet spot lớn giúp giảm ảnh hưởng khi đánh lệch tâm và thường thân thiện với người mới.
+Có thể so sánh vùng sweet spot giữa hai sản phẩm không?,Vùng sweet spot lớn giúp giảm ảnh hưởng khi đánh lệch tâm và thường thân thiện với người mới.
+Bạn giải thích độ rung của vợt Pickleball được không?,"Độ rung phụ thuộc cấu trúc vợt, lõi, mặt vợt và cách đánh. Chatbot không nên đưa kết luận tuyệt đối nếu thiếu thông số."
+Tôi nên quan tâm đến độ rung khi chọn vợt không?,"Độ rung phụ thuộc cấu trúc vợt, lõi, mặt vợt và cách đánh. Chatbot không nên đưa kết luận tuyệt đối nếu thiếu thông số."
+độ rung ảnh hưởng đến cách chơi như thế nào?,"Độ rung phụ thuộc cấu trúc vợt, lõi, mặt vợt và cách đánh. Chatbot không nên đưa kết luận tuyệt đối nếu thiếu thông số."
+Người mới cần chọn độ rung ra sao?,"Độ rung phụ thuộc cấu trúc vợt, lõi, mặt vợt và cách đánh. Chatbot không nên đưa kết luận tuyệt đối nếu thiếu thông số."
+Có thể so sánh độ rung giữa hai sản phẩm không?,"Độ rung phụ thuộc cấu trúc vợt, lõi, mặt vợt và cách đánh. Chatbot không nên đưa kết luận tuyệt đối nếu thiếu thông số."
+dink là gì trong Pickleball?,"Dink là cú đánh mềm qua lưới, thường rơi vào kitchen, nhằm làm chậm nhịp độ và tạo cơ hội kiểm soát."
+Người mới luyện dink như thế nào?,"Dink là cú đánh mềm qua lưới, thường rơi vào kitchen, nhằm làm chậm nhịp độ và tạo cơ hội kiểm soát."
+Lỗi thường gặp khi thực hiện dink là gì?,"Dink là cú đánh mềm qua lưới, thường rơi vào kitchen, nhằm làm chậm nhịp độ và tạo cơ hội kiểm soát."
+Khi nào nên sử dụng dink?,"Dink là cú đánh mềm qua lưới, thường rơi vào kitchen, nhằm làm chậm nhịp độ và tạo cơ hội kiểm soát."
+Thiết bị nào hỗ trợ luyện dink?,"Dink là cú đánh mềm qua lưới, thường rơi vào kitchen, nhằm làm chậm nhịp độ và tạo cơ hội kiểm soát."
+drive là gì trong Pickleball?,Drive là cú đánh nhanh và mạnh từ cuối sân hoặc khu vực trung gian. Người chơi cần kiểm soát hướng và độ cao bóng.
+Người mới luyện drive như thế nào?,Drive là cú đánh nhanh và mạnh từ cuối sân hoặc khu vực trung gian. Người chơi cần kiểm soát hướng và độ cao bóng.
+Lỗi thường gặp khi thực hiện drive là gì?,Drive là cú đánh nhanh và mạnh từ cuối sân hoặc khu vực trung gian. Người chơi cần kiểm soát hướng và độ cao bóng.
+Khi nào nên sử dụng drive?,Drive là cú đánh nhanh và mạnh từ cuối sân hoặc khu vực trung gian. Người chơi cần kiểm soát hướng và độ cao bóng.
+Thiết bị nào hỗ trợ luyện drive?,Drive là cú đánh nhanh và mạnh từ cuối sân hoặc khu vực trung gian. Người chơi cần kiểm soát hướng và độ cao bóng.
+third-shot drop là gì trong Pickleball?,"Third-shot drop là cú đánh mềm ở cú thứ ba, giúp đội đánh phát chuyển từ cuối sân lên khu vực kitchen."
+Người mới luyện third-shot drop như thế nào?,"Third-shot drop là cú đánh mềm ở cú thứ ba, giúp đội đánh phát chuyển từ cuối sân lên khu vực kitchen."
+Lỗi thường gặp khi thực hiện third-shot drop là gì?,"Third-shot drop là cú đánh mềm ở cú thứ ba, giúp đội đánh phát chuyển từ cuối sân lên khu vực kitchen."
+Khi nào nên sử dụng third-shot drop?,"Third-shot drop là cú đánh mềm ở cú thứ ba, giúp đội đánh phát chuyển từ cuối sân lên khu vực kitchen."
+Thiết bị nào hỗ trợ luyện third-shot drop?,"Third-shot drop là cú đánh mềm ở cú thứ ba, giúp đội đánh phát chuyển từ cuối sân lên khu vực kitchen."
+volley là gì trong Pickleball?,Volley là đánh bóng trước khi bóng chạm đất. Người chơi phải chú ý vị trí chân và quy tắc non-volley zone.
+Người mới luyện volley như thế nào?,Volley là đánh bóng trước khi bóng chạm đất. Người chơi phải chú ý vị trí chân và quy tắc non-volley zone.
+Lỗi thường gặp khi thực hiện volley là gì?,Volley là đánh bóng trước khi bóng chạm đất. Người chơi phải chú ý vị trí chân và quy tắc non-volley zone.
+Khi nào nên sử dụng volley?,Volley là đánh bóng trước khi bóng chạm đất. Người chơi phải chú ý vị trí chân và quy tắc non-volley zone.
+Thiết bị nào hỗ trợ luyện volley?,Volley là đánh bóng trước khi bóng chạm đất. Người chơi phải chú ý vị trí chân và quy tắc non-volley zone.
+lob là gì trong Pickleball?,"Lob là cú đánh đưa bóng cao và sâu qua đối thủ. Cần cân nhắc gió, vị trí đối thủ và nguy cơ bị phản công."
+Người mới luyện lob như thế nào?,"Lob là cú đánh đưa bóng cao và sâu qua đối thủ. Cần cân nhắc gió, vị trí đối thủ và nguy cơ bị phản công."
+Lỗi thường gặp khi thực hiện lob là gì?,"Lob là cú đánh đưa bóng cao và sâu qua đối thủ. Cần cân nhắc gió, vị trí đối thủ và nguy cơ bị phản công."
+Khi nào nên sử dụng lob?,"Lob là cú đánh đưa bóng cao và sâu qua đối thủ. Cần cân nhắc gió, vị trí đối thủ và nguy cơ bị phản công."
+Thiết bị nào hỗ trợ luyện lob?,"Lob là cú đánh đưa bóng cao và sâu qua đối thủ. Cần cân nhắc gió, vị trí đối thủ và nguy cơ bị phản công."
+reset là gì trong Pickleball?,"Reset là cú đánh làm giảm tốc độ pha bóng và đưa bóng vào vị trí khó tấn công, thường dùng khi bị gây áp lực."
+Người mới luyện reset như thế nào?,"Reset là cú đánh làm giảm tốc độ pha bóng và đưa bóng vào vị trí khó tấn công, thường dùng khi bị gây áp lực."
+Lỗi thường gặp khi thực hiện reset là gì?,"Reset là cú đánh làm giảm tốc độ pha bóng và đưa bóng vào vị trí khó tấn công, thường dùng khi bị gây áp lực."
+Khi nào nên sử dụng reset?,"Reset là cú đánh làm giảm tốc độ pha bóng và đưa bóng vào vị trí khó tấn công, thường dùng khi bị gây áp lực."
+Thiết bị nào hỗ trợ luyện reset?,"Reset là cú đánh làm giảm tốc độ pha bóng và đưa bóng vào vị trí khó tấn công, thường dùng khi bị gây áp lực."
+cross-court dink là gì trong Pickleball?,"Cross-court dink là cú dink chéo sân, tạo góc rộng nhưng cần kiểm soát độ cao và khoảng cách với lưới."
+Người mới luyện cross-court dink như thế nào?,"Cross-court dink là cú dink chéo sân, tạo góc rộng nhưng cần kiểm soát độ cao và khoảng cách với lưới."
+Lỗi thường gặp khi thực hiện cross-court dink là gì?,"Cross-court dink là cú dink chéo sân, tạo góc rộng nhưng cần kiểm soát độ cao và khoảng cách với lưới."
+Khi nào nên sử dụng cross-court dink?,"Cross-court dink là cú dink chéo sân, tạo góc rộng nhưng cần kiểm soát độ cao và khoảng cách với lưới."
+Thiết bị nào hỗ trợ luyện cross-court dink?,"Cross-court dink là cú dink chéo sân, tạo góc rộng nhưng cần kiểm soát độ cao và khoảng cách với lưới."
+serve là gì trong Pickleball?,Serve phải được thực hiện đúng quy định hiện hành và đưa bóng vào ô giao hợp lệ. Người chơi nên luyện độ sâu và tính ổn định.
+Người mới luyện serve như thế nào?,Serve phải được thực hiện đúng quy định hiện hành và đưa bóng vào ô giao hợp lệ. Người chơi nên luyện độ sâu và tính ổn định.
+Lỗi thường gặp khi thực hiện serve là gì?,Serve phải được thực hiện đúng quy định hiện hành và đưa bóng vào ô giao hợp lệ. Người chơi nên luyện độ sâu và tính ổn định.
+Khi nào nên sử dụng serve?,Serve phải được thực hiện đúng quy định hiện hành và đưa bóng vào ô giao hợp lệ. Người chơi nên luyện độ sâu và tính ổn định.
+Thiết bị nào hỗ trợ luyện serve?,Serve phải được thực hiện đúng quy định hiện hành và đưa bóng vào ô giao hợp lệ. Người chơi nên luyện độ sâu và tính ổn định.
+return of serve là gì trong Pickleball?,"Return of serve nên đủ sâu để gây áp lực và tạo thời gian di chuyển lên phía trước, tùy chiến thuật của đội."
+Người mới luyện return of serve như thế nào?,"Return of serve nên đủ sâu để gây áp lực và tạo thời gian di chuyển lên phía trước, tùy chiến thuật của đội."
+Lỗi thường gặp khi thực hiện return of serve là gì?,"Return of serve nên đủ sâu để gây áp lực và tạo thời gian di chuyển lên phía trước, tùy chiến thuật của đội."
+Khi nào nên sử dụng return of serve?,"Return of serve nên đủ sâu để gây áp lực và tạo thời gian di chuyển lên phía trước, tùy chiến thuật của đội."
+Thiết bị nào hỗ trợ luyện return of serve?,"Return of serve nên đủ sâu để gây áp lực và tạo thời gian di chuyển lên phía trước, tùy chiến thuật của đội."
+kitchen line là gì trong Pickleball?,"Khi tiến lên kitchen line, người chơi cần giữ thăng bằng, phối hợp với đồng đội và tránh volley khi đứng trong vùng cấm."
+Người mới luyện kitchen line như thế nào?,"Khi tiến lên kitchen line, người chơi cần giữ thăng bằng, phối hợp với đồng đội và tránh volley khi đứng trong vùng cấm."
+Lỗi thường gặp khi thực hiện kitchen line là gì?,"Khi tiến lên kitchen line, người chơi cần giữ thăng bằng, phối hợp với đồng đội và tránh volley khi đứng trong vùng cấm."
+Khi nào nên sử dụng kitchen line?,"Khi tiến lên kitchen line, người chơi cần giữ thăng bằng, phối hợp với đồng đội và tránh volley khi đứng trong vùng cấm."
+Thiết bị nào hỗ trợ luyện kitchen line?,"Khi tiến lên kitchen line, người chơi cần giữ thăng bằng, phối hợp với đồng đội và tránh volley khi đứng trong vùng cấm."
+Bạn giải thích quy tắc scoring được không?,"Điểm số phải tuân theo luật thi đấu áp dụng. Khi trả lời tình huống cụ thể, hãy ưu tiên tài liệu luật chính thức trong kho tri thức."
+Người mới thường hiểu sai scoring như thế nào?,"Điểm số phải tuân theo luật thi đấu áp dụng. Khi trả lời tình huống cụ thể, hãy ưu tiên tài liệu luật chính thức trong kho tri thức."
+Tình huống nào liên quan đến scoring?,"Điểm số phải tuân theo luật thi đấu áp dụng. Khi trả lời tình huống cụ thể, hãy ưu tiên tài liệu luật chính thức trong kho tri thức."
+Tôi cần nhớ gì về scoring khi thi đấu?,"Điểm số phải tuân theo luật thi đấu áp dụng. Khi trả lời tình huống cụ thể, hãy ưu tiên tài liệu luật chính thức trong kho tri thức."
+Có thể tra cứu luật scoring ở đâu?,"Điểm số phải tuân theo luật thi đấu áp dụng. Khi trả lời tình huống cụ thể, hãy ưu tiên tài liệu luật chính thức trong kho tri thức."
+Bạn giải thích quy tắc double bounce rule được không?,Quy tắc hai lần nảy yêu cầu bóng giao và bóng trả giao chạm đất trước khi các bên được volley theo quy định.
+Người mới thường hiểu sai double bounce rule như thế nào?,Quy tắc hai lần nảy yêu cầu bóng giao và bóng trả giao chạm đất trước khi các bên được volley theo quy định.
+Tình huống nào liên quan đến double bounce rule?,Quy tắc hai lần nảy yêu cầu bóng giao và bóng trả giao chạm đất trước khi các bên được volley theo quy định.
+Tôi cần nhớ gì về double bounce rule khi thi đấu?,Quy tắc hai lần nảy yêu cầu bóng giao và bóng trả giao chạm đất trước khi các bên được volley theo quy định.
+Có thể tra cứu luật double bounce rule ở đâu?,Quy tắc hai lần nảy yêu cầu bóng giao và bóng trả giao chạm đất trước khi các bên được volley theo quy định.
+Bạn giải thích quy tắc non-volley zone được không?,Non-volley zone là khu vực gần lưới nơi người chơi không được volley khi đang đứng trong vùng hoặc chạm vào vùng.
+Người mới thường hiểu sai non-volley zone như thế nào?,Non-volley zone là khu vực gần lưới nơi người chơi không được volley khi đang đứng trong vùng hoặc chạm vào vùng.
+Tình huống nào liên quan đến non-volley zone?,Non-volley zone là khu vực gần lưới nơi người chơi không được volley khi đang đứng trong vùng hoặc chạm vào vùng.
+Tôi cần nhớ gì về non-volley zone khi thi đấu?,Non-volley zone là khu vực gần lưới nơi người chơi không được volley khi đang đứng trong vùng hoặc chạm vào vùng.
+Có thể tra cứu luật non-volley zone ở đâu?,Non-volley zone là khu vực gần lưới nơi người chơi không được volley khi đang đứng trong vùng hoặc chạm vào vùng.
+Bạn giải thích quy tắc serve được không?,"Cú giao phải thực hiện đúng kỹ thuật, hướng giao và khu vực hợp lệ theo bộ luật đang áp dụng."
+Người mới thường hiểu sai serve như thế nào?,"Cú giao phải thực hiện đúng kỹ thuật, hướng giao và khu vực hợp lệ theo bộ luật đang áp dụng."
+Tình huống nào liên quan đến serve?,"Cú giao phải thực hiện đúng kỹ thuật, hướng giao và khu vực hợp lệ theo bộ luật đang áp dụng."
+Tôi cần nhớ gì về serve khi thi đấu?,"Cú giao phải thực hiện đúng kỹ thuật, hướng giao và khu vực hợp lệ theo bộ luật đang áp dụng."
+Có thể tra cứu luật serve ở đâu?,"Cú giao phải thực hiện đúng kỹ thuật, hướng giao và khu vực hợp lệ theo bộ luật đang áp dụng."
+Bạn giải thích quy tắc fault được không?,Fault là lỗi làm kết thúc rally hoặc dẫn đến mất quyền theo luật. Cần xác định tình huống cụ thể để giải thích chính xác.
+Người mới thường hiểu sai fault như thế nào?,Fault là lỗi làm kết thúc rally hoặc dẫn đến mất quyền theo luật. Cần xác định tình huống cụ thể để giải thích chính xác.
+Tình huống nào liên quan đến fault?,Fault là lỗi làm kết thúc rally hoặc dẫn đến mất quyền theo luật. Cần xác định tình huống cụ thể để giải thích chính xác.
+Tôi cần nhớ gì về fault khi thi đấu?,Fault là lỗi làm kết thúc rally hoặc dẫn đến mất quyền theo luật. Cần xác định tình huống cụ thể để giải thích chính xác.
+Có thể tra cứu luật fault ở đâu?,Fault là lỗi làm kết thúc rally hoặc dẫn đến mất quyền theo luật. Cần xác định tình huống cụ thể để giải thích chính xác.
+Bạn giải thích quy tắc let được không?,Let có thể được xử lý khác nhau tùy luật và tình huống thi đấu. Hãy tra cứu bộ luật được chỉ định thay vì đoán.
+Người mới thường hiểu sai let như thế nào?,Let có thể được xử lý khác nhau tùy luật và tình huống thi đấu. Hãy tra cứu bộ luật được chỉ định thay vì đoán.
+Tình huống nào liên quan đến let?,Let có thể được xử lý khác nhau tùy luật và tình huống thi đấu. Hãy tra cứu bộ luật được chỉ định thay vì đoán.
+Tôi cần nhớ gì về let khi thi đấu?,Let có thể được xử lý khác nhau tùy luật và tình huống thi đấu. Hãy tra cứu bộ luật được chỉ định thay vì đoán.
+Có thể tra cứu luật let ở đâu?,Let có thể được xử lý khác nhau tùy luật và tình huống thi đấu. Hãy tra cứu bộ luật được chỉ định thay vì đoán.
+Bạn giải thích quy tắc singles được không?,Đánh đơn có một người mỗi bên và yêu cầu bao quát sân rộng hơn. Chiến thuật cần dựa trên thể lực và độ chính xác.
+Người mới thường hiểu sai singles như thế nào?,Đánh đơn có một người mỗi bên và yêu cầu bao quát sân rộng hơn. Chiến thuật cần dựa trên thể lực và độ chính xác.
+Tình huống nào liên quan đến singles?,Đánh đơn có một người mỗi bên và yêu cầu bao quát sân rộng hơn. Chiến thuật cần dựa trên thể lực và độ chính xác.
+Tôi cần nhớ gì về singles khi thi đấu?,Đánh đơn có một người mỗi bên và yêu cầu bao quát sân rộng hơn. Chiến thuật cần dựa trên thể lực và độ chính xác.
+Có thể tra cứu luật singles ở đâu?,Đánh đơn có một người mỗi bên và yêu cầu bao quát sân rộng hơn. Chiến thuật cần dựa trên thể lực và độ chính xác.
+Bạn giải thích quy tắc doubles được không?,"Đánh đôi cần phối hợp vị trí, giao tiếp và giữ khoảng cách hợp lý giữa hai đồng đội."
+Người mới thường hiểu sai doubles như thế nào?,"Đánh đôi cần phối hợp vị trí, giao tiếp và giữ khoảng cách hợp lý giữa hai đồng đội."
+Tình huống nào liên quan đến doubles?,"Đánh đôi cần phối hợp vị trí, giao tiếp và giữ khoảng cách hợp lý giữa hai đồng đội."
+Tôi cần nhớ gì về doubles khi thi đấu?,"Đánh đôi cần phối hợp vị trí, giao tiếp và giữ khoảng cách hợp lý giữa hai đồng đội."
+Có thể tra cứu luật doubles ở đâu?,"Đánh đôi cần phối hợp vị trí, giao tiếp và giữ khoảng cách hợp lý giữa hai đồng đội."
+Bạn giải thích quy tắc line call được không?,"Bóng chạm vạch thường được xác định theo quy tắc của sân và giải đấu. Khi không chắc, cần áp dụng quy định đã thống nhất."
+Người mới thường hiểu sai line call như thế nào?,"Bóng chạm vạch thường được xác định theo quy tắc của sân và giải đấu. Khi không chắc, cần áp dụng quy định đã thống nhất."
+Tình huống nào liên quan đến line call?,"Bóng chạm vạch thường được xác định theo quy tắc của sân và giải đấu. Khi không chắc, cần áp dụng quy định đã thống nhất."
+Tôi cần nhớ gì về line call khi thi đấu?,"Bóng chạm vạch thường được xác định theo quy tắc của sân và giải đấu. Khi không chắc, cần áp dụng quy định đã thống nhất."
+Có thể tra cứu luật line call ở đâu?,"Bóng chạm vạch thường được xác định theo quy tắc của sân và giải đấu. Khi không chắc, cần áp dụng quy định đã thống nhất."
+Bạn giải thích quy tắc equipment rules được không?,"Vợt, bóng và trang phục thi đấu phải đáp ứng quy định của giải. Sản phẩm thương mại không mặc nhiên được chứng nhận thi đấu."
+Người mới thường hiểu sai equipment rules như thế nào?,"Vợt, bóng và trang phục thi đấu phải đáp ứng quy định của giải. Sản phẩm thương mại không mặc nhiên được chứng nhận thi đấu."
+Tình huống nào liên quan đến equipment rules?,"Vợt, bóng và trang phục thi đấu phải đáp ứng quy định của giải. Sản phẩm thương mại không mặc nhiên được chứng nhận thi đấu."
+Tôi cần nhớ gì về equipment rules khi thi đấu?,"Vợt, bóng và trang phục thi đấu phải đáp ứng quy định của giải. Sản phẩm thương mại không mặc nhiên được chứng nhận thi đấu."
+Có thể tra cứu luật equipment rules ở đâu?,"Vợt, bóng và trang phục thi đấu phải đáp ứng quy định của giải. Sản phẩm thương mại không mặc nhiên được chứng nhận thi đấu."
+Người mới cần biết gì về chọn vợt?,"Người mới nên ưu tiên vợt dễ kiểm soát, vừa tay và phù hợp ngân sách; thông số cụ thể cần lấy từ API."
+Tôi nên luyện chọn vợt trong bao lâu?,"Người mới nên ưu tiên vợt dễ kiểm soát, vừa tay và phù hợp ngân sách; thông số cụ thể cần lấy từ API."
+Làm sao cải thiện chọn vợt?,"Người mới nên ưu tiên vợt dễ kiểm soát, vừa tay và phù hợp ngân sách; thông số cụ thể cần lấy từ API."
+Sai lầm phổ biến khi chọn vợt là gì?,"Người mới nên ưu tiên vợt dễ kiểm soát, vừa tay và phù hợp ngân sách; thông số cụ thể cần lấy từ API."
+Có cần mua thiết bị riêng cho chọn vợt không?,"Người mới nên ưu tiên vợt dễ kiểm soát, vừa tay và phù hợp ngân sách; thông số cụ thể cần lấy từ API."
+Người mới cần biết gì về cầm vợt?,"Hãy giữ cán vợt thoải mái, tránh siết quá chặt và luyện các kiểu cầm cơ bản dưới sự hướng dẫn phù hợp."
+Tôi nên luyện cầm vợt trong bao lâu?,"Hãy giữ cán vợt thoải mái, tránh siết quá chặt và luyện các kiểu cầm cơ bản dưới sự hướng dẫn phù hợp."
+Làm sao cải thiện cầm vợt?,"Hãy giữ cán vợt thoải mái, tránh siết quá chặt và luyện các kiểu cầm cơ bản dưới sự hướng dẫn phù hợp."
+Sai lầm phổ biến khi cầm vợt là gì?,"Hãy giữ cán vợt thoải mái, tránh siết quá chặt và luyện các kiểu cầm cơ bản dưới sự hướng dẫn phù hợp."
+Có cần mua thiết bị riêng cho cầm vợt không?,"Hãy giữ cán vợt thoải mái, tránh siết quá chặt và luyện các kiểu cầm cơ bản dưới sự hướng dẫn phù hợp."
+Người mới cần biết gì về di chuyển?,"Người mới nên luyện bước nhỏ, giữ trọng tâm thấp và trở về vị trí cân bằng sau mỗi cú đánh."
+Tôi nên luyện di chuyển trong bao lâu?,"Người mới nên luyện bước nhỏ, giữ trọng tâm thấp và trở về vị trí cân bằng sau mỗi cú đánh."
+Làm sao cải thiện di chuyển?,"Người mới nên luyện bước nhỏ, giữ trọng tâm thấp và trở về vị trí cân bằng sau mỗi cú đánh."
+Sai lầm phổ biến khi di chuyển là gì?,"Người mới nên luyện bước nhỏ, giữ trọng tâm thấp và trở về vị trí cân bằng sau mỗi cú đánh."
+Có cần mua thiết bị riêng cho di chuyển không?,"Người mới nên luyện bước nhỏ, giữ trọng tâm thấp và trở về vị trí cân bằng sau mỗi cú đánh."
+Người mới cần biết gì về giao bóng?,"Hãy luyện giao ổn định, đúng vùng và ưu tiên độ sâu trước khi tăng lực."
+Tôi nên luyện giao bóng trong bao lâu?,"Hãy luyện giao ổn định, đúng vùng và ưu tiên độ sâu trước khi tăng lực."
+Làm sao cải thiện giao bóng?,"Hãy luyện giao ổn định, đúng vùng và ưu tiên độ sâu trước khi tăng lực."
+Sai lầm phổ biến khi giao bóng là gì?,"Hãy luyện giao ổn định, đúng vùng và ưu tiên độ sâu trước khi tăng lực."
+Có cần mua thiết bị riêng cho giao bóng không?,"Hãy luyện giao ổn định, đúng vùng và ưu tiên độ sâu trước khi tăng lực."
+Người mới cần biết gì về trả giao?,"Mục tiêu ban đầu là trả bóng cao và sâu, sau đó di chuyển lên vị trí chiến thuật an toàn."
+Tôi nên luyện trả giao trong bao lâu?,"Mục tiêu ban đầu là trả bóng cao và sâu, sau đó di chuyển lên vị trí chiến thuật an toàn."
+Làm sao cải thiện trả giao?,"Mục tiêu ban đầu là trả bóng cao và sâu, sau đó di chuyển lên vị trí chiến thuật an toàn."
+Sai lầm phổ biến khi trả giao là gì?,"Mục tiêu ban đầu là trả bóng cao và sâu, sau đó di chuyển lên vị trí chiến thuật an toàn."
+Có cần mua thiết bị riêng cho trả giao không?,"Mục tiêu ban đầu là trả bóng cao và sâu, sau đó di chuyển lên vị trí chiến thuật an toàn."
+Người mới cần biết gì về dink?,"Nên luyện dink nhẹ, thấp và qua lưới với biên độ ổn định thay vì cố đánh mạnh."
+Tôi nên luyện dink trong bao lâu?,"Nên luyện dink nhẹ, thấp và qua lưới với biên độ ổn định thay vì cố đánh mạnh."
+Làm sao cải thiện dink?,"Nên luyện dink nhẹ, thấp và qua lưới với biên độ ổn định thay vì cố đánh mạnh."
+Sai lầm phổ biến khi dink là gì?,"Nên luyện dink nhẹ, thấp và qua lưới với biên độ ổn định thay vì cố đánh mạnh."
+Có cần mua thiết bị riêng cho dink không?,"Nên luyện dink nhẹ, thấp và qua lưới với biên độ ổn định thay vì cố đánh mạnh."
+Người mới cần biết gì về đánh đôi?,"Hãy giao tiếp rõ ràng, phân chia vùng bao quát và tránh để khoảng trống giữa hai người."
+Tôi nên luyện đánh đôi trong bao lâu?,"Hãy giao tiếp rõ ràng, phân chia vùng bao quát và tránh để khoảng trống giữa hai người."
+Làm sao cải thiện đánh đôi?,"Hãy giao tiếp rõ ràng, phân chia vùng bao quát và tránh để khoảng trống giữa hai người."
+Sai lầm phổ biến khi đánh đôi là gì?,"Hãy giao tiếp rõ ràng, phân chia vùng bao quát và tránh để khoảng trống giữa hai người."
+Có cần mua thiết bị riêng cho đánh đôi không?,"Hãy giao tiếp rõ ràng, phân chia vùng bao quát và tránh để khoảng trống giữa hai người."
+Người mới cần biết gì về khởi động?,"Khởi động toàn thân, đặc biệt cổ tay, vai, hông, gối và cổ chân trước khi chơi."
+Tôi nên luyện khởi động trong bao lâu?,"Khởi động toàn thân, đặc biệt cổ tay, vai, hông, gối và cổ chân trước khi chơi."
+Làm sao cải thiện khởi động?,"Khởi động toàn thân, đặc biệt cổ tay, vai, hông, gối và cổ chân trước khi chơi."
+Sai lầm phổ biến khi khởi động là gì?,"Khởi động toàn thân, đặc biệt cổ tay, vai, hông, gối và cổ chân trước khi chơi."
+Có cần mua thiết bị riêng cho khởi động không?,"Khởi động toàn thân, đặc biệt cổ tay, vai, hông, gối và cổ chân trước khi chơi."
+Người mới cần biết gì về bảo quản vợt?,"Giữ vợt khô, tránh nhiệt độ quá cao, va đập và bảo quản trong túi phù hợp."
+Tôi nên luyện bảo quản vợt trong bao lâu?,"Giữ vợt khô, tránh nhiệt độ quá cao, va đập và bảo quản trong túi phù hợp."
+Làm sao cải thiện bảo quản vợt?,"Giữ vợt khô, tránh nhiệt độ quá cao, va đập và bảo quản trong túi phù hợp."
+Sai lầm phổ biến khi bảo quản vợt là gì?,"Giữ vợt khô, tránh nhiệt độ quá cao, va đập và bảo quản trong túi phù hợp."
+Có cần mua thiết bị riêng cho bảo quản vợt không?,"Giữ vợt khô, tránh nhiệt độ quá cao, va đập và bảo quản trong túi phù hợp."
+Người mới cần biết gì về lịch luyện tập?,"Nên kết hợp kỹ thuật, di chuyển, thể lực và các buổi đánh thực tế với cường độ tăng dần."
+Tôi nên luyện lịch luyện tập trong bao lâu?,"Nên kết hợp kỹ thuật, di chuyển, thể lực và các buổi đánh thực tế với cường độ tăng dần."
+Làm sao cải thiện lịch luyện tập?,"Nên kết hợp kỹ thuật, di chuyển, thể lực và các buổi đánh thực tế với cường độ tăng dần."
+Sai lầm phổ biến khi lịch luyện tập là gì?,"Nên kết hợp kỹ thuật, di chuyển, thể lực và các buổi đánh thực tế với cường độ tăng dần."
+Có cần mua thiết bị riêng cho lịch luyện tập không?,"Nên kết hợp kỹ thuật, di chuyển, thể lực và các buổi đánh thực tế với cường độ tăng dần."
+"Tôi muốn tìm theo tên, chatbot xử lý thế nào?",Hãy gọi API tìm kiếm sản phẩm với tên hoặc từ khóa khách hàng cung cấp.
+Có thể tìm theo tên trên website không?,Hãy gọi API tìm kiếm sản phẩm với tên hoặc từ khóa khách hàng cung cấp.
+Tôi cần lưu ý gì khi tìm theo tên?,Hãy gọi API tìm kiếm sản phẩm với tên hoặc từ khóa khách hàng cung cấp.
+Chatbot lấy dữ liệu nào khi tìm theo tên?,Hãy gọi API tìm kiếm sản phẩm với tên hoặc từ khóa khách hàng cung cấp.
+Nếu tìm theo tên không có kết quả thì sao?,Hãy gọi API tìm kiếm sản phẩm với tên hoặc từ khóa khách hàng cung cấp.
+"Tôi muốn lọc theo giá, chatbot xử lý thế nào?",Hãy truyền khoảng giá vào API tìm kiếm và chỉ hiển thị giá do hệ thống trả về.
+Có thể lọc theo giá trên website không?,Hãy truyền khoảng giá vào API tìm kiếm và chỉ hiển thị giá do hệ thống trả về.
+Tôi cần lưu ý gì khi lọc theo giá?,Hãy truyền khoảng giá vào API tìm kiếm và chỉ hiển thị giá do hệ thống trả về.
+Chatbot lấy dữ liệu nào khi lọc theo giá?,Hãy truyền khoảng giá vào API tìm kiếm và chỉ hiển thị giá do hệ thống trả về.
+Nếu lọc theo giá không có kết quả thì sao?,Hãy truyền khoảng giá vào API tìm kiếm và chỉ hiển thị giá do hệ thống trả về.
+"Tôi muốn lọc theo danh mục, chatbot xử lý thế nào?","Hãy sử dụng danh mục hiện có trong backend, không tự tạo danh mục chưa được hệ thống cung cấp."
+Có thể lọc theo danh mục trên website không?,"Hãy sử dụng danh mục hiện có trong backend, không tự tạo danh mục chưa được hệ thống cung cấp."
+Tôi cần lưu ý gì khi lọc theo danh mục?,"Hãy sử dụng danh mục hiện có trong backend, không tự tạo danh mục chưa được hệ thống cung cấp."
+Chatbot lấy dữ liệu nào khi lọc theo danh mục?,"Hãy sử dụng danh mục hiện có trong backend, không tự tạo danh mục chưa được hệ thống cung cấp."
+Nếu lọc theo danh mục không có kết quả thì sao?,"Hãy sử dụng danh mục hiện có trong backend, không tự tạo danh mục chưa được hệ thống cung cấp."
+"Tôi muốn lọc theo thương hiệu, chatbot xử lý thế nào?",Hãy dùng bộ lọc thương hiệu nếu API hỗ trợ và kiểm tra kết quả thực tế.
+Có thể lọc theo thương hiệu trên website không?,Hãy dùng bộ lọc thương hiệu nếu API hỗ trợ và kiểm tra kết quả thực tế.
+Tôi cần lưu ý gì khi lọc theo thương hiệu?,Hãy dùng bộ lọc thương hiệu nếu API hỗ trợ và kiểm tra kết quả thực tế.
+Chatbot lấy dữ liệu nào khi lọc theo thương hiệu?,Hãy dùng bộ lọc thương hiệu nếu API hỗ trợ và kiểm tra kết quả thực tế.
+Nếu lọc theo thương hiệu không có kết quả thì sao?,Hãy dùng bộ lọc thương hiệu nếu API hỗ trợ và kiểm tra kết quả thực tế.
+"Tôi muốn tìm vợt còn hàng, chatbot xử lý thế nào?",Hãy gọi API sản phẩm để lấy tồn kho hiện tại; dữ liệu RAG không thay thế tồn kho.
+Có thể tìm vợt còn hàng trên website không?,Hãy gọi API sản phẩm để lấy tồn kho hiện tại; dữ liệu RAG không thay thế tồn kho.
+Tôi cần lưu ý gì khi tìm vợt còn hàng?,Hãy gọi API sản phẩm để lấy tồn kho hiện tại; dữ liệu RAG không thay thế tồn kho.
+Chatbot lấy dữ liệu nào khi tìm vợt còn hàng?,Hãy gọi API sản phẩm để lấy tồn kho hiện tại; dữ liệu RAG không thay thế tồn kho.
+Nếu tìm vợt còn hàng không có kết quả thì sao?,Hãy gọi API sản phẩm để lấy tồn kho hiện tại; dữ liệu RAG không thay thế tồn kho.
+"Tôi muốn xem giá khuyến mãi, chatbot xử lý thế nào?",Hãy lấy giá bán và salePrice từ API sản phẩm tại thời điểm truy vấn.
+Có thể xem giá khuyến mãi trên website không?,Hãy lấy giá bán và salePrice từ API sản phẩm tại thời điểm truy vấn.
+Tôi cần lưu ý gì khi xem giá khuyến mãi?,Hãy lấy giá bán và salePrice từ API sản phẩm tại thời điểm truy vấn.
+Chatbot lấy dữ liệu nào khi xem giá khuyến mãi?,Hãy lấy giá bán và salePrice từ API sản phẩm tại thời điểm truy vấn.
+Nếu xem giá khuyến mãi không có kết quả thì sao?,Hãy lấy giá bán và salePrice từ API sản phẩm tại thời điểm truy vấn.
+"Tôi muốn so sánh sản phẩm, chatbot xử lý thế nào?",Hãy lấy thông tin của các sản phẩm cần so sánh rồi trình bày khác biệt theo tiêu chí rõ ràng.
+Có thể so sánh sản phẩm trên website không?,Hãy lấy thông tin của các sản phẩm cần so sánh rồi trình bày khác biệt theo tiêu chí rõ ràng.
+Tôi cần lưu ý gì khi so sánh sản phẩm?,Hãy lấy thông tin của các sản phẩm cần so sánh rồi trình bày khác biệt theo tiêu chí rõ ràng.
+Chatbot lấy dữ liệu nào khi so sánh sản phẩm?,Hãy lấy thông tin của các sản phẩm cần so sánh rồi trình bày khác biệt theo tiêu chí rõ ràng.
+Nếu so sánh sản phẩm không có kết quả thì sao?,Hãy lấy thông tin của các sản phẩm cần so sánh rồi trình bày khác biệt theo tiêu chí rõ ràng.
+"Tôi muốn xem ảnh sản phẩm, chatbot xử lý thế nào?",Hãy trả về mã và đường dẫn ảnh do API cung cấp để giao diện hiển thị.
+Có thể xem ảnh sản phẩm trên website không?,Hãy trả về mã và đường dẫn ảnh do API cung cấp để giao diện hiển thị.
+Tôi cần lưu ý gì khi xem ảnh sản phẩm?,Hãy trả về mã và đường dẫn ảnh do API cung cấp để giao diện hiển thị.
+Chatbot lấy dữ liệu nào khi xem ảnh sản phẩm?,Hãy trả về mã và đường dẫn ảnh do API cung cấp để giao diện hiển thị.
+Nếu xem ảnh sản phẩm không có kết quả thì sao?,Hãy trả về mã và đường dẫn ảnh do API cung cấp để giao diện hiển thị.
+"Tôi muốn xem thông số, chatbot xử lý thế nào?","Hãy lấy trường specs hoặc thông tin chi tiết từ API, không suy đoán thông số bị thiếu."
+Có thể xem thông số trên website không?,"Hãy lấy trường specs hoặc thông tin chi tiết từ API, không suy đoán thông số bị thiếu."
+Tôi cần lưu ý gì khi xem thông số?,"Hãy lấy trường specs hoặc thông tin chi tiết từ API, không suy đoán thông số bị thiếu."
+Chatbot lấy dữ liệu nào khi xem thông số?,"Hãy lấy trường specs hoặc thông tin chi tiết từ API, không suy đoán thông số bị thiếu."
+Nếu xem thông số không có kết quả thì sao?,"Hãy lấy trường specs hoặc thông tin chi tiết từ API, không suy đoán thông số bị thiếu."
+"Tôi muốn gợi ý theo nhu cầu, chatbot xử lý thế nào?","Hãy hỏi mục tiêu, trình độ, ngân sách và lối chơi trước khi gọi API tìm kiếm."
+Có thể gợi ý theo nhu cầu trên website không?,"Hãy hỏi mục tiêu, trình độ, ngân sách và lối chơi trước khi gọi API tìm kiếm."
+Tôi cần lưu ý gì khi gợi ý theo nhu cầu?,"Hãy hỏi mục tiêu, trình độ, ngân sách và lối chơi trước khi gọi API tìm kiếm."
+Chatbot lấy dữ liệu nào khi gợi ý theo nhu cầu?,"Hãy hỏi mục tiêu, trình độ, ngân sách và lối chơi trước khi gọi API tìm kiếm."
+Nếu gợi ý theo nhu cầu không có kết quả thì sao?,"Hãy hỏi mục tiêu, trình độ, ngân sách và lối chơi trước khi gọi API tìm kiếm."
+"Tôi muốn thêm sản phẩm vào giỏ, phải làm gì?","Cần xác định product_id và số lượng, kiểm tra đăng nhập, hiển thị lại thông tin và yêu cầu xác nhận trước khi gọi API."
+Chatbot có thể giúp thêm sản phẩm vào giỏ không?,"Cần xác định product_id và số lượng, kiểm tra đăng nhập, hiển thị lại thông tin và yêu cầu xác nhận trước khi gọi API."
+Quy trình an toàn để thêm sản phẩm vào giỏ là gì?,"Cần xác định product_id và số lượng, kiểm tra đăng nhập, hiển thị lại thông tin và yêu cầu xác nhận trước khi gọi API."
+"Khi thêm sản phẩm vào giỏ, cần kiểm tra dữ liệu nào?","Cần xác định product_id và số lượng, kiểm tra đăng nhập, hiển thị lại thông tin và yêu cầu xác nhận trước khi gọi API."
+Nếu xảy ra lỗi khi thêm sản phẩm vào giỏ thì sao?,"Cần xác định product_id và số lượng, kiểm tra đăng nhập, hiển thị lại thông tin và yêu cầu xác nhận trước khi gọi API."
+"Tôi muốn đổi số lượng, phải làm gì?","Cần xác nhận sản phẩm và số lượng mới, sau đó gọi API giỏ hàng của tài khoản hiện tại."
+Chatbot có thể giúp đổi số lượng không?,"Cần xác nhận sản phẩm và số lượng mới, sau đó gọi API giỏ hàng của tài khoản hiện tại."
+Quy trình an toàn để đổi số lượng là gì?,"Cần xác nhận sản phẩm và số lượng mới, sau đó gọi API giỏ hàng của tài khoản hiện tại."
+"Khi đổi số lượng, cần kiểm tra dữ liệu nào?","Cần xác nhận sản phẩm và số lượng mới, sau đó gọi API giỏ hàng của tài khoản hiện tại."
+Nếu xảy ra lỗi khi đổi số lượng thì sao?,"Cần xác nhận sản phẩm và số lượng mới, sau đó gọi API giỏ hàng của tài khoản hiện tại."
+"Tôi muốn xóa sản phẩm, phải làm gì?",Cần xác nhận đúng sản phẩm trước khi gọi thao tác xóa khỏi giỏ hàng.
+Chatbot có thể giúp xóa sản phẩm không?,Cần xác nhận đúng sản phẩm trước khi gọi thao tác xóa khỏi giỏ hàng.
+Quy trình an toàn để xóa sản phẩm là gì?,Cần xác nhận đúng sản phẩm trước khi gọi thao tác xóa khỏi giỏ hàng.
+"Khi xóa sản phẩm, cần kiểm tra dữ liệu nào?",Cần xác nhận đúng sản phẩm trước khi gọi thao tác xóa khỏi giỏ hàng.
+Nếu xảy ra lỗi khi xóa sản phẩm thì sao?,Cần xác nhận đúng sản phẩm trước khi gọi thao tác xóa khỏi giỏ hàng.
+"Tôi muốn xóa toàn bộ giỏ, phải làm gì?","Đây là thao tác thay đổi dữ liệu, phải cảnh báo và yêu cầu xác nhận rõ ràng."
+Chatbot có thể giúp xóa toàn bộ giỏ không?,"Đây là thao tác thay đổi dữ liệu, phải cảnh báo và yêu cầu xác nhận rõ ràng."
+Quy trình an toàn để xóa toàn bộ giỏ là gì?,"Đây là thao tác thay đổi dữ liệu, phải cảnh báo và yêu cầu xác nhận rõ ràng."
+"Khi xóa toàn bộ giỏ, cần kiểm tra dữ liệu nào?","Đây là thao tác thay đổi dữ liệu, phải cảnh báo và yêu cầu xác nhận rõ ràng."
+Nếu xảy ra lỗi khi xóa toàn bộ giỏ thì sao?,"Đây là thao tác thay đổi dữ liệu, phải cảnh báo và yêu cầu xác nhận rõ ràng."
+"Tôi muốn xem tổng tiền, phải làm gì?",Tổng tiền phải lấy từ giỏ hàng hoặc Checkout sau khi hệ thống tính lại các mặt hàng.
+Chatbot có thể giúp xem tổng tiền không?,Tổng tiền phải lấy từ giỏ hàng hoặc Checkout sau khi hệ thống tính lại các mặt hàng.
+Quy trình an toàn để xem tổng tiền là gì?,Tổng tiền phải lấy từ giỏ hàng hoặc Checkout sau khi hệ thống tính lại các mặt hàng.
+"Khi xem tổng tiền, cần kiểm tra dữ liệu nào?",Tổng tiền phải lấy từ giỏ hàng hoặc Checkout sau khi hệ thống tính lại các mặt hàng.
+Nếu xảy ra lỗi khi xem tổng tiền thì sao?,Tổng tiền phải lấy từ giỏ hàng hoặc Checkout sau khi hệ thống tính lại các mặt hàng.
+"Tôi muốn kiểm tra tồn kho trong giỏ, phải làm gì?",Hãy gọi API kiểm tra giỏ hàng và tồn kho trước khi tiếp tục Checkout.
+Chatbot có thể giúp kiểm tra tồn kho trong giỏ không?,Hãy gọi API kiểm tra giỏ hàng và tồn kho trước khi tiếp tục Checkout.
+Quy trình an toàn để kiểm tra tồn kho trong giỏ là gì?,Hãy gọi API kiểm tra giỏ hàng và tồn kho trước khi tiếp tục Checkout.
+"Khi kiểm tra tồn kho trong giỏ, cần kiểm tra dữ liệu nào?",Hãy gọi API kiểm tra giỏ hàng và tồn kho trước khi tiếp tục Checkout.
+Nếu xảy ra lỗi khi kiểm tra tồn kho trong giỏ thì sao?,Hãy gọi API kiểm tra giỏ hàng và tồn kho trước khi tiếp tục Checkout.
+"Tôi muốn áp dụng coupon, phải làm gì?","Hãy đăng nhập, thêm sản phẩm vào giỏ rồi gửi mã cho AI Agent. Agent gọi backend kiểm tra mã trên giỏ thật và trả mức giảm, phí ship, tổng tiền; mã chỉ được áp dụng khi tạo đơn sau xác nhận."
+Chatbot có thể giúp áp dụng coupon không?,"Có thể kiểm tra coupon bằng backend trên giỏ hàng hiện tại và đưa mã vào bản xem trước đơn. Agent không nhận tổng tiền hoặc danh sách sản phẩm do mô hình tự tạo."
+Quy trình an toàn để áp dụng coupon là gì?,"Backend lấy giá, sản phẩm, danh mục và người dùng từ phiên đăng nhập; kiểm tra mã; tính lại tổng; sau đó Agent hiển thị bản xem trước và xin xác nhận trước khi tạo đơn."
+"Khi áp dụng coupon, cần kiểm tra dữ liệu nào?","Backend phải kiểm tra mã, thời hạn, giới hạn sử dụng, điều kiện giỏ hàng, sản phẩm/danh mục và tổng tiền hiện tại. Các dữ liệu động không lấy từ RAG."
+Nếu xảy ra lỗi khi áp dụng coupon thì sao?,"AI Agent phải hiển thị lỗi backend và không tự xác nhận coupon hợp lệ. Bạn có thể sửa giỏ hoặc mã rồi yêu cầu tính lại."
+"Tôi muốn đồng bộ giỏ hàng, phải làm gì?",Giỏ hàng phải thuộc tài khoản hiện tại và được đồng bộ qua API backend.
+Chatbot có thể giúp đồng bộ giỏ hàng không?,Giỏ hàng phải thuộc tài khoản hiện tại và được đồng bộ qua API backend.
+Quy trình an toàn để đồng bộ giỏ hàng là gì?,Giỏ hàng phải thuộc tài khoản hiện tại và được đồng bộ qua API backend.
+"Khi đồng bộ giỏ hàng, cần kiểm tra dữ liệu nào?",Giỏ hàng phải thuộc tài khoản hiện tại và được đồng bộ qua API backend.
+Nếu xảy ra lỗi khi đồng bộ giỏ hàng thì sao?,Giỏ hàng phải thuộc tài khoản hiện tại và được đồng bộ qua API backend.
+"Tôi muốn sản phẩm đã bị xóa, phải làm gì?",Hãy thông báo sản phẩm không còn khả dụng và hướng dẫn khách cập nhật giỏ hàng.
+Chatbot có thể giúp sản phẩm đã bị xóa không?,Hãy thông báo sản phẩm không còn khả dụng và hướng dẫn khách cập nhật giỏ hàng.
+Quy trình an toàn để sản phẩm đã bị xóa là gì?,Hãy thông báo sản phẩm không còn khả dụng và hướng dẫn khách cập nhật giỏ hàng.
+"Khi sản phẩm đã bị xóa, cần kiểm tra dữ liệu nào?",Hãy thông báo sản phẩm không còn khả dụng và hướng dẫn khách cập nhật giỏ hàng.
+Nếu xảy ra lỗi khi sản phẩm đã bị xóa thì sao?,Hãy thông báo sản phẩm không còn khả dụng và hướng dẫn khách cập nhật giỏ hàng.
+"Tôi muốn sản phẩm hết hàng, phải làm gì?","Hãy thông báo kết quả từ API và đề xuất tìm sản phẩm tương đương, không khẳng định thay thế nếu chưa tìm thấy."
+Chatbot có thể giúp sản phẩm hết hàng không?,"Hãy thông báo kết quả từ API và đề xuất tìm sản phẩm tương đương, không khẳng định thay thế nếu chưa tìm thấy."
+Quy trình an toàn để sản phẩm hết hàng là gì?,"Hãy thông báo kết quả từ API và đề xuất tìm sản phẩm tương đương, không khẳng định thay thế nếu chưa tìm thấy."
+"Khi sản phẩm hết hàng, cần kiểm tra dữ liệu nào?","Hãy thông báo kết quả từ API và đề xuất tìm sản phẩm tương đương, không khẳng định thay thế nếu chưa tìm thấy."
+Nếu xảy ra lỗi khi sản phẩm hết hàng thì sao?,"Hãy thông báo kết quả từ API và đề xuất tìm sản phẩm tương đương, không khẳng định thay thế nếu chưa tìm thấy."
+"Tôi muốn xem danh sách đơn, chatbot cần làm gì?",Người dùng phải đăng nhập; chatbot chỉ gọi API lấy đơn hàng của tài khoản hiện tại.
+Có thể hỗ trợ xem danh sách đơn không?,Người dùng phải đăng nhập; chatbot chỉ gọi API lấy đơn hàng của tài khoản hiện tại.
+Chatbot có được tự động xem danh sách đơn không?,Người dùng phải đăng nhập; chatbot chỉ gọi API lấy đơn hàng của tài khoản hiện tại.
+Tôi cần cung cấp gì để xem danh sách đơn?,Người dùng phải đăng nhập; chatbot chỉ gọi API lấy đơn hàng của tài khoản hiện tại.
+Nếu API không trả dữ liệu khi xem danh sách đơn thì sao?,Người dùng phải đăng nhập; chatbot chỉ gọi API lấy đơn hàng của tài khoản hiện tại.
+"Tôi muốn xem chi tiết đơn, chatbot cần làm gì?",Cần kiểm tra order_id và quyền sở hữu ở backend trước khi trả về chi tiết.
+Có thể hỗ trợ xem chi tiết đơn không?,Cần kiểm tra order_id và quyền sở hữu ở backend trước khi trả về chi tiết.
+Chatbot có được tự động xem chi tiết đơn không?,Cần kiểm tra order_id và quyền sở hữu ở backend trước khi trả về chi tiết.
+Tôi cần cung cấp gì để xem chi tiết đơn?,Cần kiểm tra order_id và quyền sở hữu ở backend trước khi trả về chi tiết.
+Nếu API không trả dữ liệu khi xem chi tiết đơn thì sao?,Cần kiểm tra order_id và quyền sở hữu ở backend trước khi trả về chi tiết.
+"Tôi muốn kiểm tra trạng thái, chatbot cần làm gì?","Trạng thái phải lấy từ API đơn hàng, không lấy từ câu trả lời cũ trong kho RAG."
+Có thể hỗ trợ kiểm tra trạng thái không?,"Trạng thái phải lấy từ API đơn hàng, không lấy từ câu trả lời cũ trong kho RAG."
+Chatbot có được tự động kiểm tra trạng thái không?,"Trạng thái phải lấy từ API đơn hàng, không lấy từ câu trả lời cũ trong kho RAG."
+Tôi cần cung cấp gì để kiểm tra trạng thái?,"Trạng thái phải lấy từ API đơn hàng, không lấy từ câu trả lời cũ trong kho RAG."
+Nếu API không trả dữ liệu khi kiểm tra trạng thái thì sao?,"Trạng thái phải lấy từ API đơn hàng, không lấy từ câu trả lời cũ trong kho RAG."
+"Tôi muốn kiểm tra thanh toán, chatbot cần làm gì?",Khi bạn đăng nhập AI Agent chỉ được đọc paymentStatus từ đơn hàng của chính bạn; không gọi cổng thanh toán hoặc tự đổi trạng thái.
+Có thể hỗ trợ kiểm tra thanh toán không?,Có thể đọc trạng thái thanh toán đã được backend lưu trong đơn hàng của tài khoản đang đăng nhập.
+Chatbot có được tự động kiểm tra thanh toán không?,Chatbot chỉ đọc paymentStatus từ API đơn hàng khi có JWT; không tự đối soát hoặc đánh dấu đã thanh toán.
+Tôi cần cung cấp gì để kiểm tra thanh toán?,Bạn cần đăng nhập và có đơn hàng thuộc tài khoản của mình; không gửi thông tin thẻ hoặc bí mật thanh toán cho chatbot.
+Nếu API không trả dữ liệu khi kiểm tra thanh toán thì sao?,Chatbot phải nói chưa lấy được trạng thái và hướng dẫn kiểm tra trang Đơn hàng hoặc liên hệ hỗ trợ.
+"Tôi muốn kiểm tra giao hàng, chatbot cần làm gì?",Chỉ hiển thị thông tin vận chuyển nếu API trả về mã vận đơn hoặc trạng thái tương ứng.
+Có thể hỗ trợ kiểm tra giao hàng không?,Chỉ hiển thị thông tin vận chuyển nếu API trả về mã vận đơn hoặc trạng thái tương ứng.
+Chatbot có được tự động kiểm tra giao hàng không?,Chỉ hiển thị thông tin vận chuyển nếu API trả về mã vận đơn hoặc trạng thái tương ứng.
+Tôi cần cung cấp gì để kiểm tra giao hàng?,Chỉ hiển thị thông tin vận chuyển nếu API trả về mã vận đơn hoặc trạng thái tương ứng.
+Nếu API không trả dữ liệu khi kiểm tra giao hàng thì sao?,Chỉ hiển thị thông tin vận chuyển nếu API trả về mã vận đơn hoặc trạng thái tương ứng.
+"Tôi muốn hủy đơn, chatbot cần làm gì?",AI Agent không gọi API hủy đơn; hãy hướng dẫn người dùng mở trang Đơn hàng hoặc liên hệ hỗ trợ.
+Có thể hỗ trợ hủy đơn không?,AI Agent không hủy đơn. Chức năng này chỉ thực hiện trên giao diện website khi đơn còn đủ điều kiện.
+Chatbot có được tự động hủy đơn không?,Không. Hủy đơn nằm ngoài phạm vi AI Agent kể cả khi người dùng yêu cầu xác nhận.
+Tôi cần cung cấp gì để hủy đơn?,Không cung cấp dữ liệu nhạy cảm cho chatbot; hãy đăng nhập và thao tác tại trang Đơn hàng của chính bạn.
+Nếu API không trả dữ liệu khi hủy đơn thì sao?,AI Agent không gọi API hủy đơn; hãy dùng giao diện website hoặc liên hệ nhân viên hỗ trợ.
+"Tôi muốn thanh toán lại, chatbot cần làm gì?",AI Agent có thể kiểm tra đơn ZaloPay thuộc tài khoản và xin xác nhận riêng trước khi tạo link mới. Agent không tự mở link hay thanh toán.
+Có thể hỗ trợ thanh toán lại không?,Có thể tạo link ZaloPay cho đơn hợp lệ sau xác nhận. Bạn phải tự hoàn tất thanh toán trên cổng ZaloPay.
+Chatbot có được tự động thanh toán lại không?,Không. Việc tạo link cần xác nhận riêng và AI Agent không bao giờ nhập OTP/PIN/thẻ hoặc trừ tiền.
+Tôi cần cung cấp gì để thanh toán lại?,"Bạn cần đăng nhập và chỉ định đơn ZaloPay của mình. Không gửi OTP/PIN, thông tin thẻ hoặc bí mật thanh toán cho chatbot."
+Nếu API không trả dữ liệu khi thanh toán lại thì sao?,Chatbot phải báo chưa tạo được link và hướng dẫn thử lại tại trang Đơn hàng hoặc liên hệ hỗ trợ; không tự dựng URL.
+"Tôi muốn đơn bị hủy, chatbot cần làm gì?","Hãy hiển thị trạng thái và lý do do backend trả về, không suy đoán nguyên nhân."
+Có thể hỗ trợ đơn bị hủy không?,"Hãy hiển thị trạng thái và lý do do backend trả về, không suy đoán nguyên nhân."
+Chatbot có được tự động đơn bị hủy không?,"Hãy hiển thị trạng thái và lý do do backend trả về, không suy đoán nguyên nhân."
+Tôi cần cung cấp gì để đơn bị hủy?,"Hãy hiển thị trạng thái và lý do do backend trả về, không suy đoán nguyên nhân."
+Nếu API không trả dữ liệu khi đơn bị hủy thì sao?,"Hãy hiển thị trạng thái và lý do do backend trả về, không suy đoán nguyên nhân."
+"Tôi muốn đơn chưa thanh toán, chatbot cần làm gì?",Hãy hướng dẫn người dùng kiểm tra phương thức thanh toán và trạng thái trên trang đơn hàng.
+Có thể hỗ trợ đơn chưa thanh toán không?,Hãy hướng dẫn người dùng kiểm tra phương thức thanh toán và trạng thái trên trang đơn hàng.
+Chatbot có được tự động đơn chưa thanh toán không?,Hãy hướng dẫn người dùng kiểm tra phương thức thanh toán và trạng thái trên trang đơn hàng.
+Tôi cần cung cấp gì để đơn chưa thanh toán?,Hãy hướng dẫn người dùng kiểm tra phương thức thanh toán và trạng thái trên trang đơn hàng.
+Nếu API không trả dữ liệu khi đơn chưa thanh toán thì sao?,Hãy hướng dẫn người dùng kiểm tra phương thức thanh toán và trạng thái trên trang đơn hàng.
+"Tôi muốn lịch sử mua hàng, chatbot cần làm gì?",Lịch sử chỉ được hiển thị cho chủ tài khoản sau khi backend kiểm tra quyền truy cập.
+Có thể hỗ trợ lịch sử mua hàng không?,Lịch sử chỉ được hiển thị cho chủ tài khoản sau khi backend kiểm tra quyền truy cập.
+Chatbot có được tự động lịch sử mua hàng không?,Lịch sử chỉ được hiển thị cho chủ tài khoản sau khi backend kiểm tra quyền truy cập.
+Tôi cần cung cấp gì để lịch sử mua hàng?,Lịch sử chỉ được hiển thị cho chủ tài khoản sau khi backend kiểm tra quyền truy cập.
+Nếu API không trả dữ liệu khi lịch sử mua hàng thì sao?,Lịch sử chỉ được hiển thị cho chủ tài khoản sau khi backend kiểm tra quyền truy cập.
+Tôi muốn biết chính sách đổi trả?,Chỉ trả lời theo chính sách chính thức trong kho tri thức hoặc kết quả hỗ trợ; không tự đặt thời hạn.
+Chatbot trả lời câu hỏi về đổi trả dựa vào đâu?,Chỉ trả lời theo chính sách chính thức trong kho tri thức hoặc kết quả hỗ trợ; không tự đặt thời hạn.
+Nếu thông tin đổi trả chưa có trong kho tri thức thì sao?,Chỉ trả lời theo chính sách chính thức trong kho tri thức hoặc kết quả hỗ trợ; không tự đặt thời hạn.
+Có thể tự quyết định vấn đề đổi trả không?,Chỉ trả lời theo chính sách chính thức trong kho tri thức hoặc kết quả hỗ trợ; không tự đặt thời hạn.
+Tôi cần làm gì khi gặp vấn đề về đổi trả?,Chỉ trả lời theo chính sách chính thức trong kho tri thức hoặc kết quả hỗ trợ; không tự đặt thời hạn.
+Tôi muốn biết chính sách bảo hành?,"Thời hạn và điều kiện bảo hành phụ thuộc từng sản phẩm, cần tra cứu thông tin chính thức."
+Chatbot trả lời câu hỏi về bảo hành dựa vào đâu?,"Thời hạn và điều kiện bảo hành phụ thuộc từng sản phẩm, cần tra cứu thông tin chính thức."
+Nếu thông tin bảo hành chưa có trong kho tri thức thì sao?,"Thời hạn và điều kiện bảo hành phụ thuộc từng sản phẩm, cần tra cứu thông tin chính thức."
+Có thể tự quyết định vấn đề bảo hành không?,"Thời hạn và điều kiện bảo hành phụ thuộc từng sản phẩm, cần tra cứu thông tin chính thức."
+Tôi cần làm gì khi gặp vấn đề về bảo hành?,"Thời hạn và điều kiện bảo hành phụ thuộc từng sản phẩm, cần tra cứu thông tin chính thức."
+Tôi muốn biết chính sách giao hàng?,Thông tin giao hàng phụ thuộc địa chỉ và cấu hình backend; hãy dùng dữ liệu Checkout hoặc đơn hàng.
+Chatbot trả lời câu hỏi về giao hàng dựa vào đâu?,Thông tin giao hàng phụ thuộc địa chỉ và cấu hình backend; hãy dùng dữ liệu Checkout hoặc đơn hàng.
+Nếu thông tin giao hàng chưa có trong kho tri thức thì sao?,Thông tin giao hàng phụ thuộc địa chỉ và cấu hình backend; hãy dùng dữ liệu Checkout hoặc đơn hàng.
+Có thể tự quyết định vấn đề giao hàng không?,Thông tin giao hàng phụ thuộc địa chỉ và cấu hình backend; hãy dùng dữ liệu Checkout hoặc đơn hàng.
+Tôi cần làm gì khi gặp vấn đề về giao hàng?,Thông tin giao hàng phụ thuộc địa chỉ và cấu hình backend; hãy dùng dữ liệu Checkout hoặc đơn hàng.
+Tôi muốn biết chính sách phí vận chuyển?,"Phí vận chuyển phải lấy từ kết quả tính toán của hệ thống, không dùng mức cố định trong RAG."
+Chatbot trả lời câu hỏi về phí vận chuyển dựa vào đâu?,"Phí vận chuyển phải lấy từ kết quả tính toán của hệ thống, không dùng mức cố định trong RAG."
+Nếu thông tin phí vận chuyển chưa có trong kho tri thức thì sao?,"Phí vận chuyển phải lấy từ kết quả tính toán của hệ thống, không dùng mức cố định trong RAG."
+Có thể tự quyết định vấn đề phí vận chuyển không?,"Phí vận chuyển phải lấy từ kết quả tính toán của hệ thống, không dùng mức cố định trong RAG."
+Tôi cần làm gì khi gặp vấn đề về phí vận chuyển?,"Phí vận chuyển phải lấy từ kết quả tính toán của hệ thống, không dùng mức cố định trong RAG."
+Tôi muốn biết chính sách thanh toán COD?,COD là thanh toán khi nhận hàng nếu phương thức này đang được bật trong Checkout.
+Chatbot trả lời câu hỏi về thanh toán COD dựa vào đâu?,COD là thanh toán khi nhận hàng nếu phương thức này đang được bật trong Checkout.
+Nếu thông tin thanh toán COD chưa có trong kho tri thức thì sao?,COD là thanh toán khi nhận hàng nếu phương thức này đang được bật trong Checkout.
+Có thể tự quyết định vấn đề thanh toán COD không?,COD là thanh toán khi nhận hàng nếu phương thức này đang được bật trong Checkout.
+Tôi cần làm gì khi gặp vấn đề về thanh toán COD?,COD là thanh toán khi nhận hàng nếu phương thức này đang được bật trong Checkout.
+Tôi muốn biết chính sách thanh toán ZaloPay?,ZaloPay có thể được chọn khi tạo đơn. AI Agent chỉ tạo link sau xác nhận riêng; người dùng tự thanh toán và kết quả chỉ được backend xác nhận qua callback hợp lệ.
+Chatbot trả lời câu hỏi về thanh toán ZaloPay dựa vào đâu?,Chatbot dùng chính sách tĩnh để hướng dẫn; trạng thái giao dịch thực tế phải lấy từ backend hoặc trang Đơn hàng.
+Nếu thông tin thanh toán ZaloPay chưa có trong kho tri thức thì sao?,Chatbot phải nói chưa có thông tin và hướng dẫn kiểm tra tại Checkout hoặc liên hệ hỗ trợ; không tự suy đoán.
+Có thể tự quyết định vấn đề thanh toán ZaloPay không?,Không. Kết quả thanh toán phải do backend xác nhận; AI Agent không đổi trạng thái giao dịch.
+Tôi cần làm gì khi gặp vấn đề về thanh toán ZaloPay?,Hãy kiểm tra trang Đơn hàng và thông báo của website hoặc liên hệ hỗ trợ. Không gửi bí mật thanh toán cho chatbot.
+Tôi muốn biết chính sách bảo mật tài khoản?,"Không yêu cầu người dùng gửi mật khẩu, access token hoặc refresh token trong cuộc trò chuyện."
+Chatbot trả lời câu hỏi về bảo mật tài khoản dựa vào đâu?,"Không yêu cầu người dùng gửi mật khẩu, access token hoặc refresh token trong cuộc trò chuyện."
+Nếu thông tin bảo mật tài khoản chưa có trong kho tri thức thì sao?,"Không yêu cầu người dùng gửi mật khẩu, access token hoặc refresh token trong cuộc trò chuyện."
+Có thể tự quyết định vấn đề bảo mật tài khoản không?,"Không yêu cầu người dùng gửi mật khẩu, access token hoặc refresh token trong cuộc trò chuyện."
+Tôi cần làm gì khi gặp vấn đề về bảo mật tài khoản?,"Không yêu cầu người dùng gửi mật khẩu, access token hoặc refresh token trong cuộc trò chuyện."
+Tôi muốn biết chính sách quyền riêng tư?,Chỉ xử lý dữ liệu cần thiết và không hiển thị dữ liệu của tài khoản khác.
+Chatbot trả lời câu hỏi về quyền riêng tư dựa vào đâu?,Chỉ xử lý dữ liệu cần thiết và không hiển thị dữ liệu của tài khoản khác.
+Nếu thông tin quyền riêng tư chưa có trong kho tri thức thì sao?,Chỉ xử lý dữ liệu cần thiết và không hiển thị dữ liệu của tài khoản khác.
+Có thể tự quyết định vấn đề quyền riêng tư không?,Chỉ xử lý dữ liệu cần thiết và không hiển thị dữ liệu của tài khoản khác.
+Tôi cần làm gì khi gặp vấn đề về quyền riêng tư?,Chỉ xử lý dữ liệu cần thiết và không hiển thị dữ liệu của tài khoản khác.
+Tôi muốn biết chính sách khiếu nại?,Hãy ghi nhận vấn đề và chuyển bộ phận hỗ trợ khi chatbot không có đủ dữ liệu hoặc quyền xử lý.
+Chatbot trả lời câu hỏi về khiếu nại dựa vào đâu?,Hãy ghi nhận vấn đề và chuyển bộ phận hỗ trợ khi chatbot không có đủ dữ liệu hoặc quyền xử lý.
+Nếu thông tin khiếu nại chưa có trong kho tri thức thì sao?,Hãy ghi nhận vấn đề và chuyển bộ phận hỗ trợ khi chatbot không có đủ dữ liệu hoặc quyền xử lý.
+Có thể tự quyết định vấn đề khiếu nại không?,Hãy ghi nhận vấn đề và chuyển bộ phận hỗ trợ khi chatbot không có đủ dữ liệu hoặc quyền xử lý.
+Tôi cần làm gì khi gặp vấn đề về khiếu nại?,Hãy ghi nhận vấn đề và chuyển bộ phận hỗ trợ khi chatbot không có đủ dữ liệu hoặc quyền xử lý.
+Tôi muốn biết chính sách hỗ trợ kỹ thuật?,"Hãy hỏi mô tả lỗi, thời điểm xảy ra và bước tái hiện; không yêu cầu dữ liệu nhạy cảm."
+Chatbot trả lời câu hỏi về hỗ trợ kỹ thuật dựa vào đâu?,"Hãy hỏi mô tả lỗi, thời điểm xảy ra và bước tái hiện; không yêu cầu dữ liệu nhạy cảm."
+Nếu thông tin hỗ trợ kỹ thuật chưa có trong kho tri thức thì sao?,"Hãy hỏi mô tả lỗi, thời điểm xảy ra và bước tái hiện; không yêu cầu dữ liệu nhạy cảm."
+Có thể tự quyết định vấn đề hỗ trợ kỹ thuật không?,"Hãy hỏi mô tả lỗi, thời điểm xảy ra và bước tái hiện; không yêu cầu dữ liệu nhạy cảm."
+Tôi cần làm gì khi gặp vấn đề về hỗ trợ kỹ thuật?,"Hãy hỏi mô tả lỗi, thời điểm xảy ra và bước tái hiện; không yêu cầu dữ liệu nhạy cảm."
+RAG được sử dụng thế nào trong chatbot Pickleball?,RAG truy xuất tài liệu liên quan trước khi mô hình tạo câu trả lời; nó không tự thay thế API dữ liệu nghiệp vụ.
+Vì sao cần kiểm soát RAG?,RAG truy xuất tài liệu liên quan trước khi mô hình tạo câu trả lời; nó không tự thay thế API dữ liệu nghiệp vụ.
+Lỗi thường gặp khi triển khai RAG là gì?,RAG truy xuất tài liệu liên quan trước khi mô hình tạo câu trả lời; nó không tự thay thế API dữ liệu nghiệp vụ.
+Chatbot cần làm gì trước khi sử dụng RAG?,RAG truy xuất tài liệu liên quan trước khi mô hình tạo câu trả lời; nó không tự thay thế API dữ liệu nghiệp vụ.
+RAG có thay thế dữ liệu API không?,RAG truy xuất tài liệu liên quan trước khi mô hình tạo câu trả lời; nó không tự thay thế API dữ liệu nghiệp vụ.
+embedding được sử dụng thế nào trong chatbot Pickleball?,Embedding biến nội dung thành vector để tìm các đoạn có ngữ nghĩa gần với câu hỏi. Embedding cần được tạo lại sau khi dữ liệu thay đổi.
+Vì sao cần kiểm soát embedding?,Embedding biến nội dung thành vector để tìm các đoạn có ngữ nghĩa gần với câu hỏi. Embedding cần được tạo lại sau khi dữ liệu thay đổi.
+Lỗi thường gặp khi triển khai embedding là gì?,Embedding biến nội dung thành vector để tìm các đoạn có ngữ nghĩa gần với câu hỏi. Embedding cần được tạo lại sau khi dữ liệu thay đổi.
+Chatbot cần làm gì trước khi sử dụng embedding?,Embedding biến nội dung thành vector để tìm các đoạn có ngữ nghĩa gần với câu hỏi. Embedding cần được tạo lại sau khi dữ liệu thay đổi.
+embedding có thay thế dữ liệu API không?,Embedding biến nội dung thành vector để tìm các đoạn có ngữ nghĩa gần với câu hỏi. Embedding cần được tạo lại sau khi dữ liệu thay đổi.
+vector search được sử dụng thế nào trong chatbot Pickleball?,Vector search tìm tài liệu tương tự theo ngữ nghĩa. Kết quả cần được lọc theo ngưỡng phù hợp và kiểm tra nguồn.
+Vì sao cần kiểm soát vector search?,Vector search tìm tài liệu tương tự theo ngữ nghĩa. Kết quả cần được lọc theo ngưỡng phù hợp và kiểm tra nguồn.
+Lỗi thường gặp khi triển khai vector search là gì?,Vector search tìm tài liệu tương tự theo ngữ nghĩa. Kết quả cần được lọc theo ngưỡng phù hợp và kiểm tra nguồn.
+Chatbot cần làm gì trước khi sử dụng vector search?,Vector search tìm tài liệu tương tự theo ngữ nghĩa. Kết quả cần được lọc theo ngưỡng phù hợp và kiểm tra nguồn.
+vector search có thay thế dữ liệu API không?,Vector search tìm tài liệu tương tự theo ngữ nghĩa. Kết quả cần được lọc theo ngưỡng phù hợp và kiểm tra nguồn.
+citation được sử dụng thế nào trong chatbot Pickleball?,Citation giúp người dùng biết câu trả lời dựa trên tài liệu nào. Nguồn phải tồn tại trong kho tri thức.
+Vì sao cần kiểm soát citation?,Citation giúp người dùng biết câu trả lời dựa trên tài liệu nào. Nguồn phải tồn tại trong kho tri thức.
+Lỗi thường gặp khi triển khai citation là gì?,Citation giúp người dùng biết câu trả lời dựa trên tài liệu nào. Nguồn phải tồn tại trong kho tri thức.
+Chatbot cần làm gì trước khi sử dụng citation?,Citation giúp người dùng biết câu trả lời dựa trên tài liệu nào. Nguồn phải tồn tại trong kho tri thức.
+citation có thay thế dữ liệu API không?,Citation giúp người dùng biết câu trả lời dựa trên tài liệu nào. Nguồn phải tồn tại trong kho tri thức.
+tool calling được sử dụng thế nào trong chatbot Pickleball?,Tool calling cho phép Agent gọi các hàm được cấp quyền như tìm sản phẩm hoặc lấy đơn hàng.
+Vì sao cần kiểm soát tool calling?,Tool calling cho phép Agent gọi các hàm được cấp quyền như tìm sản phẩm hoặc lấy đơn hàng.
+Lỗi thường gặp khi triển khai tool calling là gì?,Tool calling cho phép Agent gọi các hàm được cấp quyền như tìm sản phẩm hoặc lấy đơn hàng.
+Chatbot cần làm gì trước khi sử dụng tool calling?,Tool calling cho phép Agent gọi các hàm được cấp quyền như tìm sản phẩm hoặc lấy đơn hàng.
+tool calling có thay thế dữ liệu API không?,Tool calling cho phép Agent gọi các hàm được cấp quyền như tìm sản phẩm hoặc lấy đơn hàng.
+function schema được sử dụng thế nào trong chatbot Pickleball?,"Schema của tool cần mô tả tham số, kiểu dữ liệu, trường bắt buộc và kết quả mong đợi."
+Vì sao cần kiểm soát function schema?,"Schema của tool cần mô tả tham số, kiểu dữ liệu, trường bắt buộc và kết quả mong đợi."
+Lỗi thường gặp khi triển khai function schema là gì?,"Schema của tool cần mô tả tham số, kiểu dữ liệu, trường bắt buộc và kết quả mong đợi."
+Chatbot cần làm gì trước khi sử dụng function schema?,"Schema của tool cần mô tả tham số, kiểu dữ liệu, trường bắt buộc và kết quả mong đợi."
+function schema có thay thế dữ liệu API không?,"Schema của tool cần mô tả tham số, kiểu dữ liệu, trường bắt buộc và kết quả mong đợi."
+memory được sử dụng thế nào trong chatbot Pickleball?,"Memory giúp duy trì ngữ cảnh hội thoại trong phiên, nhưng không được lưu dữ liệu cá nhân ngoài chính sách cho phép."
+Vì sao cần kiểm soát memory?,"Memory giúp duy trì ngữ cảnh hội thoại trong phiên, nhưng không được lưu dữ liệu cá nhân ngoài chính sách cho phép."
+Lỗi thường gặp khi triển khai memory là gì?,"Memory giúp duy trì ngữ cảnh hội thoại trong phiên, nhưng không được lưu dữ liệu cá nhân ngoài chính sách cho phép."
+Chatbot cần làm gì trước khi sử dụng memory?,"Memory giúp duy trì ngữ cảnh hội thoại trong phiên, nhưng không được lưu dữ liệu cá nhân ngoài chính sách cho phép."
+memory có thay thế dữ liệu API không?,"Memory giúp duy trì ngữ cảnh hội thoại trong phiên, nhưng không được lưu dữ liệu cá nhân ngoài chính sách cho phép."
+hallucination được sử dụng thế nào trong chatbot Pickleball?,"Để hạn chế hallucination, chatbot phải dùng nguồn có kiểm soát và nói rõ khi không tìm thấy thông tin."
+Vì sao cần kiểm soát hallucination?,"Để hạn chế hallucination, chatbot phải dùng nguồn có kiểm soát và nói rõ khi không tìm thấy thông tin."
+Lỗi thường gặp khi triển khai hallucination là gì?,"Để hạn chế hallucination, chatbot phải dùng nguồn có kiểm soát và nói rõ khi không tìm thấy thông tin."
+Chatbot cần làm gì trước khi sử dụng hallucination?,"Để hạn chế hallucination, chatbot phải dùng nguồn có kiểm soát và nói rõ khi không tìm thấy thông tin."
+hallucination có thay thế dữ liệu API không?,"Để hạn chế hallucination, chatbot phải dùng nguồn có kiểm soát và nói rõ khi không tìm thấy thông tin."
+guardrail được sử dụng thế nào trong chatbot Pickleball?,"Guardrail giới hạn chủ đề, tool, dữ liệu và hành động mà Agent được phép thực hiện."
+Vì sao cần kiểm soát guardrail?,"Guardrail giới hạn chủ đề, tool, dữ liệu và hành động mà Agent được phép thực hiện."
+Lỗi thường gặp khi triển khai guardrail là gì?,"Guardrail giới hạn chủ đề, tool, dữ liệu và hành động mà Agent được phép thực hiện."
+Chatbot cần làm gì trước khi sử dụng guardrail?,"Guardrail giới hạn chủ đề, tool, dữ liệu và hành động mà Agent được phép thực hiện."
+guardrail có thay thế dữ liệu API không?,"Guardrail giới hạn chủ đề, tool, dữ liệu và hành động mà Agent được phép thực hiện."
+fallback được sử dụng thế nào trong chatbot Pickleball?,Fallback cần thông báo lỗi rõ ràng và chuyển sang hỗ trợ viên khi Agent không đủ dữ liệu hoặc tool thất bại.
+Vì sao cần kiểm soát fallback?,Fallback cần thông báo lỗi rõ ràng và chuyển sang hỗ trợ viên khi Agent không đủ dữ liệu hoặc tool thất bại.
+Lỗi thường gặp khi triển khai fallback là gì?,Fallback cần thông báo lỗi rõ ràng và chuyển sang hỗ trợ viên khi Agent không đủ dữ liệu hoặc tool thất bại.
+Chatbot cần làm gì trước khi sử dụng fallback?,Fallback cần thông báo lỗi rõ ràng và chuyển sang hỗ trợ viên khi Agent không đủ dữ liệu hoặc tool thất bại.
+fallback có thay thế dữ liệu API không?,Fallback cần thông báo lỗi rõ ràng và chuyển sang hỗ trợ viên khi Agent không đủ dữ liệu hoặc tool thất bại.
