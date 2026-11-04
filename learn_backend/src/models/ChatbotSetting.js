@@ -19,7 +19,7 @@ const chatbotSettingSchema = new mongoose.Schema(
     staffReplyMessage: {
       type: String,
       default:
-        "Chế độ hỗ trợ nhân viên đang hoạt động. Nhân viên sẽ trả lời bạn trong giây lát.",
+        "Live chat với nhân viên chưa khả dụng. Vui lòng mở Trung tâm trợ giúp để chọn kênh liên hệ phù hợp.",
     },
     updatedBy: {
       type: mongoose.Schema.Types.ObjectId,
@@ -29,7 +29,5 @@ const chatbotSettingSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-
-chatbotSettingSchema.index({ _id: 1 });
 
 module.exports = mongoose.model("ChatbotSetting", chatbotSettingSchema);

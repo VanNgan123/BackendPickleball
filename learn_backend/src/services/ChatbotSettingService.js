@@ -6,7 +6,7 @@ const DEFAULT_SETTINGS = {
   offlineMessage:
     "Hiện chatbot đang tạm ngưng. Nhân viên hỗ trợ sẽ phản hồi bạn sớm nhất.",
   staffReplyMessage:
-    "Chế độ hỗ trợ nhân viên đang hoạt động. Nhân viên sẽ trả lời bạn trong giây lát.",
+    "Live chat với nhân viên chưa khả dụng. Vui lòng mở Trung tâm trợ giúp để chọn kênh liên hệ phù hợp.",
 };
 
 const getConfig = async () => {

@@ -172,6 +172,7 @@ const searchAndFilterProducts = async (filters = {}) => {
       maxPrice = Number.MAX_VALUE,
       minRating = 0,
       brand,
+      promo,
       searchMode = "all",
       searchScope = "all",
       sort = "newest",
@@ -204,6 +205,10 @@ const searchAndFilterProducts = async (filters = {}) => {
     // Lọc theo brand
     if (brand) {
       query.brand = brand;
+    }
+
+    if (String(promo).toLowerCase() === "true") {
+      query.salePrice = { $gt: 0 };
     }
 
     // Xây dựng sort option
@@ -255,11 +260,18 @@ const searchAndFilterProducts = async (filters = {}) => {
 
 const getProductById = async (id) => {
   try {
-    const product = await Product.findById(id).populate(
-      "categories",
-      "name slug"
-    ).lean();
-    return product;
+    const product = await Product.findById(id).populate("categories", "name slug").lean();
+    if (!product) return null;
+
+    const Order = require("../models/Order");
+    const sold = await Order.aggregate([
+      { $match: { status: "Completed", "items.productId": product._id } },
+      { $unwind: "$items" },
+      { $match: { "items.productId": product._id } },
+      { $group: { _id: null, total: { $sum: "$items.qty" } } },
+    ]);
+
+    return { ...product, soldCount: sold[0]?.total || 0 };
   } catch (error) {
     logger.error({ err: error }, "Failed to get product by id");
     throw error;
