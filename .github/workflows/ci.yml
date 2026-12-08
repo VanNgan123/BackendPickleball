@@ -23,18 +23,19 @@ jobs:
         with:
           node-version: "20"
           cache: "npm"
-          cache-dependency-path: package-lock.json
+          cache-dependency-path: learn_backend/package-lock.json
 
       - name: 📥 Install dependencies
         run: npm ci
+        working-directory: learn_backend
 
+      # Khong truyen secret vao day: tests/setup/setupTests.js tu dat NODE_ENV,
+      # PORT, ACCESS_TOKEN, REFRESH_TOKEN va tu tao MongoDB trong bo nho
+      # (MongoMemoryReplSet). Dua chuoi ket noi that vao CI vua thua vua rui ro.
       - name: 🧪 Run tests
         run: npm test
+        working-directory: learn_backend
         env:
-          PORT: 3001
-          MONGO_DB: ${{ secrets.MONGO_DB }}
-          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
-          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
           NODE_ENV: test
 
   build-and-push:
@@ -66,8 +67,8 @@ jobs:
       - name: 🏗️ Build & Push Backend Image
         uses: docker/build-push-action@v6
         with:
-          context: .
-          file: ./Dockerfile
+          context: ./learn_backend
+          file: ./learn_backend/Dockerfile
           push: true
           tags: |
             ${{ env.DOCKERHUB_BACKEND_IMAGE }}:latest
