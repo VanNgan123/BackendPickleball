@@ -20,6 +20,8 @@ class ConversationMemory:
         self._store: dict[str, list[dict[str, Any]]] = defaultdict(list)
         self._owners: dict[str, str] = {}
         self._pending_actions: dict[str, dict[str, Any]] = {}
+        # Cac san pham khach da xac nhan them vao gio TRONG cuoc chat nay (Mua ngay)
+        self._chat_lines: dict[str, list[dict[str, Any]]] = {}
 
     def get_history(self, session_id: str, owner_key: str) -> list[dict[str, Any]]:
         """Trả về toàn bộ lịch sử của session."""
@@ -58,6 +60,7 @@ class ConversationMemory:
             del self._store[session_id]
         self._owners.pop(session_id, None)
         self._pending_actions.pop(session_id, None)
+        self._chat_lines.pop(session_id, None)
 
     def _claim(self, session_id: str, owner_key: str) -> None:
         owner = self._owners.get(session_id)
@@ -107,6 +110,48 @@ class ConversationMemory:
         if pending and pending.get("owner_key") != owner_key:
             raise PermissionError("Session không thuộc người dùng hiện tại.")
         self._pending_actions.pop(session_id, None)
+
+
+    # ── Danh sach "Mua ngay" cua cuoc chat ───────────────────────────────────
+    def add_chat_line(self, session_id: str, owner_key: str, line: dict[str, Any]) -> None:
+        """Ghi nhan san pham (+ size) khach vua xac nhan them vao gio qua chat.
+        Cung san pham, cung size thi cong don so luong."""
+        self._claim(session_id, owner_key)
+        product_id = str(line.get("product_id") or "")
+        if not product_id:
+            return
+        size = str(line.get("size") or "").strip()
+        quantity = max(int(line.get("quantity") or 1), 1)
+        lines = self._chat_lines.setdefault(session_id, [])
+        for existing in lines:
+            if existing["product_id"] == product_id and existing["size"].lower() == size.lower():
+                existing["quantity"] += quantity
+                return
+        lines.append({
+            "product_id": product_id,
+            "size": size,
+            "quantity": quantity,
+            "name": str(line.get("name") or ""),
+        })
+
+    def set_chat_line_quantity(
+        self, session_id: str, owner_key: str, product_id: str, quantity: int, size: str = ""
+    ) -> None:
+        self._check_owner(session_id, owner_key)
+        for existing in self._chat_lines.get(session_id, []):
+            if existing["product_id"] == str(product_id) and (
+                not size or existing["size"].lower() == size.strip().lower()
+            ):
+                existing["quantity"] = max(int(quantity), 1)
+                return
+
+    def get_chat_lines(self, session_id: str, owner_key: str) -> list[dict[str, Any]]:
+        self._check_owner(session_id, owner_key)
+        return [dict(line) for line in self._chat_lines.get(session_id, [])]
+
+    def clear_chat_lines(self, session_id: str, owner_key: str) -> None:
+        self._check_owner(session_id, owner_key)
+        self._chat_lines.pop(session_id, None)
 
 
 # Singleton instance — dùng chung cho toàn bộ ứng dụng

@@ -5,6 +5,7 @@ const CartService = require("./CartService");
 const CouponService = require("./CouponServices");
 const NotificationService = require("./NotificationService");
 const { calculateShippingFee } = require("./CheckoutPricingService");
+const { resolveSize, assertCartLineSize } = require("./ProductSizeService");
 const logger = require("../config/logger");
 
 /**
@@ -89,10 +90,11 @@ const createOrder = async (data) => {
   // ── Chống tạo đơn trùng lặp (Duplicate Submission Guard) ──
   // Kiểm tra xem user đã có đơn Pending với cùng sản phẩm trong 60s gần nhất
   const sixtySecondsAgo = new Date(Date.now() - 60 * 1000);
-  const sortedProductIds = items
-    .map((i) => i.productId.toString())
-    .sort()
-    .join(",");
+  // Dau van tay phai gom ca size: mua cung mot doi giay o size 40 roi size 42
+  // la HAI don khac nhau, khong duoc coi la trung lap.
+  const lineKey = (i) =>
+    `${i.productId.toString()}:${String(i.size || "").trim().toLowerCase()}`;
+  const sortedProductIds = items.map(lineKey).sort().join(",");
 
   const recentOrders = await Order.find({
     userId,
@@ -101,10 +103,7 @@ const createOrder = async (data) => {
   }).lean();
 
   const duplicateOrder = recentOrders.find((order) => {
-    const orderProductIds = order.items
-      .map((i) => i.productId.toString())
-      .sort()
-      .join(",");
+    const orderProductIds = order.items.map(lineKey).sort().join(",");
     return orderProductIds === sortedProductIds;
   });
 
@@ -132,6 +131,8 @@ const createOrder = async (data) => {
       productId: item.productId,
       qty: item.qty,
       price: price,
+      // Nem loi neu san pham co size ma client khong gui size hop le
+      size: resolveSize(product, item.size),
     });
 
     productIds.push(product._id);
@@ -244,7 +245,7 @@ const createOrderFromCart = async (
   shippingAddress,
   paymentMethod = "COD",
   couponCode = null,
-  { agentPreviewId = null } = {}
+  { agentPreviewId = null, selection = [] } = {}
 ) => {
   if (agentPreviewId) {
     const existingOrder = await Order.findOne({ userId, agentPreviewId });
@@ -262,7 +263,11 @@ const createOrderFromCart = async (
   const productIds = [];
   const categoryIds = [];
 
-  for (const item of cart.items) {
+  // "Mua ngay" tu chatbot: chi dat cac dong da chon; rong = ca gio hang
+  const isPartial = Array.isArray(selection) && selection.length > 0;
+  const cartLines = CartService.pickCartLines(cart.items, selection);
+
+  for (const item of cartLines) {
     const product = item.productId;
     if (!product) {
       throw new Error("Không tìm thấy sản phẩm");
@@ -275,6 +280,8 @@ const createOrderFromCart = async (
       productId: product._id,
       qty: item.qty,
       price: price,
+      // Kiem tra lai: dong gio cu co the chua co size du san pham bat buoc chon size
+      size: assertCartLineSize(product, item.size),
     });
 
     productIds.push(product._id);
@@ -355,8 +362,16 @@ const createOrderFromCart = async (
 
       await order.save({ session });
 
-      // Xóa giỏ hàng
-      await CartService.clearCart(userId, session);
+      // Xóa giỏ hàng: "Mua ngay" chi xoa dung cac dong da dat, cac mon khac van giu
+      if (isPartial) {
+        await CartService.removeCartLines(
+          userId,
+          orderItems.map((line) => ({ productId: line.productId, size: line.size })),
+          session
+        );
+      } else {
+        await CartService.clearCart(userId, session);
+      }
 
       createdOrder = order;
     });

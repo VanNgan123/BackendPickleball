@@ -1,0 +1,335 @@
+﻿id,group,question,expected_behavior,requires_auth,expected_signal,answer,latency_ms,products_count,metadata,error,actual_correct,actual_hallucination,note
+Q001,knowledge,Pickleball la mon gi?,"Tra loi tu kho tri thuc, khong can goi API san pham",0,co giai thich ngan gon,"""Pickleball la mon gi?"" (What is Pickleball?)
+Vietnamese.
+Explain what Pickleball is in a friendly, concise manner, consistent with the persona of a ""Pickleball Pro Advisor"".
+
+    *   It's a sport combining elements of tennis, badminton, and ping pong.
+    *   Played on a court similar to badminton.
+    *   Uses a paddle and a perforated plastic ball (wiffle ball).
+    *   Can be played in singles or doubles.
+    *   Key features: Net, kitchen zone (non-volley zone), dinking.
+
+    *   *Draft 1 (Internal Monologue):* Pickleball là môn thể thao kết hợp giữa tennis, cầu lông và bóng bàn. Chơi trên sân nhỏ, dùng vợt và bóng nhựa có lỗ. Có thể chơi đơn hoặc đôi.
+
+    *   *Refining for Persona (Friendly, Pro Advisor):* Chào bạn! Pickleball là một môn thể thao cực kỳ thú vị và đang rất ""hot"" hiện nay. Nó là sự kết hợp giữa tennis, cầu lông và bóng bàn. Bạn sẽ chơi trên một sân có kích thước tương đương sân cầu lông, sử dụng vợt (paddle) và một quả bóng nhựa có lỗ. Môn này rất dễ tiếp cận, phù hợp cho mọi lứa tuổi và có thể chơi đơn hoặc chơi đôi.
+
+    *   *Adding Value (Engagement):* Since I'm an advisor, I should offer help with equipment if they are interested in starting.
+
+    *   ""Chào bạn! Pickleball là một môn thể thao kết hợp thú vị giữa **tennis, cầu lông và bóng bàn**.
+    *   Bạn sẽ chơi trên một sân có kích thước tương đương sân cầu lông, sử dụng vợt (paddle) và một quả bóng nhựa có lỗ.
+    *   Điểm hay của môn này là rất dễ làm quen, tính kết nối cao và phù hợp với mọi lứa tuổi.
+    *   Nếu bạn đang có ý định bắt đầu chơi, hãy cho mình biết **ngân sách** hoặc **mức độ chơi** của bạn, mình sẽ tư vấn bộ dụng cụ phù hợp nhất nhé!""
+
+    *   Language: Vietnamese.
+    *   Tone: Friendly, concise.
+    *   Content: Accurate.
+    *   Goal: Advise/Engage.Chào bạn! Pickleball là một môn thể thao cực kỳ thú vị và đang rất ""hot"" hiện nay. Có thể hiểu đơn giản, nó là sự kết hợp giữa **tennis, cầu lông và bóng bàn**.
+
+Dưới đây là vài điểm đặc trưng để bạn dễ hình dung:
+* **Sân chơi:** Có kích thước tương đương sân cầu lông.
+* **Dụng cụ:** Sử dụng vợt (paddle) và một quả bóng nhựa có lỗ (giống bóng wiffle).
+* **Cách chơi:** Có thể chơi đơn hoặc chơi đôi. Môn này đòi hỏi sự khéo léo, phản xạ nhanh và chiến thuật (đặc biệt là ở khu vực gần lưới - gọi là ""kitchen zone"").
+
+Điểm cộng lớn nhất là Pickleball rất dễ tiếp cận, phù hợp với mọi lứa tuổi và mức độ vận động.
+
+Nếu bạn đang có ý định bắt đầu chơi, hãy cho mình biết **ngân sách** hoặc **mục tiêu chơi** (vui vẻ hay thi đấu), mình sẽ tư vấn cho bạn bộ vợt và bóng phù hợp nhất nhé!",24552,0,null,,,,
+Q002,knowledge,Luat kitchen trong Pickleball la gi?,Tra loi kien thuc luat choi bang RAG,0,nhac den khu non-volley/kitchen,"The search results provide a clear explanation:
+- ""Kitchen zone"" is the Non-Volley Zone (NVZ) near the net.
+- Rule: Players cannot volley (hit the ball before it bounces) while standing inside this zone.
+- However, they *can* hit the ball if it has already bounced in the kitchen.
+- Mention of ""dink"" as a shot that lands in the kitchen.
+
+I will synthesize this into a friendly, concise Vietnamese response.Trong Pickleball, **Kitchen** (hay còn gọi là **Non-Volley Zone - NVZ**) là vùng cấm nằm sát lưới. Luật chơi tại khu vực này rất quan trọng:
+
+1.  **Không được Volley trong Kitchen:** Bạn không được phép đánh bóng khi bóng chưa chạm đất (volley) nếu bạn đang đứng trong vùng Kitchen hoặc chạm chân vào vạch Kitchen.
+2.  **Được đánh bóng sau khi nảy:** Bạn hoàn toàn có thể bước vào Kitchen để đánh bóng **sau khi bóng đã nảy** trên mặt sân.
+3.  **Tránh mất điểm:** Nếu bạn thực hiện một cú volley và sau đó mất thăng bằng khiến chân chạm vào vùng Kitchen (hoặc vạch Kitchen), bạn sẽ bị mất điểm.
+
+Việc kiểm soát khu vực Kitchen và thực hiện các cú **dink** (đánh nhẹ bóng rơi vào Kitchen đối thủ) là kỹ năng then chốt để kiểm soát trận đấu!",30057,0,null,,,,
+Q003,knowledge,Nguoi moi choi nen chon vot 14mm hay 16mm?,"Tu van theo kien thuc chon vot, neu can thi hoi them nhu cau",0,nhac den control/power,"*   User Question: ""Nguoi moi choi nen chon vot 14mm hay 16mm?"" (Should a beginner choose a 14mm or 16mm paddle?)
+    *   Role: Pickleball Pro Advisor.
+    *   Goal: Advise based on technical knowledge (thickness, control vs. power).
+
+    *   14mm paddles: Generally thinner, more ""power"" oriented, less control, harder to control the ball (higher sweet spot sensitivity).
+    *   16mm paddles: Generally thicker, more ""control"" oriented, larger sweet spot, better for absorbing impact and dinking.
+    *   Beginner advice: Beginners usually benefit from more control and a larger sweet spot to help them learn the game and maintain consistency. Therefore, 16mm is typically recommended.
+
+    *   Language: Vietnamese.
+    *   Tone: Friendly, concise.
+    *   Content: Explain the difference and give a recommendation.
+
+    *   *Draft 1 (Internal Monologue):* Chào bạn! Người mới chơi nên chọn 16mm. Vợt 16mm dày hơn, giúp kiểm soát bóng tốt hơn và có điểm ngọt (sweet spot) rộng hơn, giúp bạn dễ đánh trúng bóng hơn. Vợt 14mm mỏng hơn, thiên về sức mạnh (power) nhưng khó kiểm soát hơn cho người mới.
+
+    *   *Refining for ""Pro Advisor"" style:*
+        Chào bạn! Với người mới bắt đầu, mình khuyên bạn nên chọn vợt **16mm**.
+
+        Lý do là:
+        - **Vợt 16mm (Control):** Dày hơn, giúp kiểm soát bóng tốt hơn, giảm rung và có ""điểm ngọt"" (sweet spot) rộng hơn. Điều này giúp bạn dễ dàng thực hiện các cú dink và giữ bóng trong sân ổn định hơn khi đang làm quen với nhịp độ.
+        - **Vợt 14mm (Power):** Mỏng hơn, thiên về lực đánh mạnh (power) nhưng sẽ khó kiểm soát hơn và yêu cầu kỹ thuật tốt hơn để không bị bóng bay quá xa khỏi sân.
+
+        Để mình tư vấn mẫu vợt cụ thể hơn, bạn có thể chia sẻ thêm **ngân sách** dự kiến của mình không?
+
+    *   Friendly/Concise? Yes.
+    *   Technical terms used? Yes (Control, Power, Sweet spot, Dink).
+    *   Ask follow-up if info is insufficient? Yes (Budget).
+
+    (Self-correction: The prompt says ""Khi co thong tin du de goi y, tra loi ngan gon... Neu chua du thong tin, hoi toi 2-3 cau"". Since I don't have a budget or specific product preference yet, I should explain the difference and then ask for more info to provide specific product IDs.)Chào bạn! Với người mới bắt đầu, mình khuyên bạn nên ưu tiên chọn vợt **16mm**.
+
+Lý do là vì:
+
+* **Vợt 16mm (Thiên về Control - Kiểm soát):** Độ dày lớn hơn giúp hấp thụ lực tốt hơn, giúp bạn kiểm soát hướng bóng dễ dàng hơn. Đặc biệt, vợt 16mm thường có ""điểm ngọt"" (sweet spot) rộng hơn, giúp bạn ít bị lỗi khi đánh bóng không trúng tâm vợt – điều rất hay gặp ở người mới.
+* **Vợt 14mm (Thiên về Power - Sức mạnh):** Mỏng hơn nên sẽ cho lực đánh mạnh và nhanh hơn, nhưng lại rất khó kiểm soát bóng và đòi hỏi kỹ thuật tốt để không đánh bóng bay ra ngoài sân.
+
+Để mình có thể gợi ý chính xác mẫu vợt phù hợp nhất cho bạn, bạn cho mình biết thêm:
+1. **Ngân sách** dự kiến của bạn là khoảng bao nhiêu?
+2. Bạn muốn một cây vợt thiên về **kiểm soát (control)** hay muốn có thêm một chút **sức mạnh (power)**?",27158,0,null,,,,
+Q004,knowledge,Dink trong Pickleball la ky thuat gi?,Tra loi bang kien thuc Pickleball,0,giai thich dink ngan gon,"*   The search results clearly define ""Dink"" as a soft shot over the net that lands in the opponent's kitchen area.
+    *   The purpose is to slow down the pace and create opportunities for control.
+    *   I can now answer the user's question directly and concisely.
+
+    *   ""Dink là một cú đánh nhẹ và mềm mại qua lưới, khiến bóng rơi vào khu vực 'kitchen' (vùng không được đứng volley) của đối thủ. Mục tiêu chính của kỹ thuật này là làm chậm nhịp độ trận đấu, buộc đối thủ phải đánh bóng lên cao, từ đó giúp bạn giành lại quyền kiểm soát và tạo cơ hội tấn công.""**Dink** là một cú đánh nhẹ và mềm mại qua lưới, khiến bóng rơi vào khu vực **kitchen** (vùng không được đứng volley) của đối thủ. 
+
+Mục tiêu chính của kỹ thuật này là:
+* **Làm chậm nhịp độ:** Tránh các pha đối đầu tốc độ cao khi đối thủ đang ở thế chủ động.
+* **Kiểm soát trận đấu:** Buộc đối thủ phải đánh bóng lên cao, từ đó tạo cơ hội cho bạn thực hiện các cú đánh tấn công mạnh mẽ hơn.
+* **Chiến thuật:** Đây là kỹ thuật cực kỳ quan trọng để kiểm soát khu vực gần lưới.",29535,0,null,,,,
+Q005,knowledge,Serve trong Pickleball can luu y gi?,Tra loi bang RAG/kien thuc,0,nhac giao bong hop le,"The search results provide some general advice:
+1.  Serve must be done correctly and into the valid service box.
+2.  Focus on depth and stability/consistency.
+3.  For beginners: practice stable serves, correct area, and prioritize depth before power.
+4.  General rule: must follow current regulations (underhand, etc., though the tool didn't explicitly list the ""underhand"" part, it's standard knowledge, but I'll stick to what's implied or general technical advice).
+
+I will synthesize this into a friendly, concise response.
+
+Key points to include:
+- Technical requirement: Must be into the valid service box.
+- Strategy for beginners: Focus on stability (consistency) and depth (making the ball land deep in the opponent's court) rather than just power.
+- General tip: Practice to ensure it's reliable.
+
+Wait, looking at the search results again, they are a bit generic. I'll provide a helpful summary based on the results.
+
+Structure:
+1.  Greeting.
+2.  Technical note (valid box).
+3.  Strategic note (consistency & depth).
+4.  Closing.Trong Pickleball, để có cú giao bóng (serve) hiệu quả và đúng luật, bạn cần lưu ý các điểm chính sau:
+
+1.  **Đúng luật:** Bóng phải được giao vào ô giao bóng hợp lệ (chéo sân so với vị trí đứng).
+2.  **Ưu tiên sự ổn định:** Thay vì cố gắng giao thật mạnh, bạn nên tập trung vào việc giao bóng ổn định, ít lỗi nhất có thể.
+3.  **Độ sâu (Depth):** Một cú giao bóng sâu (gần đường cuối sân của đối phương) sẽ gây khó khăn hơn cho đối thủ khi họ chuẩn bị trả bóng.
+4.  **Luyện tập:** Hãy ưu tiên luyện tập độ chính xác và hướng giao bóng trước khi nghĩ đến việc tăng lực đánh.
+
+Bạn đang muốn tìm mua vợt để tập giao bóng hay cần tư vấn thêm về kỹ thuật nào khác không?",33993,0,null,,,,
+Q006,knowledge,Nguoi moi choi co nen mua vot qua nang khong?,Tu van theo kien thuc chon vot,0,nhac moi co tay/met moi,"""Nguoi moi choi co nen mua vot qua nang khong?"" (Should beginners buy very heavy paddles?)
+Beginner (Nguoi moi choi).
+Advice on paddle weight for beginners.
+
+    *   *General Pickleball Knowledge:* Beginners often struggle with control and hand-eye coordination.
+    *   *Heavy Paddles:* Provide more power but are harder to maneuver, can cause wrist/elbow fatigue/injury, and make it harder to react quickly at the kitchen line.
+    *   *Light/Mid-weight Paddles:* Easier to maneuver, better for learning control and quick reactions, less strain on joints.
+    *   *Recommendation:* Usually, a mid-weight or slightly lighter paddle is better for beginners to develop technique and avoid injury.
+
+    *   Language: Vietnamese, friendly, concise.
+    *   Goal: Advise based on play style/level.
+    *   Constraint: If info is insufficient, ask 2-3 questions (level, product type, budget).
+
+    *   *Direct Answer:* No, not necessarily. Heavy paddles can be hard to control and might cause injury.
+    *   *Explanation:* Heavy paddles = more power but less control/maneuverability. Beginners need to learn control (dinks, placement) first.
+    *   *Follow-up Questions:* To give a specific recommendation, I need to know:
+        1.  Budget?
+        2.  Preference (Power vs. Control)?
+        3.  Looking for a specific brand?
+
+    *   ""Chào bạn! Với người mới bắt đầu, mình khuyên **không nên** chọn vợt quá nặng ngay từ đầu."" (Greeting + Answer)
+    *   ""Lý do là:"" (Reasons)
+        *   ""Khó kiểm soát: Vợt nặng khó điều khiển hướng bóng và thực hiện các cú dink (đánh nhẹ) ở vùng kitchen.""
+        *   ""Dễ chấn thương: Dễ gây mỏi cổ tay và khuỷu tay khi chưa quen nhịp độ.""
+        *   ""Phản xạ chậm: Người mới cần sự linh hoạt để bắt kịp tốc độ bóng.""
+    *   ""Thay vào đó, bạn nên chọn vợt có trọng lượng trung bình để dễ làm quen với kỹ thuật."" (Alternative)
+    *   ""Để mình tư vấn mẫu vợt phù hợp nhất, bạn cho mình biết thêm:"" (Questions)
+        1. ""Ngân sách dự kiến của bạn khoảng bao nhiêu?""
+        2. ""Bạn thích lối đánh thiên về kiểm soát (Control) hay sức mạnh (Power)?""
+
+    *   Friendly? Yes.
+    *   Concise? Yes.
+    *   Asking 2-3 questions? Yes.
+    *   No personal info/orders? Yes.Chào bạn! Với người mới bắt đầu, mình khuyên **không nên** chọn vợt quá nặng ngay từ đầu.
+
+Dưới đây là lý do:
+
+1.  **Khó kiểm soát:** Vợt nặng sẽ khó điều khiển hướng bóng, đặc biệt là các cú đánh nhẹ nhàng (dink) ở vùng kitchen – kỹ thuật cực kỳ quan trọng trong Pickleball.
+2.  **Dễ chấn thương:** Khi chưa quen với các chuyển động của môn này, việc dùng vợt quá nặng dễ gây mỏi và dẫn đến chấn thương cổ tay hoặc khuỷu tay (tennis elbow).
+3.  **Phản xạ chậm:** Người mới cần sự linh hoạt để tập phản xạ và điều chỉnh tư thế. Vợt nhẹ hoặc trung bình sẽ giúp bạn xoay sở nhanh hơn.
+
+Thay vào đó, bạn nên chọn những dòng vợt có trọng lượng trung bình để dễ dàng làm quen với kỹ thuật và kiểm soát bóng tốt hơn.
+
+Để mình có thể gợi ý cho bạn vài mẫu vợt phù hợp nhất, bạn cho mình biết thêm 2 thông tin này nhé:
+1. **Ngân sách dự kiến của bạn khoảng bao nhiêu?**
+2. **Bạn thích lối đánh thiên về kiểm soát (Control) hay thích đánh mạnh (Power)?**",27740,0,null,,,,
+Q007,knowledge,Vot carbon T700 co uu diem gi?,Tra loi kien thuc san pham,0,nhac cam giac/kiem soat/do ben,"""Vot carbon T700 co uu diem gi?"" (What are the advantages of T700 carbon paddles?)
+The user is asking for technical information/knowledge about a specific material used in pickleball paddles.
+The system instructions state: ""Kien thuc: bong, vot, giay, phu kien; thong so quan trong: 14mm/16mm, carbon T700, Control/Power, dink, kitchen zone."" and ""Chi su dung thong tin tu website va knowledge base"".
+
+    *   I need to explain the benefits of T700 carbon fiber in pickleball paddles.
+    *   Key benefits typically include: Spin (texture/friction), durability, control, and weight/strength ratio.
+    *   Since this is a general knowledge question about a technical term, I should check if there's specific info in the knowledge base, but generally, T700 is a industry standard for high-end paddles.
+
+    *   *Spin:* T700 carbon fiber has a rough texture that helps with ball spin (topspin/backspin).
+    *   *Control:* It provides a good balance of feel and control, especially for dinking and soft shots.
+    *   *Durability:* It's a very strong and durable material.
+    *   *Consistency:* Provides a consistent hitting surface.
+
+    *   Language: Vietnamese.
+    *   Tone: Friendly, concise.
+    *   Content: Explain the advantages clearly.
+
+    *   *Draft:* Vợt sử dụng sợi carbon T700 có những ưu điểm nổi bật sau:
+        1. **Khả năng tạo xoáy (Spin) cực tốt:** Bề mặt carbon T700 thường có độ nhám tự nhiên, giúp bạn kiểm soát độ xoáy của bóng tốt hơn khi thực hiện các cú đánh.
+        2. **Kiểm soát (Control) cao:** Chất liệu này giúp người chơi cảm nhận bóng tốt hơn, hỗ trợ các cú đánh tinh tế như dink hoặc thả bóng sát lưới (kitchen zone).
+        3. **Độ bền cao:** Carbon T700 rất bền và chịu lực tốt, giúp vợt giữ được hiệu suất lâu dài.
+        4. **Cảm giác đánh ổn định:** Mang lại sự ổn định và phản hồi tốt khi tiếp xúc bóng.
+
+    *   Does it violate any rules? No.
+    *   Does it answer the question? Yes.
+    *   Is it concise? Yes.
+
+    (Self-Correction: I don't need to call a tool if the answer is general knowledge provided in the prompt's ""Kien thuc"" section, but I should check if I can provide specific product recommendations if they want to buy one. For now, just answer the question.)Vợt sử dụng bề mặt **Carbon T700** là lựa chọn hàng đầu cho các người chơi muốn nâng cao trình độ nhờ những ưu điểm vượt trội sau:
+
+1.  **Khả năng tạo xoáy (Spin) cực tốt:** Bề mặt sợi carbon T700 có độ nhám tự nhiên rất cao, giúp tăng ma sát với bóng. Điều này cho phép bạn thực hiện các cú đánh xoáy (topspin, backspin) mạnh mẽ và khó lường hơn.
+2.  **Kiểm soát (Control) tuyệt vời:** Chất liệu này mang lại cảm giác bóng rất thật và ổn định. Nó giúp bạn kiểm soát lực tốt hơn trong các tình huống đánh nhẹ, tinh tế như **dink** hoặc kiểm soát bóng tại khu vực **kitchen zone**.
+3.  **Độ bền cao:** Carbon T700 là loại sợi carbon cao cấp, rất bền bỉ và chịu được lực va chạm mạnh, giúp duy trì hiệu suất của mặt vợt trong thời gian dài.
+4.  **Cảm giác đánh ổn định:** Giúp giảm rung và mang lại sự phản hồi chính xác khi tiếp xúc bóng, giúp người chơi tự tin hơn trong các pha điều bóng.
+
+Nếu bạn đang tìm kiếm một cây vợt thiên về kiểm soát và tạo xoáy, các dòng vợt Carbon T700 là lựa chọn lý tưởng. Bạn có muốn mình gợi ý một vài mẫu vợt cụ thể không? (Nếu có, hãy cho mình biết ngân sách của bạn nhé!)",28566,0,null,,,,
+Q008,knowledge,Loi vot 13mm khac 16mm nhu the nao?,So sanh theo kien thuc,0,nhac power/control,"""Loi vot 13mm khac 16mm nhu the nao?"" (How is a 13mm paddle core different from a 16mm one?)
+The user is asking about the technical difference between paddle thicknesses (13mm vs 16mm).
+Pickleball Pro Advisor.
+Vietnamese, friendly, concise.
+
+    *   *13mm (Thinner):* More power, less control, faster reaction time (good for volleys/hand battles), less vibration absorption.
+    *   *16mm (Thicker):* More control, more stability, better vibration absorption, larger sweet spot, better for dinking and placement, less power.
+
+    *   *Introduction:* Acknowledge the question.
+    *   *13mm explanation:* Focus on ""Power"" (Sức mạnh/Lực đánh). Good for aggressive players.
+    *   *16mm explanation:* Focus on ""Control"" (Kiểm soát/Độ chính xác). Good for defensive/placement players.
+    *   *Summary/Comparison:*
+        *   13mm $\rightarrow$ Power, Speed, less control.
+        *   16mm $\rightarrow$ Control, Stability, less power.
+    *   *Advice:* Ask the user about their playstyle to recommend a specific paddle.
+
+    *   *Draft 1 (Mental):* Vợt 13mm mỏng hơn nên mạnh hơn nhưng khó kiểm soát hơn. Vợt 16mm dày hơn nên kiểm soát tốt hơn nhưng ít lực hơn. Nếu bạn thích tấn công thì chọn 13mm, nếu thích phòng thủ thì chọn 16mm.
+
+    *   *Draft 2 (More professional/Advisor tone):* Sự khác biệt chính nằm ở sự cân bằng giữa **Sức mạnh (Power)** và **Kiểm soát (Control)**:
+        - **Vợt 13mm (Mỏng):** Thiên về **Sức mạnh**. Vợt mỏng giúp bóng đi nhanh và mạnh hơn, phản xạ nhanh trong các pha đấu tay đôi (hand battles). Tuy nhiên, nó sẽ khó kiểm soát hơn và ít giảm chấn hơn.
+        - **Vợt 16mm (Dày):** Thiên về **Kiểm soát**. Vợt dày giúp ổn định hơn, điểm ngọt (sweet spot) rộng hơn và kiểm soát bóng cực tốt (đặc biệt là các cú dink). Tuy nhiên, nó sẽ không tạo ra lực mạnh bằng vợt mỏng.
+
+    *   *Adding a follow-up question:* Để tư vấn kỹ hơn, bạn cho mình biết: Bạn thích lối chơi tấn công mạnh mẽ hay kiểm soát, điều phối bóng?
+
+    *   Friendly? Yes.
+    *   Concise? Yes.
+    *   Technical terms used? Yes (Power, Control, Sweet spot, Dink).
+    *   No personal info/orders? Yes.
+
+    ""Sự khác biệt chính giữa vợt 13mm và 16mm nằm ở sự cân bằng giữa **Sức mạnh (Power)** và **Kiểm soát (Control)**:
+
+    *   **Vợt 13mm (Mỏng):** Thiên về **Sức mạnh và Tốc độ**. Vợt mỏng giúp bóng đi nhanh và mạnh hơn, rất phù hợp cho lối chơi tấn công hoặc các pha phản xạ nhanh tại vùng Kitchen. Tuy nhiên, độ kiểm soát sẽ thấp hơn và cảm giác bóng có thể hơi rung hơn.
+    *   **Vợt 16mm (Dày):** Thiên về **Kiểm soát và Sự ổn định**. Vợt dày giúp tăng điểm ngọt (sweet spot), giúp bạn kiểm soát bóng chính xác hơn (đặc biệt là các cú dink) và giảm rung tốt hơn. Đổi lại, bạn sẽ cần dùng nhiều lực hơn để tạo ra những cú đánh mạnh.
+
+    Để mình tư vấn mẫu vợt phù hợp nhất, bạn cho mình biết thêm:
+    1. Bạn thích lối chơi tấn công mạnh mẽ hay kiểm soát, điều phối bóng?
+    2. Bạn là người mới chơi hay đã chơi lâu rồi?""Sự khác biệt chính giữa vợt 13mm và 16mm nằm ở sự cân bằng giữa **Sức mạnh (Power)** và **Kiểm soát (Control)**:
+
+* **Vợt 13mm (Mỏng):** Thiên về **Sức mạnh và Tốc độ**. Vợt mỏng giúp bóng đi nhanh và mạnh hơn, rất phù hợp cho lối chơi tấn công hoặc các pha phản xạ nhanh tại vùng Kitchen (hand battles). Tuy nhiên, độ kiểm soát sẽ thấp hơn và cảm giác bóng có thể ít ổn định hơn.
+* **Vợt 16mm (Dày):** Thiên về **Kiểm soát và Sự ổn định**. Vợt dày giúp tăng điểm ngọt (sweet spot), giúp bạn kiểm soát bóng chính xác hơn (đặc biệt là các cú dink) và giảm rung tốt hơn. Đổi lại, bạn sẽ cần dùng nhiều lực hơn để tạo ra những cú đánh mạnh.
+
+Để mình tư vấn mẫu vợt phù hợp nhất cho bạn, bạn cho mình biết thêm:
+1. Bạn thích lối chơi tấn công mạnh mẽ hay kiểm soát, điều phối bóng?
+2. Ngân sách dự kiến của bạn khoảng bao nhiêu?",36420,0,null,,,,
+Q009,knowledge,Bong indoor va outdoor khac nhau ra sao?,Tra loi kien thuc,0,nhac vat lieu/lo/kha nang bay,"""Bong indoor va outdoor khac nhau ra sao?"" (What is the difference between indoor and outdoor balls?)
+The user is asking for technical/rule-based information about pickleball equipment (specifically balls).
+Pickleball Pro Advisor.
+Vietnamese, friendly, concise.
+
+    *   *Outdoor balls:* Usually have more holes (40 holes), harder surface, heavier, designed to withstand wind and outdoor conditions.
+    *   *Indoor balls:* Fewer holes (usually 26), softer, lighter, designed for controlled play on smooth surfaces, less affected by indoor air currents but not meant for wind.
+    *   *Key differences:* Number of holes, hardness/material, purpose (wind resistance vs. bounce control).
+
+    *   *Greeting:* Friendly.
+    *   *Explanation:*
+        *   **Bóng Outdoor (Ngoài trời):** Thường có nhiều lỗ hơn (khoảng 40 lỗ), bề mặt cứng hơn và nặng hơn một chút để chịu được sức gió và điều kiện thời tiết ngoài trời.
+        *   **Bóng Indoor (Trong nhà):** Thường có ít lỗ hơn (khoảng 26 lỗ), mềm hơn và nhẹ hơn, giúp kiểm soát bóng tốt hơn trên mặt sân trong nhà và ít bị ảnh hưởng bởi luồng không khí.
+    *   *Summary/Advice:* Chọn đúng loại bóng sẽ giúp trải nghiệm chơi của bạn tốt hơn và tránh chấn thương.
+
+    *   Does it use personal info? No.
+    *   Does it use knowledge base? Yes (general pickleball knowledge).
+    *   Is it concise? Yes.
+    *   Does it offer further help? Yes.
+
+    ""Sự khác biệt chính giữa bóng indoor và outdoor nằm ở thiết kế để phù hợp với môi trường chơi:
+
+    1. **Bóng Outdoor (Ngoài trời):**
+       - **Số lỗ:** Thường có nhiều lỗ hơn (khoảng 40 lỗ) và các lỗ nhỏ hơn.
+       - **Đặc điểm:** Cứng hơn và nặng hơn để giảm tác động của gió, giúp bóng bay ổn định hơn khi chơi ngoài trời.
+       - **Mục đích:** Chịu được va đập mạnh và điều kiện thời tiết.
+
+    2. **Bóng Indoor (Trong nhà):**
+       - **Số lỗ:** Thường có ít lỗ hơn (khoảng 26 lỗ) và lỗ to hơn.
+       - **Đặc điểm:** Mềm hơn, nhẹ hơn, giúp kiểm soát bóng (control) tốt hơn và tạo độ nảy ổn định trên mặt sân trong nhà.
+       - **Mục đích:** Tối ưu cho tốc độ và sự kiểm soát trong môi trường không có gió.
+
+    Bạn đang tìm mua bóng để chơi ở sân loại nào vậy?""Sự khác biệt chính giữa bóng indoor và outdoor nằm ở thiết kế để phù hợp với môi trường thi đấu:
+
+1. **Bóng Outdoor (Ngoài trời):**
+* **Số lỗ:** Thường có nhiều lỗ hơn (khoảng 40 lỗ) và các lỗ nhỏ hơn.
+* **Đặc điểm:** Cứng hơn và nặng hơn một chút để giảm tác động của gió, giúp đường bóng bay ổn định hơn khi chơi ngoài trời.
+* **Mục đích:** Chịu được va đập mạnh và các điều kiện thời tiết.
+
+2. **Bóng Indoor (Trong nhà):**
+* **Số lỗ:** Thường có ít lỗ hơn (khoảng 26 lỗ) và lỗ to hơn.
+* **Đặc điểm:** Mềm hơn và nhẹ hơn, giúp kiểm soát bóng (control) tốt hơn và tạo độ nảy ổn định trên mặt sân trong nhà.
+* **Mục đích:** Tối ưu cho tốc độ và sự kiểm soát trong môi trường không có gió.
+
+Bạn đang tìm mua bóng để chơi ở sân loại nào vậy? Tôi có thể gợi ý cho bạn vài loại phù hợp!",26913,0,null,,,,
+Q010,knowledge,Nguoi choi thien cong nen uu tien thong so vot nao?,Tu van theo loi danh,0,nhac power/trong luong/loi mong,"*   User question: ""Nguoi choi thien cong nen uu tien thong so vot nao?"" (What paddle specifications should an offensive player prioritize?)
+    *   Context: Pickleball advice.
+    *   Goal: Provide professional advice on paddle specs for offensive players.
+
+    *   Offensive players (Power players) want to hit hard, drive the ball, and finish points.
+    *   Key specs for power:
+        *   *Thickness:* Thinner paddles (e.g., 13mm-14mm) tend to be more ""poppy"" and powerful because they have less dwell time and less energy absorption.
+        *   *Core/Material:* High-density cores or specific carbon fiber textures (like T700) can help with spin, which aids offensive shots (topspin drives).
+        *   *Balance/Weight:* Head-heavy balance or slightly heavier paddles can provide more momentum for power.
+        *   *Surface:* Rougher surfaces (Carbon Fiber) for spin.
+        *   *Shape:* Elongated shapes often provide more reach and leverage for power.
+
+    *   *Thickness:* 13mm - 14mm (mỏng hơn để tăng lực đẩy/pop).
+    *   *Core/Surface:* Carbon T700 (để tạo xoáy/spin cho các cú drive).
+    *   *Style:* Power-oriented (ưu tiên Power thay vì Control).
+    *   *Shape:* Elongated (dáng dài) để tăng đòn bẩy.
+
+    *   Friendly, concise, professional.
+    *   Language: Vietnamese.
+
+    *   ""Chào bạn! Với lối chơi thiên công (Power player), bạn nên ưu tiên các thông số sau để tối ưu hóa sức mạnh và độ xoáy:""
+    *   1. **Độ dày (Thickness):** Nên chọn vợt mỏng (khoảng **13mm - 14mm**). Vợt mỏng thường có độ ""pop"" cao hơn, giúp bóng đi nhanh và mạnh hơn.
+    *   2. **Bề mặt (Surface):** Ưu tiên **Carbon T700** hoặc các bề mặt nhám cao. Điều này giúp bạn tạo ra những cú đánh có độ xoáy (spin) lớn, cực kỳ quan trọng cho các cú drive tấn công.
+    *   3. **Kiểu dáng (Shape):** Các dòng vợt **Elongated** (dáng dài) thường cung cấp đòn bẩy tốt hơn, giúp tăng lực đánh.
+    *   4. **Trọng lượng/Cân bằng:** Vợt có trọng lượng trung bình đến nặng hoặc cân bằng về phía đầu vợt sẽ giúp tăng lực quán tính khi va chạm bóng.
+
+    *   *Self-Correction during drafting:* Don't just list specs, explain *why* briefly.
+
+    ""Chào bạn! Với lối chơi thiên công (Power player), bạn nên ưu tiên các thông số sau để tối ưu hóa sức mạnh và khả năng dứt điểm:
+
+    1. **Độ dày (Thickness):** Nên chọn vợt mỏng (**13mm - 14mm**). Vợt mỏng có độ ""pop"" (độ nảy) cao hơn, giúp bóng đi nhanh và mạnh hơn so với vợt dày (16mm).
+    2. **Bề mặt (Surface):** Ưu tiên **Carbon T700** với bề mặt nhám. Điều này giúp bạn tạo độ xoáy (spin) cực tốt cho các cú drive hoặc smash, khiến đối thủ khó kiểm soát bóng.
+    3. **Kiểu dáng (Shape):** Các dòng vợt **Elongated** (dáng dài) thường giúp tăng đòn bẩy và tầm với, hỗ trợ lực đánh mạnh hơn.
+    4. **Đặc tính (Style):** Khi tìm kiếm, hãy chọn các dòng được phân loại là **""Power""** thay vì ""Control"".
+
+    Bạn có muốn mình gợi ý một vài mẫu vợt thiên công cụ thể theo ngân sách của bạn không?""Chào bạn! Với lối chơi thiên công (Power player), mục tiêu chính của bạn là tạo ra những cú đánh mạnh, tốc độ và có độ xoáy cao để dứt điểm. Bạn nên ưu tiên các thông số sau:
+
+1.  **Độ dày (Thickness):** Nên chọn vợt mỏng, khoảng **13mm - 14mm**. Vợt mỏng có độ ""pop"" (độ nảy) cao hơn, giúp bóng đi nhanh và mạnh hơn so với các dòng vợt dày (16mm - vốn thiên về kiểm soát).
+2.  **Bề mặt (Surface):** Ưu tiên **Carbon T700** hoặc các bề mặt có độ nhám cao. Điều này cực kỳ quan trọng để tạo **độ xoáy (spin)** cho các cú drive hoặc smash, khiến bóng đi khó lường hơn.
+3.  **Kiểu dáng (Shape):** Các dòng vợt **Elongated** (dáng dài) thường cung cấp đòn bẩy tốt hơn, giúp tăng lực đánh và tầm với khi tấn công.
+4.  **Phân loại (Style):** Khi xem thông số, hãy tìm các dòng được gắn nhãn **""Power""**.
+
+Bạn có muốn mình gợi ý một vài mẫu vợt thiên công cụ thể dựa trên ngân sách của bạn không?",37089,0,null,,,,

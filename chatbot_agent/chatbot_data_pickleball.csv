@@ -27,17 +27,17 @@ Tôi muốn xem đơn hàng của mình?,"Bạn cần đăng nhập rồi mở m
 Tôi muốn xem chi tiết đơn hàng?,Bạn cung cấp mã đơn hàng hoặc chọn một đơn trong danh sách đơn hàng của tài khoản. Chatbot phải kiểm tra quyền sở hữu trước khi hiển thị chi tiết.
 Tôi muốn hủy đơn hàng thì làm sao?,AI Agent không hủy đơn. Bạn hãy mở trang Đơn hàng để dùng chức năng của website nếu đơn còn đủ điều kiện hoặc liên hệ nhân viên hỗ trợ.
 Tôi muốn đổi địa chỉ nhận hàng sau khi đặt đơn?,Khả năng đổi địa chỉ phụ thuộc trạng thái xử lý đơn hàng. Chatbot không được tự cam kết thay đổi; hãy kiểm tra trạng thái đơn và hướng dẫn liên hệ hỗ trợ nếu hệ thống chưa có chức năng cập nhật địa chỉ.
-Phí vận chuyển được tính thế nào?,AI Agent có thể gọi backend để tính phí ship từ giỏ hàng hiện tại. Chatbot không nhận subtotal do mô hình tự nhập và không được đưa ra mức phí nếu chưa có kết quả API.
-Thời gian giao hàng là bao lâu?,"Thời gian giao hàng phụ thuộc địa chỉ, đơn vị vận chuyển và trạng thái xử lý đơn. Hãy kiểm tra thông tin hiển thị tại Checkout hoặc trạng thái đơn hàng; không sử dụng một thời gian cố định nếu hệ thống chưa xác nhận."
-Chính sách đổi trả như thế nào?,"Chatbot chỉ được trả lời theo chính sách đổi trả được cập nhật trong kho tri thức hoặc kết quả từ bộ phận hỗ trợ. Nếu chưa có tài liệu chính thức, hãy thông báo rằng cần liên hệ hỗ trợ để được xác nhận."
-Sản phẩm có bảo hành không?,"Thông tin bảo hành phụ thuộc từng sản phẩm và chính sách của cửa hàng. Chatbot cần tra cứu thông tin sản phẩm hoặc kho tri thức trước khi trả lời, không được tự khẳng định thời hạn bảo hành."
+Phí vận chuyển được tính thế nào?,"Pickleball Bạch Đằng giao hàng toàn quốc. Đơn hàng từ 2.000.000đ được miễn phí vận chuyển; đơn dưới ngưỡng này áp dụng phí tiêu chuẩn 30.000đ. Phí vận chuyển luôn được hiển thị trước khi bạn xác nhận đặt hàng. Số tiền chính xác cho giỏ hàng của bạn do hệ thống tính, bạn xem tại bước Checkout. Chi tiết: trang Chính sách vận chuyển (/policies/shipping)."
+Thời gian giao hàng là bao lâu?,"Cửa hàng giao hàng toàn quốc. Thời gian giao phụ thuộc địa chỉ nhận hàng và trạng thái vận chuyển của đơn vị giao nhận, nên cửa hàng không cam kết một mốc thời gian cố định cho mọi khu vực. Sau khi đăng nhập, bạn theo dõi tiến độ trong mục Đơn hàng. Chi tiết: trang Chính sách vận chuyển (/policies/shipping)."
+Chính sách đổi trả như thế nào?,"Yêu cầu đổi trả được tiếp nhận trong vòng 7 ngày kể từ khi bạn nhận hàng. Điều kiện: sản phẩm còn nguyên tình trạng, còn đủ phụ kiện, tem và bao bì đi kèm. Bạn nên quay video khi mở kiện để có căn cứ xử lý nếu hàng giao sai hoặc hư hỏng. Sản phẩm đã qua sử dụng, hư hỏng do người dùng hoặc thuộc diện thanh lý có thể không được chấp nhận. Hãy liên hệ Trung tâm trợ giúp và cung cấp mã đơn trước khi gửi hàng về. Chi tiết: trang Chính sách đổi trả (/policies/returns)."
+Sản phẩm có bảo hành không?,"Cửa hàng chưa công bố một chính sách bảo hành chung cho toàn bộ sản phẩm, nên tôi không nêu thời hạn bảo hành cụ thể để tránh thông tin sai. Điều kiện bảo hành phụ thuộc từng hãng và từng sản phẩm. Nếu sản phẩm có lỗi khi bạn vừa nhận hàng, bạn dùng chính sách đổi trả trong 7 ngày. Với trường hợp phát sinh sau đó, vui lòng liên hệ Trung tâm trợ giúp (/support) kèm mã đơn để được xác nhận chính xác."
 Làm sao sử dụng mã giảm giá?,"Bạn nhập mã giảm giá tại giỏ hàng hoặc bước Checkout. Hệ thống sẽ kiểm tra điều kiện áp dụng, thời hạn và mức giảm qua chức năng coupon."
 Mã giảm giá của tôi có hợp lệ không?,AI Agent có thể gửi mã coupon tới backend để kiểm tra trên giỏ hàng thật của tài khoản đang đăng nhập. Giá trị giảm và tổng tiền phải lấy từ backend; chatbot không tự tính hoặc tự khẳng định mã hợp lệ.
 Tôi muốn xem giỏ hàng?,"Bạn mở trang Giỏ hàng sau khi đăng nhập. Nếu được cấp quyền, chatbot có thể gọi API lấy giỏ hàng của tài khoản hiện tại."
 Chatbot có thể thêm sản phẩm vào giỏ hàng không?,"Chỉ khi backend cung cấp công cụ thêm vào giỏ hàng. Chatbot phải xác nhận rõ sản phẩm và số lượng, sau đó mới thực hiện thao tác."
 Chatbot có thể tạo đơn hàng không?,"Có, nhưng bắt buộc theo hai bước: backend tạo bản xem trước không làm thay đổi dữ liệu, sau đó Agent hiển thị đầy đủ tóm tắt và chỉ tạo đơn khi bạn xác nhận. Nếu giỏ, giá, tồn kho, coupon hoặc phí ship thay đổi thì phải xem trước và xác nhận lại."
-Tôi muốn liên hệ hỗ trợ thì làm thế nào?,"Bạn có thể mở trang Support trên website để xem các kênh hỗ trợ hiện có. Nếu vấn đề phức tạp, chatbot có thể tạo yêu cầu hỗ trợ khi backend đã cung cấp công cụ tương ứng."
-Thông tin cá nhân của tôi có được bảo mật không?,"Chatbot chỉ được truy cập thông tin cần thiết trong phạm vi quyền của người dùng hiện tại. Không được tiết lộ thông tin cá nhân, đơn hàng hoặc dữ liệu tài khoản cho người khác."
+Tôi muốn liên hệ hỗ trợ thì làm thế nào?,"Bạn mở trang Trung tâm trợ giúp (/support) để thấy các kênh hỗ trợ đang mở: trợ lý trực tuyến, chat Zalo, điện thoại và email hỗ trợ. Khi liên hệ về một đơn cụ thể, bạn cung cấp mã đơn hàng để được tra cứu nhanh. Bạn cũng có thể hỏi tôi ngay tại đây về sản phẩm, giỏ hàng hoặc đơn hàng của bạn."
+Thông tin cá nhân của tôi có được bảo mật không?,"Thông tin cá nhân của bạn chỉ được dùng để xác thực tài khoản, giao hàng, thanh toán và hỗ trợ đơn hàng. Cửa hàng không bao giờ yêu cầu bạn cung cấp mật khẩu hoặc mã xác thực qua chatbot. Thông tin giao hàng chỉ được chia sẻ cho bên vận chuyển trong phạm vi cần thiết. Dữ liệu thanh toán được xử lý qua cổng thanh toán, cửa hàng không lưu thông tin ví hay thẻ của bạn. Bạn có thể tự cập nhật thông tin tại trang Hồ sơ. Về phía tôi, tôi chỉ đọc được dữ liệu trong phạm vi tài khoản bạn đang đăng nhập và không tiết lộ cho người khác. Chi tiết: trang Chính sách bảo mật (/policies/privacy)."
 Chatbot có xem được đơn hàng của người khác không?,Không. Chatbot chỉ được truy vấn đơn hàng của tài khoản đang đăng nhập và phải kiểm tra quyền sở hữu ở backend. Không được dùng mã đơn hàng đơn độc để bỏ qua xác thực.
 RAG là gì?,"RAG là phương pháp truy xuất thông tin liên quan từ kho tri thức trước khi tạo câu trả lời. Trong website Pickleball, RAG có thể dùng cho chính sách, FAQ, hướng dẫn mua hàng và kiến thức Pickleball."
 Chatbot lấy dữ liệu sản phẩm từ đâu?,"Thông tin động như tên, giá, khuyến mãi và tồn kho phải lấy từ API sản phẩm hoặc công cụ tìm kiếm của backend. File FAQ này chỉ cung cấp kiến thức hướng dẫn, không thay thế dữ liệu sản phẩm trực tiếp."
@@ -108,102 +108,82 @@ Bạn giải thích độ dày lõi của vợt Pickleball được không?,Lõi
 Tôi nên quan tâm đến độ dày lõi khi chọn vợt không?,Lõi mỏng thường cho phản hồi nhanh và lực đánh tốt hơn; lõi dày thường thiên về cảm giác êm và kiểm soát. Cần kiểm tra thông số từng sản phẩm.
 độ dày lõi ảnh hưởng đến cách chơi như thế nào?,Lõi mỏng thường cho phản hồi nhanh và lực đánh tốt hơn; lõi dày thường thiên về cảm giác êm và kiểm soát. Cần kiểm tra thông số từng sản phẩm.
 Người mới cần chọn độ dày lõi ra sao?,Lõi mỏng thường cho phản hồi nhanh và lực đánh tốt hơn; lõi dày thường thiên về cảm giác êm và kiểm soát. Cần kiểm tra thông số từng sản phẩm.
-Có thể so sánh độ dày lõi giữa hai sản phẩm không?,Lõi mỏng thường cho phản hồi nhanh và lực đánh tốt hơn; lõi dày thường thiên về cảm giác êm và kiểm soát. Cần kiểm tra thông số từng sản phẩm.
 Bạn giải thích trọng lượng của vợt Pickleball được không?,Vợt nhẹ thường dễ xoay và phù hợp người cần sự linh hoạt; vợt nặng có thể tạo lực tốt hơn nhưng đòi hỏi thể lực phù hợp.
 Tôi nên quan tâm đến trọng lượng khi chọn vợt không?,Vợt nhẹ thường dễ xoay và phù hợp người cần sự linh hoạt; vợt nặng có thể tạo lực tốt hơn nhưng đòi hỏi thể lực phù hợp.
 trọng lượng ảnh hưởng đến cách chơi như thế nào?,Vợt nhẹ thường dễ xoay và phù hợp người cần sự linh hoạt; vợt nặng có thể tạo lực tốt hơn nhưng đòi hỏi thể lực phù hợp.
 Người mới cần chọn trọng lượng ra sao?,Vợt nhẹ thường dễ xoay và phù hợp người cần sự linh hoạt; vợt nặng có thể tạo lực tốt hơn nhưng đòi hỏi thể lực phù hợp.
-Có thể so sánh trọng lượng giữa hai sản phẩm không?,Vợt nhẹ thường dễ xoay và phù hợp người cần sự linh hoạt; vợt nặng có thể tạo lực tốt hơn nhưng đòi hỏi thể lực phù hợp.
 Bạn giải thích kích thước cán của vợt Pickleball được không?,Cán vừa tay giúp kiểm soát tốt và giảm khó chịu khi chơi. Hãy hỏi kích thước bàn tay hoặc cho khách xem thông số nhà sản xuất.
 Tôi nên quan tâm đến kích thước cán khi chọn vợt không?,Cán vừa tay giúp kiểm soát tốt và giảm khó chịu khi chơi. Hãy hỏi kích thước bàn tay hoặc cho khách xem thông số nhà sản xuất.
 kích thước cán ảnh hưởng đến cách chơi như thế nào?,Cán vừa tay giúp kiểm soát tốt và giảm khó chịu khi chơi. Hãy hỏi kích thước bàn tay hoặc cho khách xem thông số nhà sản xuất.
 Người mới cần chọn kích thước cán ra sao?,Cán vừa tay giúp kiểm soát tốt và giảm khó chịu khi chơi. Hãy hỏi kích thước bàn tay hoặc cho khách xem thông số nhà sản xuất.
-Có thể so sánh kích thước cán giữa hai sản phẩm không?,Cán vừa tay giúp kiểm soát tốt và giảm khó chịu khi chơi. Hãy hỏi kích thước bàn tay hoặc cho khách xem thông số nhà sản xuất.
 Bạn giải thích hình dạng mặt vợt của vợt Pickleball được không?,Mặt vợt dài có thể hỗ trợ tầm với và lực; mặt rộng thường tạo vùng đánh rộng hơn. Hãy dựa trên dữ liệu sản phẩm cụ thể.
 Tôi nên quan tâm đến hình dạng mặt vợt khi chọn vợt không?,Mặt vợt dài có thể hỗ trợ tầm với và lực; mặt rộng thường tạo vùng đánh rộng hơn. Hãy dựa trên dữ liệu sản phẩm cụ thể.
 hình dạng mặt vợt ảnh hưởng đến cách chơi như thế nào?,Mặt vợt dài có thể hỗ trợ tầm với và lực; mặt rộng thường tạo vùng đánh rộng hơn. Hãy dựa trên dữ liệu sản phẩm cụ thể.
 Người mới cần chọn hình dạng mặt vợt ra sao?,Mặt vợt dài có thể hỗ trợ tầm với và lực; mặt rộng thường tạo vùng đánh rộng hơn. Hãy dựa trên dữ liệu sản phẩm cụ thể.
-Có thể so sánh hình dạng mặt vợt giữa hai sản phẩm không?,Mặt vợt dài có thể hỗ trợ tầm với và lực; mặt rộng thường tạo vùng đánh rộng hơn. Hãy dựa trên dữ liệu sản phẩm cụ thể.
 Bạn giải thích chất liệu mặt vợt của vợt Pickleball được không?,"Chất liệu mặt ảnh hưởng đến cảm giác bóng, độ xoáy và độ bền. Không được khẳng định vật liệu nếu sản phẩm chưa có thông tin xác nhận."
 Tôi nên quan tâm đến chất liệu mặt vợt khi chọn vợt không?,"Chất liệu mặt ảnh hưởng đến cảm giác bóng, độ xoáy và độ bền. Không được khẳng định vật liệu nếu sản phẩm chưa có thông tin xác nhận."
 chất liệu mặt vợt ảnh hưởng đến cách chơi như thế nào?,"Chất liệu mặt ảnh hưởng đến cảm giác bóng, độ xoáy và độ bền. Không được khẳng định vật liệu nếu sản phẩm chưa có thông tin xác nhận."
 Người mới cần chọn chất liệu mặt vợt ra sao?,"Chất liệu mặt ảnh hưởng đến cảm giác bóng, độ xoáy và độ bền. Không được khẳng định vật liệu nếu sản phẩm chưa có thông tin xác nhận."
-Có thể so sánh chất liệu mặt vợt giữa hai sản phẩm không?,"Chất liệu mặt ảnh hưởng đến cảm giác bóng, độ xoáy và độ bền. Không được khẳng định vật liệu nếu sản phẩm chưa có thông tin xác nhận."
 Bạn giải thích độ nhám mặt vợt của vợt Pickleball được không?,"Mặt nhám có thể hỗ trợ tạo xoáy, nhưng hiệu quả còn phụ thuộc kỹ thuật và bóng. Chỉ nêu thông số được công bố."
 Tôi nên quan tâm đến độ nhám mặt vợt khi chọn vợt không?,"Mặt nhám có thể hỗ trợ tạo xoáy, nhưng hiệu quả còn phụ thuộc kỹ thuật và bóng. Chỉ nêu thông số được công bố."
 độ nhám mặt vợt ảnh hưởng đến cách chơi như thế nào?,"Mặt nhám có thể hỗ trợ tạo xoáy, nhưng hiệu quả còn phụ thuộc kỹ thuật và bóng. Chỉ nêu thông số được công bố."
 Người mới cần chọn độ nhám mặt vợt ra sao?,"Mặt nhám có thể hỗ trợ tạo xoáy, nhưng hiệu quả còn phụ thuộc kỹ thuật và bóng. Chỉ nêu thông số được công bố."
-Có thể so sánh độ nhám mặt vợt giữa hai sản phẩm không?,"Mặt nhám có thể hỗ trợ tạo xoáy, nhưng hiệu quả còn phụ thuộc kỹ thuật và bóng. Chỉ nêu thông số được công bố."
 Bạn giải thích cán vợt của vợt Pickleball được không?,Cán vợt cần tạo cảm giác chắc tay nhưng không gây căng thẳng. Có thể hỏi khách về chu vi cán và cách cầm thường dùng.
 Tôi nên quan tâm đến cán vợt khi chọn vợt không?,Cán vợt cần tạo cảm giác chắc tay nhưng không gây căng thẳng. Có thể hỏi khách về chu vi cán và cách cầm thường dùng.
 cán vợt ảnh hưởng đến cách chơi như thế nào?,Cán vợt cần tạo cảm giác chắc tay nhưng không gây căng thẳng. Có thể hỏi khách về chu vi cán và cách cầm thường dùng.
 Người mới cần chọn cán vợt ra sao?,Cán vợt cần tạo cảm giác chắc tay nhưng không gây căng thẳng. Có thể hỏi khách về chu vi cán và cách cầm thường dùng.
-Có thể so sánh cán vợt giữa hai sản phẩm không?,Cán vợt cần tạo cảm giác chắc tay nhưng không gây căng thẳng. Có thể hỏi khách về chu vi cán và cách cầm thường dùng.
 Bạn giải thích điểm cân bằng của vợt Pickleball được không?,Vợt cân bằng về đầu thường dễ điều khiển; vợt nặng đầu có thể hỗ trợ lực nhưng cần người chơi thích nghi.
 Tôi nên quan tâm đến điểm cân bằng khi chọn vợt không?,Vợt cân bằng về đầu thường dễ điều khiển; vợt nặng đầu có thể hỗ trợ lực nhưng cần người chơi thích nghi.
 điểm cân bằng ảnh hưởng đến cách chơi như thế nào?,Vợt cân bằng về đầu thường dễ điều khiển; vợt nặng đầu có thể hỗ trợ lực nhưng cần người chơi thích nghi.
 Người mới cần chọn điểm cân bằng ra sao?,Vợt cân bằng về đầu thường dễ điều khiển; vợt nặng đầu có thể hỗ trợ lực nhưng cần người chơi thích nghi.
-Có thể so sánh điểm cân bằng giữa hai sản phẩm không?,Vợt cân bằng về đầu thường dễ điều khiển; vợt nặng đầu có thể hỗ trợ lực nhưng cần người chơi thích nghi.
 Bạn giải thích vùng sweet spot của vợt Pickleball được không?,Vùng sweet spot lớn giúp giảm ảnh hưởng khi đánh lệch tâm và thường thân thiện với người mới.
 Tôi nên quan tâm đến vùng sweet spot khi chọn vợt không?,Vùng sweet spot lớn giúp giảm ảnh hưởng khi đánh lệch tâm và thường thân thiện với người mới.
 vùng sweet spot ảnh hưởng đến cách chơi như thế nào?,Vùng sweet spot lớn giúp giảm ảnh hưởng khi đánh lệch tâm và thường thân thiện với người mới.
 Người mới cần chọn vùng sweet spot ra sao?,Vùng sweet spot lớn giúp giảm ảnh hưởng khi đánh lệch tâm và thường thân thiện với người mới.
-Có thể so sánh vùng sweet spot giữa hai sản phẩm không?,Vùng sweet spot lớn giúp giảm ảnh hưởng khi đánh lệch tâm và thường thân thiện với người mới.
 Bạn giải thích độ rung của vợt Pickleball được không?,"Độ rung phụ thuộc cấu trúc vợt, lõi, mặt vợt và cách đánh. Chatbot không nên đưa kết luận tuyệt đối nếu thiếu thông số."
 Tôi nên quan tâm đến độ rung khi chọn vợt không?,"Độ rung phụ thuộc cấu trúc vợt, lõi, mặt vợt và cách đánh. Chatbot không nên đưa kết luận tuyệt đối nếu thiếu thông số."
 độ rung ảnh hưởng đến cách chơi như thế nào?,"Độ rung phụ thuộc cấu trúc vợt, lõi, mặt vợt và cách đánh. Chatbot không nên đưa kết luận tuyệt đối nếu thiếu thông số."
 Người mới cần chọn độ rung ra sao?,"Độ rung phụ thuộc cấu trúc vợt, lõi, mặt vợt và cách đánh. Chatbot không nên đưa kết luận tuyệt đối nếu thiếu thông số."
-Có thể so sánh độ rung giữa hai sản phẩm không?,"Độ rung phụ thuộc cấu trúc vợt, lõi, mặt vợt và cách đánh. Chatbot không nên đưa kết luận tuyệt đối nếu thiếu thông số."
 dink là gì trong Pickleball?,"Dink là cú đánh mềm qua lưới, thường rơi vào kitchen, nhằm làm chậm nhịp độ và tạo cơ hội kiểm soát."
 Người mới luyện dink như thế nào?,"Dink là cú đánh mềm qua lưới, thường rơi vào kitchen, nhằm làm chậm nhịp độ và tạo cơ hội kiểm soát."
 Lỗi thường gặp khi thực hiện dink là gì?,"Dink là cú đánh mềm qua lưới, thường rơi vào kitchen, nhằm làm chậm nhịp độ và tạo cơ hội kiểm soát."
 Khi nào nên sử dụng dink?,"Dink là cú đánh mềm qua lưới, thường rơi vào kitchen, nhằm làm chậm nhịp độ và tạo cơ hội kiểm soát."
-Thiết bị nào hỗ trợ luyện dink?,"Dink là cú đánh mềm qua lưới, thường rơi vào kitchen, nhằm làm chậm nhịp độ và tạo cơ hội kiểm soát."
 drive là gì trong Pickleball?,Drive là cú đánh nhanh và mạnh từ cuối sân hoặc khu vực trung gian. Người chơi cần kiểm soát hướng và độ cao bóng.
 Người mới luyện drive như thế nào?,Drive là cú đánh nhanh và mạnh từ cuối sân hoặc khu vực trung gian. Người chơi cần kiểm soát hướng và độ cao bóng.
 Lỗi thường gặp khi thực hiện drive là gì?,Drive là cú đánh nhanh và mạnh từ cuối sân hoặc khu vực trung gian. Người chơi cần kiểm soát hướng và độ cao bóng.
 Khi nào nên sử dụng drive?,Drive là cú đánh nhanh và mạnh từ cuối sân hoặc khu vực trung gian. Người chơi cần kiểm soát hướng và độ cao bóng.
-Thiết bị nào hỗ trợ luyện drive?,Drive là cú đánh nhanh và mạnh từ cuối sân hoặc khu vực trung gian. Người chơi cần kiểm soát hướng và độ cao bóng.
 third-shot drop là gì trong Pickleball?,"Third-shot drop là cú đánh mềm ở cú thứ ba, giúp đội đánh phát chuyển từ cuối sân lên khu vực kitchen."
 Người mới luyện third-shot drop như thế nào?,"Third-shot drop là cú đánh mềm ở cú thứ ba, giúp đội đánh phát chuyển từ cuối sân lên khu vực kitchen."
 Lỗi thường gặp khi thực hiện third-shot drop là gì?,"Third-shot drop là cú đánh mềm ở cú thứ ba, giúp đội đánh phát chuyển từ cuối sân lên khu vực kitchen."
 Khi nào nên sử dụng third-shot drop?,"Third-shot drop là cú đánh mềm ở cú thứ ba, giúp đội đánh phát chuyển từ cuối sân lên khu vực kitchen."
-Thiết bị nào hỗ trợ luyện third-shot drop?,"Third-shot drop là cú đánh mềm ở cú thứ ba, giúp đội đánh phát chuyển từ cuối sân lên khu vực kitchen."
 volley là gì trong Pickleball?,Volley là đánh bóng trước khi bóng chạm đất. Người chơi phải chú ý vị trí chân và quy tắc non-volley zone.
 Người mới luyện volley như thế nào?,Volley là đánh bóng trước khi bóng chạm đất. Người chơi phải chú ý vị trí chân và quy tắc non-volley zone.
 Lỗi thường gặp khi thực hiện volley là gì?,Volley là đánh bóng trước khi bóng chạm đất. Người chơi phải chú ý vị trí chân và quy tắc non-volley zone.
 Khi nào nên sử dụng volley?,Volley là đánh bóng trước khi bóng chạm đất. Người chơi phải chú ý vị trí chân và quy tắc non-volley zone.
-Thiết bị nào hỗ trợ luyện volley?,Volley là đánh bóng trước khi bóng chạm đất. Người chơi phải chú ý vị trí chân và quy tắc non-volley zone.
 lob là gì trong Pickleball?,"Lob là cú đánh đưa bóng cao và sâu qua đối thủ. Cần cân nhắc gió, vị trí đối thủ và nguy cơ bị phản công."
 Người mới luyện lob như thế nào?,"Lob là cú đánh đưa bóng cao và sâu qua đối thủ. Cần cân nhắc gió, vị trí đối thủ và nguy cơ bị phản công."
 Lỗi thường gặp khi thực hiện lob là gì?,"Lob là cú đánh đưa bóng cao và sâu qua đối thủ. Cần cân nhắc gió, vị trí đối thủ và nguy cơ bị phản công."
 Khi nào nên sử dụng lob?,"Lob là cú đánh đưa bóng cao và sâu qua đối thủ. Cần cân nhắc gió, vị trí đối thủ và nguy cơ bị phản công."
-Thiết bị nào hỗ trợ luyện lob?,"Lob là cú đánh đưa bóng cao và sâu qua đối thủ. Cần cân nhắc gió, vị trí đối thủ và nguy cơ bị phản công."
 reset là gì trong Pickleball?,"Reset là cú đánh làm giảm tốc độ pha bóng và đưa bóng vào vị trí khó tấn công, thường dùng khi bị gây áp lực."
 Người mới luyện reset như thế nào?,"Reset là cú đánh làm giảm tốc độ pha bóng và đưa bóng vào vị trí khó tấn công, thường dùng khi bị gây áp lực."
 Lỗi thường gặp khi thực hiện reset là gì?,"Reset là cú đánh làm giảm tốc độ pha bóng và đưa bóng vào vị trí khó tấn công, thường dùng khi bị gây áp lực."
 Khi nào nên sử dụng reset?,"Reset là cú đánh làm giảm tốc độ pha bóng và đưa bóng vào vị trí khó tấn công, thường dùng khi bị gây áp lực."
-Thiết bị nào hỗ trợ luyện reset?,"Reset là cú đánh làm giảm tốc độ pha bóng và đưa bóng vào vị trí khó tấn công, thường dùng khi bị gây áp lực."
 cross-court dink là gì trong Pickleball?,"Cross-court dink là cú dink chéo sân, tạo góc rộng nhưng cần kiểm soát độ cao và khoảng cách với lưới."
 Người mới luyện cross-court dink như thế nào?,"Cross-court dink là cú dink chéo sân, tạo góc rộng nhưng cần kiểm soát độ cao và khoảng cách với lưới."
 Lỗi thường gặp khi thực hiện cross-court dink là gì?,"Cross-court dink là cú dink chéo sân, tạo góc rộng nhưng cần kiểm soát độ cao và khoảng cách với lưới."
 Khi nào nên sử dụng cross-court dink?,"Cross-court dink là cú dink chéo sân, tạo góc rộng nhưng cần kiểm soát độ cao và khoảng cách với lưới."
-Thiết bị nào hỗ trợ luyện cross-court dink?,"Cross-court dink là cú dink chéo sân, tạo góc rộng nhưng cần kiểm soát độ cao và khoảng cách với lưới."
 serve là gì trong Pickleball?,Serve phải được thực hiện đúng quy định hiện hành và đưa bóng vào ô giao hợp lệ. Người chơi nên luyện độ sâu và tính ổn định.
 Người mới luyện serve như thế nào?,Serve phải được thực hiện đúng quy định hiện hành và đưa bóng vào ô giao hợp lệ. Người chơi nên luyện độ sâu và tính ổn định.
 Lỗi thường gặp khi thực hiện serve là gì?,Serve phải được thực hiện đúng quy định hiện hành và đưa bóng vào ô giao hợp lệ. Người chơi nên luyện độ sâu và tính ổn định.
 Khi nào nên sử dụng serve?,Serve phải được thực hiện đúng quy định hiện hành và đưa bóng vào ô giao hợp lệ. Người chơi nên luyện độ sâu và tính ổn định.
-Thiết bị nào hỗ trợ luyện serve?,Serve phải được thực hiện đúng quy định hiện hành và đưa bóng vào ô giao hợp lệ. Người chơi nên luyện độ sâu và tính ổn định.
 return of serve là gì trong Pickleball?,"Return of serve nên đủ sâu để gây áp lực và tạo thời gian di chuyển lên phía trước, tùy chiến thuật của đội."
 Người mới luyện return of serve như thế nào?,"Return of serve nên đủ sâu để gây áp lực và tạo thời gian di chuyển lên phía trước, tùy chiến thuật của đội."
 Lỗi thường gặp khi thực hiện return of serve là gì?,"Return of serve nên đủ sâu để gây áp lực và tạo thời gian di chuyển lên phía trước, tùy chiến thuật của đội."
 Khi nào nên sử dụng return of serve?,"Return of serve nên đủ sâu để gây áp lực và tạo thời gian di chuyển lên phía trước, tùy chiến thuật của đội."
-Thiết bị nào hỗ trợ luyện return of serve?,"Return of serve nên đủ sâu để gây áp lực và tạo thời gian di chuyển lên phía trước, tùy chiến thuật của đội."
 kitchen line là gì trong Pickleball?,"Khi tiến lên kitchen line, người chơi cần giữ thăng bằng, phối hợp với đồng đội và tránh volley khi đứng trong vùng cấm."
 Người mới luyện kitchen line như thế nào?,"Khi tiến lên kitchen line, người chơi cần giữ thăng bằng, phối hợp với đồng đội và tránh volley khi đứng trong vùng cấm."
 Lỗi thường gặp khi thực hiện kitchen line là gì?,"Khi tiến lên kitchen line, người chơi cần giữ thăng bằng, phối hợp với đồng đội và tránh volley khi đứng trong vùng cấm."
 Khi nào nên sử dụng kitchen line?,"Khi tiến lên kitchen line, người chơi cần giữ thăng bằng, phối hợp với đồng đội và tránh volley khi đứng trong vùng cấm."
-Thiết bị nào hỗ trợ luyện kitchen line?,"Khi tiến lên kitchen line, người chơi cần giữ thăng bằng, phối hợp với đồng đội và tránh volley khi đứng trong vùng cấm."
 Bạn giải thích quy tắc scoring được không?,"Điểm số phải tuân theo luật thi đấu áp dụng. Khi trả lời tình huống cụ thể, hãy ưu tiên tài liệu luật chính thức trong kho tri thức."
 Người mới thường hiểu sai scoring như thế nào?,"Điểm số phải tuân theo luật thi đấu áp dụng. Khi trả lời tình huống cụ thể, hãy ưu tiên tài liệu luật chính thức trong kho tri thức."
 Tình huống nào liên quan đến scoring?,"Điểm số phải tuân theo luật thi đấu áp dụng. Khi trả lời tình huống cụ thể, hãy ưu tiên tài liệu luật chính thức trong kho tri thức."
@@ -385,10 +365,10 @@ Quy trình an toàn để kiểm tra tồn kho trong giỏ là gì?,Hãy gọi A
 "Khi kiểm tra tồn kho trong giỏ, cần kiểm tra dữ liệu nào?",Hãy gọi API kiểm tra giỏ hàng và tồn kho trước khi tiếp tục Checkout.
 Nếu xảy ra lỗi khi kiểm tra tồn kho trong giỏ thì sao?,Hãy gọi API kiểm tra giỏ hàng và tồn kho trước khi tiếp tục Checkout.
 "Tôi muốn áp dụng coupon, phải làm gì?","Hãy đăng nhập, thêm sản phẩm vào giỏ rồi gửi mã cho AI Agent. Agent gọi backend kiểm tra mã trên giỏ thật và trả mức giảm, phí ship, tổng tiền; mã chỉ được áp dụng khi tạo đơn sau xác nhận."
-Chatbot có thể giúp áp dụng coupon không?,"Có thể kiểm tra coupon bằng backend trên giỏ hàng hiện tại và đưa mã vào bản xem trước đơn. Agent không nhận tổng tiền hoặc danh sách sản phẩm do mô hình tự tạo."
+Chatbot có thể giúp áp dụng coupon không?,Có thể kiểm tra coupon bằng backend trên giỏ hàng hiện tại và đưa mã vào bản xem trước đơn. Agent không nhận tổng tiền hoặc danh sách sản phẩm do mô hình tự tạo.
 Quy trình an toàn để áp dụng coupon là gì?,"Backend lấy giá, sản phẩm, danh mục và người dùng từ phiên đăng nhập; kiểm tra mã; tính lại tổng; sau đó Agent hiển thị bản xem trước và xin xác nhận trước khi tạo đơn."
 "Khi áp dụng coupon, cần kiểm tra dữ liệu nào?","Backend phải kiểm tra mã, thời hạn, giới hạn sử dụng, điều kiện giỏ hàng, sản phẩm/danh mục và tổng tiền hiện tại. Các dữ liệu động không lấy từ RAG."
-Nếu xảy ra lỗi khi áp dụng coupon thì sao?,"AI Agent phải hiển thị lỗi backend và không tự xác nhận coupon hợp lệ. Bạn có thể sửa giỏ hoặc mã rồi yêu cầu tính lại."
+Nếu xảy ra lỗi khi áp dụng coupon thì sao?,AI Agent phải hiển thị lỗi backend và không tự xác nhận coupon hợp lệ. Bạn có thể sửa giỏ hoặc mã rồi yêu cầu tính lại.
 "Tôi muốn đồng bộ giỏ hàng, phải làm gì?",Giỏ hàng phải thuộc tài khoản hiện tại và được đồng bộ qua API backend.
 Chatbot có thể giúp đồng bộ giỏ hàng không?,Giỏ hàng phải thuộc tài khoản hiện tại và được đồng bộ qua API backend.
 Quy trình an toàn để đồng bộ giỏ hàng là gì?,Giỏ hàng phải thuộc tài khoản hiện tại và được đồng bộ qua API backend.
@@ -439,41 +419,32 @@ Có thể hỗ trợ thanh toán lại không?,Có thể tạo link ZaloPay cho 
 Chatbot có được tự động thanh toán lại không?,Không. Việc tạo link cần xác nhận riêng và AI Agent không bao giờ nhập OTP/PIN/thẻ hoặc trừ tiền.
 Tôi cần cung cấp gì để thanh toán lại?,"Bạn cần đăng nhập và chỉ định đơn ZaloPay của mình. Không gửi OTP/PIN, thông tin thẻ hoặc bí mật thanh toán cho chatbot."
 Nếu API không trả dữ liệu khi thanh toán lại thì sao?,Chatbot phải báo chưa tạo được link và hướng dẫn thử lại tại trang Đơn hàng hoặc liên hệ hỗ trợ; không tự dựng URL.
-"Tôi muốn đơn bị hủy, chatbot cần làm gì?","Hãy hiển thị trạng thái và lý do do backend trả về, không suy đoán nguyên nhân."
 Có thể hỗ trợ đơn bị hủy không?,"Hãy hiển thị trạng thái và lý do do backend trả về, không suy đoán nguyên nhân."
-Chatbot có được tự động đơn bị hủy không?,"Hãy hiển thị trạng thái và lý do do backend trả về, không suy đoán nguyên nhân."
-Tôi cần cung cấp gì để đơn bị hủy?,"Hãy hiển thị trạng thái và lý do do backend trả về, không suy đoán nguyên nhân."
 Nếu API không trả dữ liệu khi đơn bị hủy thì sao?,"Hãy hiển thị trạng thái và lý do do backend trả về, không suy đoán nguyên nhân."
-"Tôi muốn đơn chưa thanh toán, chatbot cần làm gì?",Hãy hướng dẫn người dùng kiểm tra phương thức thanh toán và trạng thái trên trang đơn hàng.
 Có thể hỗ trợ đơn chưa thanh toán không?,Hãy hướng dẫn người dùng kiểm tra phương thức thanh toán và trạng thái trên trang đơn hàng.
-Chatbot có được tự động đơn chưa thanh toán không?,Hãy hướng dẫn người dùng kiểm tra phương thức thanh toán và trạng thái trên trang đơn hàng.
-Tôi cần cung cấp gì để đơn chưa thanh toán?,Hãy hướng dẫn người dùng kiểm tra phương thức thanh toán và trạng thái trên trang đơn hàng.
 Nếu API không trả dữ liệu khi đơn chưa thanh toán thì sao?,Hãy hướng dẫn người dùng kiểm tra phương thức thanh toán và trạng thái trên trang đơn hàng.
-"Tôi muốn lịch sử mua hàng, chatbot cần làm gì?",Lịch sử chỉ được hiển thị cho chủ tài khoản sau khi backend kiểm tra quyền truy cập.
 Có thể hỗ trợ lịch sử mua hàng không?,Lịch sử chỉ được hiển thị cho chủ tài khoản sau khi backend kiểm tra quyền truy cập.
-Chatbot có được tự động lịch sử mua hàng không?,Lịch sử chỉ được hiển thị cho chủ tài khoản sau khi backend kiểm tra quyền truy cập.
-Tôi cần cung cấp gì để lịch sử mua hàng?,Lịch sử chỉ được hiển thị cho chủ tài khoản sau khi backend kiểm tra quyền truy cập.
 Nếu API không trả dữ liệu khi lịch sử mua hàng thì sao?,Lịch sử chỉ được hiển thị cho chủ tài khoản sau khi backend kiểm tra quyền truy cập.
-Tôi muốn biết chính sách đổi trả?,Chỉ trả lời theo chính sách chính thức trong kho tri thức hoặc kết quả hỗ trợ; không tự đặt thời hạn.
-Chatbot trả lời câu hỏi về đổi trả dựa vào đâu?,Chỉ trả lời theo chính sách chính thức trong kho tri thức hoặc kết quả hỗ trợ; không tự đặt thời hạn.
-Nếu thông tin đổi trả chưa có trong kho tri thức thì sao?,Chỉ trả lời theo chính sách chính thức trong kho tri thức hoặc kết quả hỗ trợ; không tự đặt thời hạn.
-Có thể tự quyết định vấn đề đổi trả không?,Chỉ trả lời theo chính sách chính thức trong kho tri thức hoặc kết quả hỗ trợ; không tự đặt thời hạn.
-Tôi cần làm gì khi gặp vấn đề về đổi trả?,Chỉ trả lời theo chính sách chính thức trong kho tri thức hoặc kết quả hỗ trợ; không tự đặt thời hạn.
-Tôi muốn biết chính sách bảo hành?,"Thời hạn và điều kiện bảo hành phụ thuộc từng sản phẩm, cần tra cứu thông tin chính thức."
-Chatbot trả lời câu hỏi về bảo hành dựa vào đâu?,"Thời hạn và điều kiện bảo hành phụ thuộc từng sản phẩm, cần tra cứu thông tin chính thức."
-Nếu thông tin bảo hành chưa có trong kho tri thức thì sao?,"Thời hạn và điều kiện bảo hành phụ thuộc từng sản phẩm, cần tra cứu thông tin chính thức."
-Có thể tự quyết định vấn đề bảo hành không?,"Thời hạn và điều kiện bảo hành phụ thuộc từng sản phẩm, cần tra cứu thông tin chính thức."
-Tôi cần làm gì khi gặp vấn đề về bảo hành?,"Thời hạn và điều kiện bảo hành phụ thuộc từng sản phẩm, cần tra cứu thông tin chính thức."
-Tôi muốn biết chính sách giao hàng?,Thông tin giao hàng phụ thuộc địa chỉ và cấu hình backend; hãy dùng dữ liệu Checkout hoặc đơn hàng.
-Chatbot trả lời câu hỏi về giao hàng dựa vào đâu?,Thông tin giao hàng phụ thuộc địa chỉ và cấu hình backend; hãy dùng dữ liệu Checkout hoặc đơn hàng.
-Nếu thông tin giao hàng chưa có trong kho tri thức thì sao?,Thông tin giao hàng phụ thuộc địa chỉ và cấu hình backend; hãy dùng dữ liệu Checkout hoặc đơn hàng.
-Có thể tự quyết định vấn đề giao hàng không?,Thông tin giao hàng phụ thuộc địa chỉ và cấu hình backend; hãy dùng dữ liệu Checkout hoặc đơn hàng.
-Tôi cần làm gì khi gặp vấn đề về giao hàng?,Thông tin giao hàng phụ thuộc địa chỉ và cấu hình backend; hãy dùng dữ liệu Checkout hoặc đơn hàng.
-Tôi muốn biết chính sách phí vận chuyển?,"Phí vận chuyển phải lấy từ kết quả tính toán của hệ thống, không dùng mức cố định trong RAG."
-Chatbot trả lời câu hỏi về phí vận chuyển dựa vào đâu?,"Phí vận chuyển phải lấy từ kết quả tính toán của hệ thống, không dùng mức cố định trong RAG."
-Nếu thông tin phí vận chuyển chưa có trong kho tri thức thì sao?,"Phí vận chuyển phải lấy từ kết quả tính toán của hệ thống, không dùng mức cố định trong RAG."
-Có thể tự quyết định vấn đề phí vận chuyển không?,"Phí vận chuyển phải lấy từ kết quả tính toán của hệ thống, không dùng mức cố định trong RAG."
-Tôi cần làm gì khi gặp vấn đề về phí vận chuyển?,"Phí vận chuyển phải lấy từ kết quả tính toán của hệ thống, không dùng mức cố định trong RAG."
+Tôi muốn biết chính sách đổi trả?,"Yêu cầu đổi trả được tiếp nhận trong vòng 7 ngày kể từ khi bạn nhận hàng. Điều kiện: sản phẩm còn nguyên tình trạng, còn đủ phụ kiện, tem và bao bì đi kèm. Bạn nên quay video khi mở kiện để có căn cứ xử lý nếu hàng giao sai hoặc hư hỏng. Sản phẩm đã qua sử dụng, hư hỏng do người dùng hoặc thuộc diện thanh lý có thể không được chấp nhận. Hãy liên hệ Trung tâm trợ giúp và cung cấp mã đơn trước khi gửi hàng về. Chi tiết: trang Chính sách đổi trả (/policies/returns)."
+Chatbot trả lời câu hỏi về đổi trả dựa vào đâu?,"Tôi trả lời theo chính sách đổi trả đang công bố trên website (/policies/returns), hiện là 7 ngày kể từ khi nhận hàng kèm các điều kiện về tình trạng sản phẩm. Tôi không tự đặt thêm thời hạn hay điều kiện."
+Nếu thông tin đổi trả chưa có trong kho tri thức thì sao?,"Nếu trường hợp của bạn chưa được chính sách nêu rõ, tôi nói thẳng là chưa có thông tin chính thức và hướng bạn liên hệ Trung tâm trợ giúp (/support) để được xác nhận."
+Có thể tự quyết định vấn đề đổi trả không?,"Không. Tôi nêu lại chính sách đổi trả đang công bố và hướng dẫn các bước, nhưng việc duyệt một yêu cầu đổi trả cụ thể do bộ phận hỗ trợ quyết định. Tôi cũng không thực hiện hủy đơn hay hoàn tiền."
+Tôi cần làm gì khi gặp vấn đề về đổi trả?,"Bạn giữ nguyên sản phẩm, phụ kiện, tem và bao bì, chuẩn bị video lúc mở kiện nếu có, rồi liên hệ Trung tâm trợ giúp (/support) kèm mã đơn trong vòng 7 ngày kể từ khi nhận hàng. Đừng gửi hàng về trước khi được hướng dẫn."
+Tôi muốn biết chính sách bảo hành?,"Cửa hàng chưa công bố một chính sách bảo hành chung cho toàn bộ sản phẩm, nên tôi không nêu thời hạn bảo hành cụ thể để tránh thông tin sai. Điều kiện bảo hành phụ thuộc từng hãng và từng sản phẩm. Nếu sản phẩm có lỗi khi bạn vừa nhận hàng, bạn dùng chính sách đổi trả trong 7 ngày. Với trường hợp phát sinh sau đó, vui lòng liên hệ Trung tâm trợ giúp (/support) kèm mã đơn để được xác nhận chính xác."
+Chatbot trả lời câu hỏi về bảo hành dựa vào đâu?,"Tôi chỉ trả lời theo thông tin cửa hàng đã công bố. Hiện website chưa công bố chính sách bảo hành chung, nên tôi không nêu thời hạn bảo hành và sẽ hướng bạn liên hệ Trung tâm trợ giúp (/support) để được xác nhận."
+Nếu thông tin bảo hành chưa có trong kho tri thức thì sao?,"Tôi nói rõ là chưa có thông tin chính thức về bảo hành và hướng bạn liên hệ Trung tâm trợ giúp (/support), chứ không tự đưa ra thời hạn như 6 tháng hay 12 tháng."
+Có thể tự quyết định vấn đề bảo hành không?,"Không. Tôi không xác nhận một sản phẩm có được bảo hành hay không, và không hứa thời hạn bảo hành. Việc này do cửa hàng và hãng sản xuất xác nhận qua Trung tâm trợ giúp (/support)."
+Tôi cần làm gì khi gặp vấn đề về bảo hành?,"Bạn liên hệ Trung tâm trợ giúp (/support) kèm mã đơn hàng, ảnh hoặc video tình trạng sản phẩm. Nếu lỗi xuất hiện ngay khi nhận hàng, bạn dùng chính sách đổi trả trong 7 ngày sẽ nhanh hơn."
+Tôi muốn biết chính sách giao hàng?,"Cửa hàng giao hàng toàn quốc. Thời gian giao phụ thuộc địa chỉ nhận hàng và trạng thái vận chuyển của đơn vị giao nhận, nên cửa hàng không cam kết một mốc thời gian cố định cho mọi khu vực. Sau khi đăng nhập, bạn theo dõi tiến độ trong mục Đơn hàng. Chi tiết: trang Chính sách vận chuyển (/policies/shipping)."
+Chatbot trả lời câu hỏi về giao hàng dựa vào đâu?,Tôi trả lời theo chính sách vận chuyển công bố trên website (/policies/shipping) và trạng thái đơn hàng thật của bạn. Tôi không tự suy ra ngày giao cụ thể.
+Nếu thông tin giao hàng chưa có trong kho tri thức thì sao?,"Tôi nói rõ là chưa có thông tin cho trường hợp đó và hướng bạn liên hệ Trung tâm trợ giúp (/support), thay vì đoán một mốc thời gian giao hàng."
+Có thể tự quyết định vấn đề giao hàng không?,"Không. Tôi không cam kết ngày giao, không thay đổi địa chỉ hay đơn vị vận chuyển. Tôi chỉ nêu chính sách và tra trạng thái đơn."
+Tôi cần làm gì khi gặp vấn đề về giao hàng?,"Bạn đăng nhập và xem mục Đơn hàng để biết trạng thái hiện tại. Nếu đơn chậm so với dự kiến hoặc có vấn đề khi nhận, bạn liên hệ Trung tâm trợ giúp (/support) kèm mã đơn. Với hàng giao sai hoặc hư hỏng, bạn gửi yêu cầu trong 7 ngày kể từ khi nhận hàng theo chính sách đổi trả."
+Tôi muốn biết chính sách phí vận chuyển?,"Pickleball Bạch Đằng giao hàng toàn quốc. Đơn hàng từ 2.000.000đ được miễn phí vận chuyển; đơn dưới ngưỡng này áp dụng phí tiêu chuẩn 30.000đ. Phí vận chuyển luôn được hiển thị trước khi bạn xác nhận đặt hàng. Số tiền chính xác cho giỏ hàng của bạn do hệ thống tính, bạn xem tại bước Checkout. Chi tiết: trang Chính sách vận chuyển (/policies/shipping)."
+Chatbot trả lời câu hỏi về phí vận chuyển dựa vào đâu?,"Tôi trả lời theo chính sách vận chuyển đang công bố trên website (/policies/shipping): miễn phí từ 2.000.000đ, dưới ngưỡng là 30.000đ. Riêng số tiền của giỏ hàng cụ thể thì tôi lấy từ hệ thống chứ không tự tính."
+Nếu thông tin phí vận chuyển chưa có trong kho tri thức thì sao?,"Nếu một trường hợp chưa được chính sách công bố nêu rõ, tôi nói thẳng là chưa có thông tin và hướng bạn liên hệ Trung tâm trợ giúp (/support), chứ không tự đặt ra mức phí."
+Có thể tự quyết định vấn đề phí vận chuyển không?,"Không. Tôi chỉ nêu lại chính sách đang công bố và mức phí do hệ thống tính. Tôi không tự miễn phí, không tự giảm hay thay đổi phí vận chuyển cho đơn của bạn."
+Tôi cần làm gì khi gặp vấn đề về phí vận chuyển?,"Bạn kiểm tra lại phí hiển thị ở bước Checkout và so với chính sách: từ 2.000.000đ là miễn phí, dưới ngưỡng là 30.000đ. Nếu vẫn thấy chưa đúng, bạn liên hệ Trung tâm trợ giúp (/support) kèm mã đơn hoặc ảnh màn hình giỏ hàng."
 Tôi muốn biết chính sách thanh toán COD?,COD là thanh toán khi nhận hàng nếu phương thức này đang được bật trong Checkout.
 Chatbot trả lời câu hỏi về thanh toán COD dựa vào đâu?,COD là thanh toán khi nhận hàng nếu phương thức này đang được bật trong Checkout.
 Nếu thông tin thanh toán COD chưa có trong kho tri thức thì sao?,COD là thanh toán khi nhận hàng nếu phương thức này đang được bật trong Checkout.
@@ -484,7 +455,7 @@ Chatbot trả lời câu hỏi về thanh toán ZaloPay dựa vào đâu?,Chatbo
 Nếu thông tin thanh toán ZaloPay chưa có trong kho tri thức thì sao?,Chatbot phải nói chưa có thông tin và hướng dẫn kiểm tra tại Checkout hoặc liên hệ hỗ trợ; không tự suy đoán.
 Có thể tự quyết định vấn đề thanh toán ZaloPay không?,Không. Kết quả thanh toán phải do backend xác nhận; AI Agent không đổi trạng thái giao dịch.
 Tôi cần làm gì khi gặp vấn đề về thanh toán ZaloPay?,Hãy kiểm tra trang Đơn hàng và thông báo của website hoặc liên hệ hỗ trợ. Không gửi bí mật thanh toán cho chatbot.
-Tôi muốn biết chính sách bảo mật tài khoản?,"Không yêu cầu người dùng gửi mật khẩu, access token hoặc refresh token trong cuộc trò chuyện."
+Tôi muốn biết chính sách bảo mật tài khoản?,"Thông tin cá nhân của bạn chỉ được dùng để xác thực tài khoản, giao hàng, thanh toán và hỗ trợ đơn hàng. Cửa hàng không bao giờ yêu cầu bạn cung cấp mật khẩu hoặc mã xác thực qua chatbot. Thông tin giao hàng chỉ được chia sẻ cho bên vận chuyển trong phạm vi cần thiết. Dữ liệu thanh toán được xử lý qua cổng thanh toán, cửa hàng không lưu thông tin ví hay thẻ của bạn. Bạn có thể tự cập nhật thông tin tại trang Hồ sơ. Về phía tôi, tôi chỉ đọc được dữ liệu trong phạm vi tài khoản bạn đang đăng nhập và không tiết lộ cho người khác. Chi tiết: trang Chính sách bảo mật (/policies/privacy)."
 Chatbot trả lời câu hỏi về bảo mật tài khoản dựa vào đâu?,"Không yêu cầu người dùng gửi mật khẩu, access token hoặc refresh token trong cuộc trò chuyện."
 Nếu thông tin bảo mật tài khoản chưa có trong kho tri thức thì sao?,"Không yêu cầu người dùng gửi mật khẩu, access token hoặc refresh token trong cuộc trò chuyện."
 Có thể tự quyết định vấn đề bảo mật tài khoản không?,"Không yêu cầu người dùng gửi mật khẩu, access token hoặc refresh token trong cuộc trò chuyện."
@@ -494,11 +465,11 @@ Chatbot trả lời câu hỏi về quyền riêng tư dựa vào đâu?,Chỉ x
 Nếu thông tin quyền riêng tư chưa có trong kho tri thức thì sao?,Chỉ xử lý dữ liệu cần thiết và không hiển thị dữ liệu của tài khoản khác.
 Có thể tự quyết định vấn đề quyền riêng tư không?,Chỉ xử lý dữ liệu cần thiết và không hiển thị dữ liệu của tài khoản khác.
 Tôi cần làm gì khi gặp vấn đề về quyền riêng tư?,Chỉ xử lý dữ liệu cần thiết và không hiển thị dữ liệu của tài khoản khác.
-Tôi muốn biết chính sách khiếu nại?,Hãy ghi nhận vấn đề và chuyển bộ phận hỗ trợ khi chatbot không có đủ dữ liệu hoặc quyền xử lý.
-Chatbot trả lời câu hỏi về khiếu nại dựa vào đâu?,Hãy ghi nhận vấn đề và chuyển bộ phận hỗ trợ khi chatbot không có đủ dữ liệu hoặc quyền xử lý.
-Nếu thông tin khiếu nại chưa có trong kho tri thức thì sao?,Hãy ghi nhận vấn đề và chuyển bộ phận hỗ trợ khi chatbot không có đủ dữ liệu hoặc quyền xử lý.
-Có thể tự quyết định vấn đề khiếu nại không?,Hãy ghi nhận vấn đề và chuyển bộ phận hỗ trợ khi chatbot không có đủ dữ liệu hoặc quyền xử lý.
-Tôi cần làm gì khi gặp vấn đề về khiếu nại?,Hãy ghi nhận vấn đề và chuyển bộ phận hỗ trợ khi chatbot không có đủ dữ liệu hoặc quyền xử lý.
+Tôi muốn biết chính sách khiếu nại?,"Khiếu nại được tiếp nhận qua Trung tâm trợ giúp (/support). Bạn cung cấp mã đơn hàng, mô tả vấn đề và ảnh hoặc video nếu có, đặc biệt là video lúc mở kiện. Với hàng giao sai hoặc hư hỏng, bạn gửi yêu cầu trong vòng 7 ngày kể từ khi nhận hàng theo chính sách đổi trả. Tôi ghi nhận và hướng dẫn, nhưng không tự quyết định kết quả khiếu nại."
+Chatbot trả lời câu hỏi về khiếu nại dựa vào đâu?,Tôi hướng dẫn theo kênh hỗ trợ công bố tại trang Trung tâm trợ giúp (/support) và chính sách đổi trả (/policies/returns). Tôi không tự kết luận ai đúng ai sai trong một khiếu nại.
+Nếu thông tin khiếu nại chưa có trong kho tri thức thì sao?,"Tôi ghi nhận nội dung bạn phản ánh, nói rõ là chưa có quy định cụ thể cho trường hợp đó và hướng bạn tới Trung tâm trợ giúp (/support)."
+Có thể tự quyết định vấn đề khiếu nại không?,"Không. Tôi không duyệt khiếu nại, không hoàn tiền và không hủy đơn. Tôi chỉ ghi nhận, nêu chính sách liên quan và chuyển bạn tới bộ phận hỗ trợ."
+Tôi cần làm gì khi gặp vấn đề về khiếu nại?,"Bạn chuẩn bị mã đơn hàng, mô tả vấn đề và bằng chứng kèm theo như ảnh hoặc video mở kiện, rồi gửi qua Trung tâm trợ giúp (/support). Với hàng giao sai hoặc hư hỏng, bạn gửi trong vòng 7 ngày kể từ khi nhận hàng."
 Tôi muốn biết chính sách hỗ trợ kỹ thuật?,"Hãy hỏi mô tả lỗi, thời điểm xảy ra và bước tái hiện; không yêu cầu dữ liệu nhạy cảm."
 Chatbot trả lời câu hỏi về hỗ trợ kỹ thuật dựa vào đâu?,"Hãy hỏi mô tả lỗi, thời điểm xảy ra và bước tái hiện; không yêu cầu dữ liệu nhạy cảm."
 Nếu thông tin hỗ trợ kỹ thuật chưa có trong kho tri thức thì sao?,"Hãy hỏi mô tả lỗi, thời điểm xảy ra và bước tái hiện; không yêu cầu dữ liệu nhạy cảm."
@@ -554,3 +525,32 @@ Vì sao cần kiểm soát fallback?,Fallback cần thông báo lỗi rõ ràng 
 Lỗi thường gặp khi triển khai fallback là gì?,Fallback cần thông báo lỗi rõ ràng và chuyển sang hỗ trợ viên khi Agent không đủ dữ liệu hoặc tool thất bại.
 Chatbot cần làm gì trước khi sử dụng fallback?,Fallback cần thông báo lỗi rõ ràng và chuyển sang hỗ trợ viên khi Agent không đủ dữ liệu hoặc tool thất bại.
 fallback có thay thế dữ liệu API không?,Fallback cần thông báo lỗi rõ ràng và chuyển sang hỗ trợ viên khi Agent không đủ dữ liệu hoặc tool thất bại.
+Chính sách đổi trả của cửa hàng như thế nào?,"Yêu cầu đổi trả được tiếp nhận trong vòng 7 ngày kể từ khi bạn nhận hàng. Điều kiện: sản phẩm còn nguyên tình trạng, còn đủ phụ kiện, tem và bao bì đi kèm. Bạn nên quay video khi mở kiện để có căn cứ xử lý nếu hàng giao sai hoặc hư hỏng. Sản phẩm đã qua sử dụng, hư hỏng do người dùng hoặc thuộc diện thanh lý có thể không được chấp nhận. Hãy liên hệ Trung tâm trợ giúp và cung cấp mã đơn trước khi gửi hàng về. Chi tiết: trang Chính sách đổi trả (/policies/returns)."
+Tôi được đổi trả trong bao nhiêu ngày?,"Yêu cầu đổi trả được tiếp nhận trong vòng 7 ngày kể từ khi bạn nhận hàng. Điều kiện: sản phẩm còn nguyên tình trạng, còn đủ phụ kiện, tem và bao bì đi kèm. Bạn nên quay video khi mở kiện để có căn cứ xử lý nếu hàng giao sai hoặc hư hỏng. Sản phẩm đã qua sử dụng, hư hỏng do người dùng hoặc thuộc diện thanh lý có thể không được chấp nhận. Hãy liên hệ Trung tâm trợ giúp và cung cấp mã đơn trước khi gửi hàng về. Chi tiết: trang Chính sách đổi trả (/policies/returns)."
+Điều kiện đổi trả là gì?,"Yêu cầu đổi trả được tiếp nhận trong vòng 7 ngày kể từ khi bạn nhận hàng. Điều kiện: sản phẩm còn nguyên tình trạng, còn đủ phụ kiện, tem và bao bì đi kèm. Bạn nên quay video khi mở kiện để có căn cứ xử lý nếu hàng giao sai hoặc hư hỏng. Sản phẩm đã qua sử dụng, hư hỏng do người dùng hoặc thuộc diện thanh lý có thể không được chấp nhận. Hãy liên hệ Trung tâm trợ giúp và cung cấp mã đơn trước khi gửi hàng về. Chi tiết: trang Chính sách đổi trả (/policies/returns)."
+Tôi muốn trả lại sản phẩm thì làm thế nào?,"Yêu cầu đổi trả được tiếp nhận trong vòng 7 ngày kể từ khi bạn nhận hàng. Điều kiện: sản phẩm còn nguyên tình trạng, còn đủ phụ kiện, tem và bao bì đi kèm. Bạn nên quay video khi mở kiện để có căn cứ xử lý nếu hàng giao sai hoặc hư hỏng. Sản phẩm đã qua sử dụng, hư hỏng do người dùng hoặc thuộc diện thanh lý có thể không được chấp nhận. Hãy liên hệ Trung tâm trợ giúp và cung cấp mã đơn trước khi gửi hàng về. Chi tiết: trang Chính sách đổi trả (/policies/returns)."
+Sản phẩm khuyến mãi có được đổi trả không?,"Chính sách đổi trả 7 ngày áp dụng chung, nhưng sản phẩm thuộc diện thanh lý có thể không được chấp nhận đổi trả, cùng với sản phẩm đã qua sử dụng hoặc hư hỏng do người dùng. Cửa hàng không đặt thêm điều kiện riêng nào khác cho hàng đang giảm giá. Để chắc chắn cho đúng sản phẩm bạn định mua, bạn hỏi Trung tâm trợ giúp (/support) trước khi đặt. Chi tiết: trang Chính sách đổi trả (/policies/returns)."
+Hàng thanh lý có được đổi trả không?,"Sản phẩm thuộc diện thanh lý có thể không được chấp nhận đổi trả, theo chính sách đổi trả đang công bố (/policies/returns). Bạn nên xác nhận với Trung tâm trợ giúp (/support) trước khi đặt hàng."
+Nếu sản phẩm bị lỗi khi nhận hàng thì làm sao?,"Bạn giữ nguyên sản phẩm cùng phụ kiện, tem và bao bì, và giữ lại video lúc mở kiện nếu có. Sau đó liên hệ Trung tâm trợ giúp (/support) kèm mã đơn hàng trong vòng 7 ngày kể từ khi nhận hàng để được hướng dẫn đổi trả. Bạn đừng gửi hàng về trước khi có hướng dẫn. Chi tiết: trang Chính sách đổi trả (/policies/returns)."
+Hàng giao sai sản phẩm thì xử lý thế nào?,"Bạn liên hệ Trung tâm trợ giúp (/support) kèm mã đơn và ảnh hoặc video lúc mở kiện trong vòng 7 ngày kể từ khi nhận hàng. Giao sai sản phẩm thuộc diện đổi trả theo chính sách công bố (/policies/returns). Giữ nguyên phụ kiện, tem và bao bì."
+Sản phẩm hư hỏng khi vận chuyển thì sao?,"Bạn quay hoặc giữ lại video lúc mở kiện làm căn cứ, rồi liên hệ Trung tâm trợ giúp (/support) kèm mã đơn trong vòng 7 ngày kể từ khi nhận hàng. Đây là lý do chính sách đổi trả khuyến nghị quay video khi mở kiện."
+Khi nào tôi được miễn phí vận chuyển?,"Đơn hàng từ 2.000.000đ được miễn phí vận chuyển. Dưới ngưỡng này, phí tiêu chuẩn là 30.000đ. Phí luôn hiển thị trước khi bạn xác nhận đặt hàng. Chi tiết: trang Chính sách vận chuyển (/policies/shipping)."
+Đơn bao nhiêu tiền thì được free ship?,"Từ 2.000.000đ là miễn phí vận chuyển. Dưới mức đó, phí tiêu chuẩn 30.000đ. Nếu bạn muốn biết chính xác giỏ hàng hiện tại của mình phải trả bao nhiêu, tôi tra từ hệ thống giúp bạn."
+Phí ship là bao nhiêu?,"Pickleball Bạch Đằng giao hàng toàn quốc. Đơn hàng từ 2.000.000đ được miễn phí vận chuyển; đơn dưới ngưỡng này áp dụng phí tiêu chuẩn 30.000đ. Phí vận chuyển luôn được hiển thị trước khi bạn xác nhận đặt hàng. Số tiền chính xác cho giỏ hàng của bạn do hệ thống tính, bạn xem tại bước Checkout. Chi tiết: trang Chính sách vận chuyển (/policies/shipping)."
+Thời gian giao hàng dự kiến là bao lâu?,"Cửa hàng giao hàng toàn quốc. Thời gian giao phụ thuộc địa chỉ nhận hàng và trạng thái vận chuyển của đơn vị giao nhận, nên cửa hàng không cam kết một mốc thời gian cố định cho mọi khu vực. Sau khi đăng nhập, bạn theo dõi tiến độ trong mục Đơn hàng. Chi tiết: trang Chính sách vận chuyển (/policies/shipping)."
+Cửa hàng có giao hàng toàn quốc không?,"Có, Pickleball Bạch Đằng giao hàng toàn quốc. Thời gian giao phụ thuộc địa chỉ nhận hàng và đơn vị vận chuyển. Chi tiết: trang Chính sách vận chuyển (/policies/shipping)."
+Tôi có được kiểm tra hàng trước khi thanh toán COD không?,"Cửa hàng chưa công bố quy định riêng về việc kiểm tra hàng trước khi thanh toán COD, nên tôi không khẳng định bạn chắc chắn được hay không được mở kiện trước khi trả tiền; điều này còn tùy nhân viên giao hàng. Chính sách đổi trả khuyến nghị bạn quay video khi mở kiện, và bạn vẫn được đổi trả trong 7 ngày kể từ khi nhận hàng nếu sản phẩm giao sai hoặc hư hỏng. Muốn chắc chắn, bạn hỏi Trung tâm trợ giúp (/support) trước khi đặt đơn COD."
+Cửa hàng có xuất hóa đơn không?,"Cửa hàng chưa công bố thông tin về việc xuất hóa đơn, nên tôi chưa có dữ liệu chính thức để trả lời chắc chắn. Bạn vui lòng liên hệ Trung tâm trợ giúp (/support) kèm mã đơn để được xác nhận trước khi đặt hàng."
+Tôi cần hóa đơn VAT thì làm thế nào?,"Cửa hàng chưa công bố thông tin về việc xuất hóa đơn, nên tôi chưa có dữ liệu chính thức để trả lời chắc chắn. Bạn vui lòng liên hệ Trung tâm trợ giúp (/support) kèm mã đơn để được xác nhận trước khi đặt hàng."
+Làm sao liên hệ hỗ trợ đơn hàng?,"Bạn mở trang Trung tâm trợ giúp (/support) để thấy các kênh hỗ trợ đang mở: trợ lý trực tuyến, chat Zalo, điện thoại và email hỗ trợ. Khi liên hệ về một đơn cụ thể, bạn cung cấp mã đơn hàng để được tra cứu nhanh. Bạn cũng có thể hỏi tôi ngay tại đây về sản phẩm, giỏ hàng hoặc đơn hàng của bạn."
+Tôi muốn gặp nhân viên hỗ trợ thì làm thế nào?,"Bạn mở trang Trung tâm trợ giúp (/support) để dùng các kênh đang mở: chat Zalo, điện thoại hoặc email hỗ trợ. Ngoài ra, cửa hàng có thể chuyển khung chat này sang chế độ nhân viên trực, khi đó tin nhắn của bạn sẽ do nhân viên trả lời."
+Hotline của cửa hàng là gì?,Số điện thoại và email hỗ trợ được hiển thị tại trang Trung tâm trợ giúp (/support) và ở chân trang website. Tôi không đọc thuộc số liên hệ nên bạn xem trực tiếp tại đó để tránh sai thông tin.
+Thông tin cá nhân của tôi có được bảo vệ không?,"Thông tin cá nhân của bạn chỉ được dùng để xác thực tài khoản, giao hàng, thanh toán và hỗ trợ đơn hàng. Cửa hàng không bao giờ yêu cầu bạn cung cấp mật khẩu hoặc mã xác thực qua chatbot. Thông tin giao hàng chỉ được chia sẻ cho bên vận chuyển trong phạm vi cần thiết. Dữ liệu thanh toán được xử lý qua cổng thanh toán, cửa hàng không lưu thông tin ví hay thẻ của bạn. Bạn có thể tự cập nhật thông tin tại trang Hồ sơ. Về phía tôi, tôi chỉ đọc được dữ liệu trong phạm vi tài khoản bạn đang đăng nhập và không tiết lộ cho người khác. Chi tiết: trang Chính sách bảo mật (/policies/privacy)."
+Cửa hàng có lưu thông tin thẻ của tôi không?,"Không. Dữ liệu thanh toán được xử lý qua cổng thanh toán, cửa hàng không lưu thông tin ví hay thẻ của bạn. Chi tiết: trang Chính sách bảo mật (/policies/privacy)."
+Chatbot có hỏi mật khẩu của tôi không?,"Không bao giờ. Cửa hàng không yêu cầu bạn cung cấp mật khẩu hoặc mã xác thực qua chatbot. Nếu có ai nhân danh cửa hàng hỏi mật khẩu hay mã OTP của bạn, đó là dấu hiệu lừa đảo. Tôi chỉ đọc dữ liệu trong phạm vi tài khoản bạn đang đăng nhập."
+Tôi có thể hủy đơn hàng không?,"Bạn tự hủy được khi đơn còn ở trạng thái Pending, tức là chờ xác nhận, tại mục Đơn hàng sau khi đăng nhập. Đơn đã được xác nhận hoặc đang giao thì bạn cần liên hệ Trung tâm trợ giúp (/support). Tôi không thực hiện việc hủy đơn thay bạn."
+Làm sao để hủy đơn hàng của tôi?,"Bạn đăng nhập, vào mục Đơn hàng, chọn đơn cần hủy và bấm hủy. Thao tác này chỉ khả dụng khi đơn còn ở trạng thái Pending. Với đơn đã xác nhận hoặc đang giao, bạn liên hệ Trung tâm trợ giúp (/support). Tôi chỉ hướng dẫn, không tự hủy đơn giúp bạn."
+Đơn ZaloPay chưa thanh toán thì bao lâu bị hủy?,"Đơn thanh toán ZaloPay có thời hạn 15 phút. Nếu quá thời hạn mà cổng thanh toán chưa xác nhận thành công, hệ thống sẽ hủy đơn và trả lại hàng về kho. Bạn có thể đặt lại đơn mới sau đó."
+Website hỗ trợ những phương thức thanh toán nào?,"Hiện có hai phương thức: thanh toán khi nhận hàng (COD) và thanh toán qua ZaloPay. Với ZaloPay, đơn chỉ được ghi nhận đã thanh toán sau khi cổng thanh toán xác nhận thành công, và đơn có thời hạn 15 phút. Tôi có thể tạo link thanh toán sau khi bạn xác nhận, nhưng không tự thanh toán thay bạn."
+Điều khoản mua hàng gồm những gì?,"Trước khi đặt hàng, bạn kiểm tra sản phẩm, số lượng, địa chỉ, mã giảm giá và phương thức thanh toán. Giá, khuyến mãi và tồn kho được hệ thống xác nhận lại tại thời điểm tạo đơn. Đơn ZaloPay chỉ được ghi nhận đã thanh toán sau khi cổng thanh toán xác nhận thành công. Cửa hàng có thể liên hệ để xác minh đơn có thông tin chưa đầy đủ. Việc bấm Đặt hàng đồng nghĩa bạn đồng ý với các chính sách đang công bố trên website. Chi tiết: trang Điều khoản mua hàng (/policies/terms)."
+Giá và tồn kho có thay đổi khi tôi đặt hàng không?,"Giá, khuyến mãi và tồn kho được hệ thống xác nhận lại tại thời điểm tạo đơn, nên con số cuối cùng là con số hệ thống xác nhận khi bạn đặt hàng. Vì vậy bạn nên kiểm tra lại tổng tiền ở bước Checkout trước khi xác nhận. Chi tiết: trang Điều khoản mua hàng (/policies/terms)."

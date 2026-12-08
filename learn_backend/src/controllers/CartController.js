@@ -3,9 +3,9 @@ const cartService = require("../services/CartService");
 const addToCart = async (req, res) => {
   try {
     const userId = req.user.id;
-    const { productId, qty } = req.body;
+    const { productId, qty, size } = req.body;
 
-    const cart = await cartService.addToCart(userId, productId, qty);
+    const cart = await cartService.addToCart(userId, productId, qty, size);
 
     res.status(201).json({
       status: "OK",
@@ -41,9 +41,9 @@ const getMyCart = async (req, res) => {
 const updateCartItem = async (req, res) => {
   try {
     const userId = req.user.id;
-    const { productId, qty } = req.body;
+    const { productId, qty, size } = req.body;
 
-    const cart = await cartService.updateCartItem(userId, productId, qty);
+    const cart = await cartService.updateCartItem(userId, productId, qty, size);
 
     res.json({
       status: "OK",
@@ -62,8 +62,10 @@ const removeFromCart = async (req, res) => {
   try {
     const userId = req.user.id;
     const { productId } = req.params;
+    // ?size=40 xoa dung dong do; khong co size thi xoa moi size cua san pham (hanh vi cu)
+    const { size } = req.query;
 
-    const cart = await cartService.removeFromCart(userId, productId);
+    const cart = await cartService.removeFromCart(userId, productId, size);
 
     res.json({
       status: "OK",

@@ -58,4 +58,14 @@ describe("Product search", () => {
     expect(response.body.data).toHaveLength(1);
     expect(response.body.data[0].name).toContain("Vợt Pickleball Joola");
   });
+
+  test("limit zero returns the complete product catalog", async () => {
+    const response = await request(app)
+      .get("/api/products")
+      .query({ page: 1, limit: 0 });
+
+    expect(response.status).toBe(200);
+    expect(response.body.data).toHaveLength(3);
+    expect(response.body.pagination).toMatchObject({ total: 3, page: 1, pages: 1 });
+  });
 });

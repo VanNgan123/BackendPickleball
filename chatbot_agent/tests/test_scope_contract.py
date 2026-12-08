@@ -1,5 +1,6 @@
 import csv
 import unittest
+import unicodedata
 from pathlib import Path
 
 from src.scope import (
@@ -13,6 +14,17 @@ from src.scope import (
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
+
+
+def flatten(text: str) -> str:
+    """Bỏ dấu và hạ chữ thường, để kiểm tra nội dung prompt không phụ thuộc dấu."""
+    decomposed = unicodedata.normalize(
+        "NFD", text.replace("đ", "d").replace("Đ", "D")
+    )
+    stripped = "".join(
+        ch for ch in decomposed if unicodedata.category(ch) != "Mn"
+    )
+    return stripped.lower()
 
 
 class ScopeContractTest(unittest.TestCase):
@@ -57,7 +69,7 @@ class ScopeContractTest(unittest.TestCase):
             self.assertNotIn(f'"{tool_name}":', registry)
 
     def test_prompt_separates_rag_from_live_data(self):
-        normalized = SYSTEM_PROMPT.lower()
+        normalized = flatten(SYSTEM_PROMPT)
         for keyword in ("rag", "gia", "ton kho", "gio hang", "don hang", "coupon"):
             self.assertIn(keyword, normalized)
         self.assertIn("preview_order_from_cart", normalized)
@@ -67,7 +79,7 @@ class ScopeContractTest(unittest.TestCase):
         self.assertIn("khong goi api admin", normalized)
 
     def test_agent_identity_matches_rag_source_and_hides_internal_names(self):
-        normalized = SYSTEM_PROMPT.lower()
+        normalized = flatten(SYSTEM_PROMPT)
         self.assertIn("tro ly ai cua bach dang pickleball", normalized)
         self.assertNotIn("pham vi local v3", normalized)
         self.assertNotIn("# pickleball pro advisor", normalized)
@@ -93,7 +105,7 @@ class ScopeContractTest(unittest.TestCase):
         self.assertNotIn("Pickleball Pro Advisor", widget)
 
     def test_prompt_does_not_require_confirmation_for_read_tools(self):
-        normalized = SYSTEM_PROMPT.lower()
+        normalized = flatten(SYSTEM_PROMPT)
 
         self.assertIn("tool chi doc", normalized)
         self.assertIn("khong can xin phep", normalized)

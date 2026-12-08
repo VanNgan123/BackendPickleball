@@ -1,0 +1,4 @@
+﻿configuration,rows,scored_rows,accuracy,hallucination_rate,task_success_rate,avg_latency_ms,source_file
+keyword,110,0,,,,2,evaluation\results_keyword.csv
+llm_only,0,0,,,,,evaluation\results_llm_only.csv
+agent,0,0,,,,,evaluation\results_agent.csv

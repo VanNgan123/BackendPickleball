@@ -33,6 +33,11 @@ const orderItemSchema = Joi.object({
         "number.min": "Số lượng phải ít nhất là 1",
         "any.required": "Số lượng là bắt buộc",
     }),
+    // Tuy chon o day; OrderServices moi bat buoc theo tung san pham co `sizes`
+    size: Joi.string().trim().max(20).allow("").messages({
+        "string.base": "Size phải là chuỗi",
+        "string.max": "Size không được dài quá 20 ký tự",
+    }),
 });
 
 // Schema tạo đơn hàng
@@ -77,6 +82,20 @@ const agentCheckoutPreviewSchema = Joi.object({
         .valid("COD", "ZaloPay")
         .default("COD"),
     couponCode: Joi.string().trim().max(50).allow(null, "").optional(),
+    // "Mua ngay": chi dat cac dong gio hang nay; bo trong = dat ca gio hang
+    items: Joi.array()
+        .items(
+            Joi.object({
+                productId: Joi.string().hex().length(24).required().messages({
+                    "string.hex": "ID sản phẩm không hợp lệ",
+                    "string.length": "ID sản phẩm không hợp lệ",
+                    "any.required": "ID sản phẩm là bắt buộc",
+                }),
+                size: Joi.string().trim().max(20).allow("").default(""),
+            })
+        )
+        .max(20)
+        .optional(),
 });
 
 const agentCheckoutConfirmSchema = Joi.object({

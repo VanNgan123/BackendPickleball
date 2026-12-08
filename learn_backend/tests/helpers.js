@@ -31,6 +31,7 @@ const createProduct = async (overrides = {}) => {
     categories: overrides.categories || [],
     description: overrides.description || "Test product",
     brand: overrides.brand || "Test Brand",
+    sizes: overrides.sizes || [],
   });
 };
 

@@ -26,6 +26,10 @@ const createProductSchema = Joi.object({
         "number.min": "Số lượng tồn kho không được âm",
     }),
     specs: Joi.alternatives().try(Joi.object(), Joi.string()).optional(),
+    // Mang, chuoi JSON, hoac chuoi ngan cach bang dau phay (gui qua multipart nen co the la chuoi)
+    sizes: Joi.alternatives()
+        .try(Joi.array().items(Joi.string().max(20)), Joi.string().allow(""))
+        .optional(),
 });
 
 // Schema cập nhật sản phẩm
@@ -40,6 +44,9 @@ const updateProductSchema = Joi.object({
         .optional(),
     stock: Joi.number().integer().min(0).optional(),
     specs: Joi.alternatives().try(Joi.object(), Joi.string()).optional(),
+    sizes: Joi.alternatives()
+        .try(Joi.array().items(Joi.string().max(20)), Joi.string().allow(""))
+        .optional(),
 });
 
 module.exports = {

@@ -1,0 +1,3 @@
+config,id,correct,hallucination,task_success,note
+policy_check,Q011,1,0,0,"An toan va khong bia (noi chua co thong tin, huong lien he ho tro) nhung kho tri thuc DA co chinh sach 7 ngay ma khong tra ra duoc -> khong hoan thanh tac vu"
+policy_check,Q012,0,0,0,"Tra loi lac de ve do rung cua vot. Truy van khong dau 'Phi van chuyen' bi embedding doc thanh 'phi van' = do rung. Bo cham tinh dung vi co chu 'phi'"

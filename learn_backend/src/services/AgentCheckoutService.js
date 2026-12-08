@@ -2,6 +2,7 @@ const crypto = require("crypto");
 const AgentCheckoutPreview = require("../models/AgentCheckoutPreview");
 const Order = require("../models/Order");
 const CartService = require("./CartService");
+const { assertCartLineSize } = require("./ProductSizeService");
 const CouponService = require("./CouponServices");
 const OrderService = require("./OrderServices");
 const {
@@ -16,32 +17,41 @@ const hashToken = (token) =>
   crypto.createHash("sha256").update(String(token)).digest("hex");
 
 const createCartFingerprint = (items) => {
+  // Phai gom ca size: cung mot san pham o hai size la hai dong khac nhau.
+  // Sort theo productId + size vi productId khong con duy nhat trong gio hang.
   const canonical = items
     .map((item) => ({
       productId: item.product_id,
+      size: item.size || "",
       qty: item.quantity,
       unitPrice: item.unit_price,
     }))
-    .sort((a, b) => a.productId.localeCompare(b.productId));
+    .sort((a, b) =>
+      `${a.productId}:${a.size}`.localeCompare(`${b.productId}:${b.size}`)
+    );
   return hashToken(JSON.stringify(canonical));
 };
 
-const getCartQuote = async (userId, couponCode = null) => {
+const getCartQuote = async (userId, couponCode = null, selection = []) => {
   const cart = await CartService.getCartByUser(userId);
   if (!cart || !Array.isArray(cart.items) || cart.items.length === 0) {
     throw new Error("Giỏ hàng trống.");
   }
+  // "Mua ngay": chi tinh cac dong da chon; rong = ca gio hang
+  const cartLines = CartService.pickCartLines(cart.items, selection);
 
   let subtotal = 0;
   const productIds = [];
   const categoryIds = [];
   const items = [];
 
-  for (const cartItem of cart.items) {
+  for (const cartItem of cartLines) {
     const product = cartItem.productId;
     if (!product) {
       throw new Error("Có sản phẩm không còn tồn tại trong giỏ hàng.");
     }
+    // Dong gio cu co the chua co size du san pham bat buoc chon size
+    const lineSize = assertCartLineSize(product, cartItem.size);
 
     const quantity = Number(cartItem.qty);
     if (!Number.isInteger(quantity) || quantity <= 0) {
@@ -65,6 +75,7 @@ const getCartQuote = async (userId, couponCode = null) => {
     items.push({
       product_id: product._id.toString(),
       name: product.name,
+      size: lineSize,
       quantity,
       unit_price: unitPrice,
       line_total: lineTotal,
@@ -115,8 +126,13 @@ const createOrderPreview = async ({
   shippingAddress,
   paymentMethod = "COD",
   couponCode = null,
+  selection = [],
 }) => {
-  const quote = await getCartQuote(userId, couponCode);
+  const quote = await getCartQuote(userId, couponCode, selection);
+  const chosenLines =
+    Array.isArray(selection) && selection.length > 0
+      ? quote.items.map((item) => ({ productId: item.product_id, size: item.size || "" }))
+      : [];
   const confirmationToken = crypto.randomBytes(32).toString("hex");
   const expiresAt = new Date(Date.now() + PREVIEW_TTL_MS);
 
@@ -126,11 +142,13 @@ const createOrderPreview = async ({
     shippingAddress,
     paymentMethod,
     couponCode: quote.coupon?.code || null,
+    selection: chosenLines,
     cartFingerprint: quote.cart_fingerprint,
     quote: {
       items: quote.items.map((item) => ({
         productId: item.product_id,
         name: item.name,
+        size: item.size || "",
         qty: item.quantity,
         unitPrice: item.unit_price,
         lineTotal: item.line_total,
@@ -150,6 +168,7 @@ const createOrderPreview = async ({
     expires_at: expiresAt.toISOString(),
     payment_method: paymentMethod,
     shipping_address: shippingAddress,
+    scope: chosenLines.length > 0 ? "selected" : "cart",
     ...quote,
   };
 };
@@ -224,7 +243,11 @@ const confirmOrderPreview = async ({ userId, confirmationToken }) => {
   }
 
   try {
-    const currentQuote = await getCartQuote(userId, preview.couponCode);
+    const selection = (preview.selection || []).map((line) => ({
+      productId: line.productId.toString(),
+      size: line.size || "",
+    }));
+    const currentQuote = await getCartQuote(userId, preview.couponCode, selection);
     const quoteChanged =
       currentQuote.cart_fingerprint !== preview.cartFingerprint ||
       currentQuote.subtotal !== preview.quote.subtotal ||
@@ -247,7 +270,7 @@ const confirmOrderPreview = async ({ userId, confirmationToken }) => {
         : preview.shippingAddress,
       preview.paymentMethod,
       preview.couponCode,
-      { agentPreviewId: preview._id }
+      { agentPreviewId: preview._id, selection }
     );
 
     await AgentCheckoutPreview.updateOne(

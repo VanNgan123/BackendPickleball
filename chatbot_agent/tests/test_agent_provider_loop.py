@@ -38,9 +38,12 @@ class AgentProviderLoopTest(unittest.IsolatedAsyncioTestCase):
             user_token="Bearer test-token",
         )
 
+        form = response["metadata"]["checkout_form"]
+        self.assertEqual(form["product_id"], "p1")
+        self.assertEqual(form["quantity"], 2)
+        # Danh sach "Mua ngay" cua cuoc chat chi gom san pham vua them
         self.assertEqual(
-            response["metadata"]["checkout_form"],
-            {"product_id": "p1", "quantity": 2},
+            [(i["product_id"], i["quantity"]) for i in form["items"]], [("p1", 2)]
         )
 
     async def test_checkout_form_creates_preview_and_final_confirmation(self):
@@ -156,7 +159,10 @@ class AgentProviderLoopTest(unittest.IsolatedAsyncioTestCase):
         )
 
         self.assertTrue(response["confirmation"]["required"])
-        runner._execute_tool.assert_not_awaited()
+        # Chi duoc goi tool chi doc (lay danh sach size), khong duoc thuc thi add_to_cart
+        executed = [c.args[0] for c in runner._execute_tool.await_args_list]
+        self.assertNotIn("add_to_cart", executed)
+        self.assertTrue(set(executed) <= {"get_product_detail"})
         pending = runner.memory.get_pending_action("s2", "owner-2")
         self.assertEqual(pending["tool_name"], "add_to_cart")
 

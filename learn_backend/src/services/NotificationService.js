@@ -100,18 +100,45 @@ const createNewOrderNotification = async (order) => {
   }
 };
 
+/** Loai thong bao chi danh cho nguoi van hanh (admin/staff). */
+const STAFF_ONLY_TYPES = ["new_order"];
+const STAFF_ROLES = ["admin", "staff"];
+
+/**
+ * Dieu kien loc thong bao cua mot user.
+ *
+ * Thong báo `new_order` duoc gan cung userId luc TAO DON theo vai tro khi do.
+ * Neu sau nay tai khoan bi ha xuong `customer`, cac thong bao cu van nam lai
+ * trong hop thu cua ho. Vi vay phai kiem tra vai tro NGAY LUC DOC, khong the
+ * chi tin userId. Cach nay tu dung cho ca du lieu cu lan moi lan doi vai tro.
+ */
+const notificationFilter = (userId, role) => {
+  const filter = { userId };
+  if (!STAFF_ROLES.includes(role)) {
+    filter.type = { $nin: STAFF_ONLY_TYPES };
+  }
+  return filter;
+};
+
 /**
  * Lấy danh sách thông báo của user (phân trang)
+ * @param {string} userId
+ * @param {Object} options
+ * @param {string} [options.role] - Vai tro hien tai; thieu thi coi nhu customer
  */
-const getUserNotifications = async (userId, { limit = 20, page = 1 } = {}) => {
+const getUserNotifications = async (
+  userId,
+  { limit = 20, page = 1, role } = {}
+) => {
   const skip = (page - 1) * limit;
+  const filter = notificationFilter(userId, role);
   const [notifications, total] = await Promise.all([
-    Notification.find({ userId })
+    Notification.find(filter)
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)
       .lean(),
-    Notification.countDocuments({ userId }),
+    Notification.countDocuments(filter),
   ]);
 
   return {
@@ -140,19 +167,22 @@ const markAsRead = async (notificationId, userId) => {
 /**
  * Đánh dấu tất cả thông báo của user là đã đọc
  */
-const markAllAsRead = async (userId) => {
+const markAllAsRead = async (userId, role) => {
   const result = await Notification.updateMany(
-    { userId, isRead: false },
+    { ...notificationFilter(userId, role), isRead: false },
     { isRead: true }
   );
   return result.modifiedCount;
 };
 
 /**
- * Đếm số thông báo chưa đọc của user
+ * Đếm số thông báo chưa đọc của user (cùng quy tắc lọc theo vai trò)
  */
-const getUnreadCount = async (userId) => {
-  return Notification.countDocuments({ userId, isRead: false });
+const getUnreadCount = async (userId, role) => {
+  return Notification.countDocuments({
+    ...notificationFilter(userId, role),
+    isRead: false,
+  });
 };
 
 module.exports = {
