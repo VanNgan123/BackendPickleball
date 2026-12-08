@@ -1,6 +1,6 @@
 """Provider-neutral tool registry for Agent function calling."""
 
-from src.scope import ENABLED_AGENT_TOOLS
+from src.scope import AUTHENTICATED_AGENT_TOOLS, ENABLED_AGENT_TOOLS
 from src.tools.cart_tools import (
     CART_TOOL_DECLARATIONS,
     execute_add_to_cart,
@@ -55,6 +55,18 @@ TOOL_EXECUTOR_MAP = {
     "create_zalopay_payment_url": execute_create_zalopay_payment_url,
 }
 
+PUBLIC_TOOL_DECLARATIONS = [
+    declaration
+    for declaration in ALL_TOOL_DECLARATIONS
+    if declaration["name"] not in AUTHENTICATED_AGENT_TOOLS
+]
+
+
+def tool_declarations_for(user_token: str | None) -> list[dict]:
+    """Danh sách tool khai báo cho model theo trạng thái đăng nhập."""
+    return ALL_TOOL_DECLARATIONS if user_token else PUBLIC_TOOL_DECLARATIONS
+
+
 _registered_names = tuple(declaration["name"] for declaration in ALL_TOOL_DECLARATIONS)
 if _registered_names != ENABLED_AGENT_TOOLS:
     raise RuntimeError(
@@ -62,4 +74,9 @@ if _registered_names != ENABLED_AGENT_TOOLS:
         f"registered={_registered_names!r} expected={ENABLED_AGENT_TOOLS!r}"
     )
 
-__all__ = ["ALL_TOOL_DECLARATIONS", "TOOL_EXECUTOR_MAP"]
+__all__ = [
+    "ALL_TOOL_DECLARATIONS",
+    "PUBLIC_TOOL_DECLARATIONS",
+    "TOOL_EXECUTOR_MAP",
+    "tool_declarations_for",
+]

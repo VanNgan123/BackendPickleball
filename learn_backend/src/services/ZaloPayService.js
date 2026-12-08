@@ -65,6 +65,7 @@ const getConfig = () => {
  * @param {Array}  [params.items] - Danh sách sản phẩm (optional)
  * @param {Object} [params.embedData] - Dữ liệu nhúng kèm (ví dụ redirecturl)
  * @param {string} [params.bankCode] - Mã ngân hàng hoặc "" để chọn tại gateway
+ * @param {number} [params.expireDurationSeconds] - Thời hạn link thanh toán (300–2592000 giây)
  */
 const createPaymentOrder = async ({
   appTransId,
@@ -74,8 +75,11 @@ const createPaymentOrder = async ({
   items = [],
   embedData = {},
   bankCode = "",
+  expireDurationSeconds = null,
 }) => {
   const config = getConfig();
+  // Dung CUNG mot gia tri so nguyen cho ca chuoi MAC va du lieu gui di
+  const amountInt = Math.round(Number(amount));
 
   const appTime = Date.now();
   const embedDataStr = JSON.stringify(embedData || {});
@@ -88,7 +92,7 @@ const createPaymentOrder = async ({
     config.appId,
     appTransId,
     appUser,
-    amount,
+    amountInt,
     appTime,
     embedDataStr,
     itemStr,
@@ -104,7 +108,7 @@ const createPaymentOrder = async ({
     app_user: appUser,
     app_trans_id: appTransId,
     app_time: appTime,
-    amount: Math.round(Number(amount)),
+    amount: amountInt,
     item: itemStr,
     description: description || `Thanh toán đơn hàng ${appTransId}`,
     embed_data: embedDataStr,
@@ -114,6 +118,13 @@ const createPaymentOrder = async ({
 
   if (callbackUrl) {
     orderData.callback_url = callbackUrl;
+  }
+  if (expireDurationSeconds) {
+    // ZaloPay chi nhan 300..2592000 giay; link khong duoc song lau hon han giu don
+    orderData.expire_duration_seconds = Math.min(
+      Math.max(Math.floor(expireDurationSeconds), 300),
+      2592000
+    );
   }
 
   logger.info(
@@ -156,6 +167,39 @@ const verifyCallbackSignature = (dataStr, reqMac) => {
 };
 
 /**
+ * Xác thực checksum trên URL redirect (trình duyệt quay về sau khi thanh toán).
+ * checksum = HMAC_SHA256(key2, appid|apptransid|pmcid|bankcode|amount|discountamount|status)
+ * Chỉ dùng để hiển thị kết quả; KHÔNG dùng để đánh dấu đã thanh toán.
+ */
+const verifyRedirectChecksum = (query = {}) => {
+  const config = getConfig();
+  const { checksum } = query;
+  if (!checksum) return false;
+
+  const input = [
+    query.appid,
+    query.apptransid,
+    query.pmcid,
+    query.bankcode,
+    query.amount,
+    query.discountamount,
+    query.status,
+  ]
+    .map((value) => (value === undefined ? "" : String(value)))
+    .join("|");
+
+  const calculated = crypto
+    .createHmac("sha256", config.key2)
+    .update(input)
+    .digest("hex");
+
+  const a = Buffer.from(calculated.toLowerCase(), "utf8");
+  const b = Buffer.from(String(checksum).toLowerCase(), "utf8");
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+};
+
+/**
  * Tra cứu trạng thái đơn hàng từ ZaloPay API v2
  * @param {string} appTransId - Mã đơn giao dịch yyMMdd_xxx
  */
@@ -189,5 +233,6 @@ module.exports = {
   getConfig,
   createPaymentOrder,
   verifyCallbackSignature,
+  verifyRedirectChecksum,
   checkOrderStatus,
 };

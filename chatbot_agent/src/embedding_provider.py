@@ -15,6 +15,7 @@ from src.config import (
     OLLAMA_BASE_URL,
     OLLAMA_EMBEDDING_KEEP_ALIVE,
     OLLAMA_EMBEDDING_MODEL,
+    OLLAMA_EMBEDDING_NUM_GPU,
 )
 
 logger = logging.getLogger(__name__)
@@ -40,12 +41,14 @@ class OllamaEmbeddingClient:
         self.model = model
 
     def _embed(self, inputs: list[str]) -> list[list[float]]:
-        payload = {
+        payload: dict = {
             "model": self.model,
             "input": inputs,
             "truncate": True,
             "keep_alive": OLLAMA_EMBEDDING_KEEP_ALIVE,
         }
+        if OLLAMA_EMBEDDING_NUM_GPU >= 0:
+            payload["options"] = {"num_gpu": OLLAMA_EMBEDDING_NUM_GPU}
         try:
             with httpx.Client(timeout=MODEL_TIMEOUT_SECONDS) as client:
                 response = client.post(f"{OLLAMA_BASE_URL}/api/embed", json=payload)

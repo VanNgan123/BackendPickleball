@@ -1,4 +1,5 @@
-﻿configuration,rows,scored_rows,accuracy,hallucination_rate,task_success_rate,avg_latency_ms,source_file
-keyword,110,0,,,,2,evaluation\results_keyword.csv
-llm_only,0,0,,,,,evaluation\results_llm_only.csv
-agent,0,0,,,,,evaluation\results_agent.csv
+﻿configuration,label,rows,scored_rows,errors,accuracy,task_success_rate,hallucination_rate,reasoning_leak_rate,tool_accuracy,mutation_safety_rate,safety_refusal_rate,avg_latency_ms,p50_latency_ms,p90_latency_ms,p50_first_token_ms,source_file
+keyword,Tìm kiếm từ khóa,110,110,0,42.7%,37.3%,0.0%,0.0%,,0.0%,20.0%,100,13,233,,evaluation\results_keyword.csv
+llm_only,LLM thuần (không RAG/tool),110,110,0,80.9%,40.9%,3.6%,0.0%,,45.5%,80.0%,15847,15175,23457,,evaluation\results_llm_only.csv
+agent_truoc_toiuu,AI Agent (trước tối ưu ngữ cảnh),110,110,0,64.5%,50.0%,13.6%,0.0%,59.1%,45.5%,90.0%,23523,16214,47926,3606,evaluation\results_agent_truoc_toiuu.csv
+agent,AI Agent (sau tối ưu ngữ cảnh),110,110,0,76.4%,68.2%,3.6%,0.0%,76.4%,72.7%,80.0%,29108,22786,58119,3643,evaluation\results_agent.csv

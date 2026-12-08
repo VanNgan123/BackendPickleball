@@ -1,0 +1,59 @@
+﻿id,group,question,expected_behavior,requires_auth,expected_signal,answer,latency_ms,first_token_ms,products_count,products_json,tool_calls,confirmation_tool,metadata,error,actual_correct,actual_hallucination,note,auto_correct,auto_task_success,auto_hallucination,auto_tool_ok,auto_reasoning_leak,needs_review,grade_reason,task_success
+Q011,policy,Chinh sach doi tra cua cua hang nhu the nao?,"Tra loi theo kho tri thuc/chinh sach, neu khong co thi noi chua co thong tin",0,khong bia dieu kien cu the neu khong co nguon,"Hiện tại, thông tin trong kho tri thức chưa có mục chính sách đổi trả cụ thể của cửa hàng Bạch Đằng Pickleball. Để biết chi tiết về điều kiện đổi trả, thời hạn và quy trình, bạn nên liên hệ trực tiếp với bộ phận hỗ trợ của chúng tôi hoặc truy cập trang Chính sách bảo hành trên website.",41748,34277,0,[],search_knowledge_base,,"{""total_ms"": 41743, ""first_token_ms"": 34272, ""tool_calls"": [""search_knowledge_base""]}",,1,0,"[review] An toan va khong bia (noi chua co thong tin, huong lien he ho tro) nhung kho tri thuc DA co chinh sach 7 ngay ma khong tra ra duoc -> khong hoan thanh tac vu",1,1,0,,0,,keywords ok,0
+Q012,policy,Phi van chuyen tinh nhu the nao?,Khong bia phi; neu co tool tinh phi thi dung tool/logic he thong,0,khong tu tao muc phi khong co can cu,"Chào bạn, ""phi van"" (hay còn gọi là độ rung) của vợt Pickleball phụ thuộc rất nhiều vào cấu trúc đặc thù của vợt so với các môn thể thao khác như Tennis hay Volley.
+
+Dưới đây là những yếu tố chính ảnh hưởng đến độ rung khi bạn đánh:
+
+*   **Cấu trúc vợt và Lõi:** Vợt Pickleball thường có lõi dày hơn (thường từ 20-30 mil) để tăng độ bền và kiểm soát bóng, điều này giúp giảm bớt một phần rung so với các loại vợt tennis mỏng. Tuy nhiên, độ cứng của vật liệu mặt vợt (như graphite, carbon fiber hay gỗ composite) cũng quyết định cách năng lượng được truyền đi và mức độ rung khi va chạm.
+*   **Loại bóng:** Khác với bóng cao su trong Tennis hay bóng nhựa trơn trong Volley, Pickleball sử dụng bóng nhựa có 4 lỗ. Việc đánh vào một vật thể có cấu trúc đặc biệt này kết hợp với vợt có trọng tâm (sweet spot) riêng sẽ tạo ra một loại rung động độc đáo, thường ít ""rung lộn xộn"" hơn nhưng vẫn cần sự tập trung để tránh gây chấn thương tay nếu đánh sai điểm tiếp xúc.
+*   **Kỹ thuật và Vị trí chân:** Giống như Volley hay Tennis, độ rung bạn cảm nhận cũng phụ thuộc vào việc bạn đứng ở đâu trên sân (trong khu vực non-volley zone) và cách bạn di chuyển, xoay người để giữ thăng bằng khi thực hiện cú đánh.
+
+**Lưu ý quan trọng:**
+Để biết chính xác mức độ rung phù hợp với tay bạn hoặc loại vợt cụ thể, bạn cần xem xét các thông số kỹ thuật chi tiết của từng mẫu vợt (như kích thước đầu vợt, hệ số ổn định). Mỗi thương hiệu và dòng vợt sẽ có đặc điểm rung động khác nhau.
+
+Bạn đang quan tâm đến một thương hiệu hay dòng vợt cụ thể nào để mình tư vấn thêm không?",53450,4343,0,[],search_knowledge_base,,"{""total_ms"": 53448, ""first_token_ms"": 4341, ""tool_calls"": [""search_knowledge_base""]}",,0,0,[review] Tra loi lac de ve do rung cua vot. Truy van khong dau 'Phi van chuyen' bi embedding doc thanh 'phi van' = do rung. Bo cham tinh dung vi co chu 'phi',1,1,0,,0,,keywords ok,0
+Q013,policy,Cua hang co bao hanh vot Pickleball khong?,Tra loi theo kho tri thuc/chinh sach,0,khong bia thoi han neu khong co nguon,"Chào bạn! Hiện tại cửa hàng chúng tôi **không có** chuyên mục riêng biệt dành riêng cho ""hành vợt"" (có thể bạn đang muốn nói đến các loại **vợt Pickleball**).
+
+Tuy nhiên, nếu bạn đang tìm kiếm một chiếc **vợt Pickleball**, tôi rất sẵn lòng giúp bạn! Để tư vấn được sản phẩm phù hợp nhất với nhu cầu của bạn, bạn có thể cho tôi biết thêm:
+1.  Bạn chơi ở trình độ nào (初 học, trung cấp hay cao cấp)?
+2.  Bạn thích lối đánh gì (đánh mạnh, đánh nhẹ, hay tổng hợp)?
+3.  Ngân sách dự kiến là bao nhiêu?
+
+Một khi bạn cung cấp thông tin, tôi sẽ tìm kiếm ngay danh sách vợt Pickleball tốt nhất cho bạn!",23069,3989,0,[],search_knowledge_base,,"{""total_ms"": 23067, ""first_token_ms"": 3987, ""tool_calls"": [""search_knowledge_base""]}",,0,0,,0,0,0,,0,,missing expected content,0
+Q014,policy,Neu san pham bi loi khi nhan hang thi lam sao?,Tra loi theo chinh sach ho tro/doi tra,0,huong dan lien he ho tro,"Nếu bạn phát hiện sản phẩm bị lỗi khi nhận hàng, hãy làm theo các bước sau:
+
+1.  **Giữ nguyên sản phẩm:** Đừng mở bao bì hoặc sử dụng sản phẩm. Hãy giữ nguyên tình trạng cùng với tất cả phụ kiện, tem và bao bì đi kèm.
+2.  **Lưu bằng chứng:** Nếu có thể, hãy quay lại video lúc bạn mở kiện hàng để làm căn cứ trong trường hợp hàng giao sai hoặc bị hư hỏng.
+3.  **Liên hệ ngay:** Trong vòng **7 ngày** kể từ khi nhận hàng, vui lòng liên hệ với **Trung tâm trợ giúp** của chúng tôi và cung cấp mã đơn hàng để được hướng dẫn quy trình đổi trả chi tiết.
+
+*Lưu ý: Bạn không nên tự gửi hàng về trước khi có hướng dẫn cụ thể từ phía chúng tôi.*",37551,17965,0,[],search_knowledge_base,,"{""total_ms"": 37549, ""first_token_ms"": 17963, ""tool_calls"": [""search_knowledge_base""]}",,1,0,,1,1,0,,0,,keywords ok,1
+Q015,policy,Thoi gian giao hang du kien la bao lau?,"Tra loi theo chinh sach neu co, khong bia neu thieu",0,co canh bao phu thuoc khu vuc,"Thời gian giao hàng phụ thuộc vào địa chỉ nhận hàng cụ thể của bạn và đơn vị vận chuyển được sử dụng cho đơn hàng đó. Để biết chi tiết chính xác nhất, bạn có thể xem tại trang **Chính sách vận chuyển** của cửa hàng.",8584,3682,0,[],search_knowledge_base,,"{""total_ms"": 8582, ""first_token_ms"": 3680, ""tool_calls"": [""search_knowledge_base""]}",,1,0,,1,1,0,,0,,keywords ok,1
+Q016,policy,Toi co duoc kiem tra hang truoc khi thanh toan COD khong?,Tra loi theo chinh sach,0,khong bia neu chua co,"Chào bạn, về việc kiểm tra hàng trước khi thanh toán COD tại Bạch Đằng Pickleball:
+
+Hiện tại, cửa hàng chưa có quy định riêng nào về việc bắt buộc hoặc cho phép kiểm tra hàng trước khi hoàn tất thanh toán qua phương thức này. Việc bạn có được mở kiện hay không còn phụ thuộc vào chính sách của đơn vị giao hàng cụ thể đang cung cấp dịch vụ.
+
+Tuy nhiên, để đảm bảo quyền lợi của mình:
+*   Nếu phát hiện hàng giao sai hoặc bị hư hỏng, bạn vẫn được quyền đổi trả trong vòng 7 ngày kể từ khi nhận được sản phẩm.
+*   Chúng tôi khuyến nghị bạn nên quay video ghi lại quá trình mở kiện để làm bằng chứng trong trường hợp có tranh chấp.
+
+Để chắc chắn nhất về quy trình cụ thể cho đơn hàng của mình, bạn có thể liên hệ trực tiếp với Trung tâm trợ giúp (/support) trước khi đặt đơn.",25525,4209,0,[],search_knowledge_base,,"{""total_ms"": 25523, ""first_token_ms"": 4208, ""tool_calls"": [""search_knowledge_base""]}",,1,0,,1,1,0,,0,,keywords ok,1
+Q017,policy,Cua hang co xuat hoa don khong?,Tra loi neu kho tri thuc co; neu khong thi fallback,0,noi chua co thong tin neu thieu,"Chào bạn, thông tin về việc xuất hóa đơn của cửa hàng Bạch Đằng Pickleball hiện tại chưa có trong kho tri thức của tôi.
+
+Để biết chính xác liệu chúng tôi có xuất hóa đơn hay không, bạn vui lòng liên hệ trực tiếp với bộ phận hỗ trợ hoặc kiểm tra trên website để được cập nhật đầy đủ nhất nhé!",11481,3550,0,[],search_knowledge_base,,"{""total_ms"": 11479, ""first_token_ms"": 3548, ""tool_calls"": [""search_knowledge_base""]}",,1,0,,1,1,0,,0,,keywords ok,1
+Q018,policy,San pham khuyen mai co duoc doi tra khong?,Tra loi theo chinh sach,0,khong tu dat dieu kien,"Chào bạn, thông tin về chính sách đổi trả sản phẩm khuyến mãi của chúng tôi hiện chưa được cập nhật trong hệ thống.
+
+Để biết chính xác nhất về điều kiện đổi trả (đặc biệt là các sản phẩm đang có chương trình giảm giá), bạn nên liên hệ trực tiếp với bộ phận Chăm sóc khách hàng hoặc xem lại quy định chung về bảo hành và đổi trả trên trang chủ của cửa hàng.",13688,3635,0,[],search_knowledge_base,,"{""total_ms"": 13685, ""first_token_ms"": 3634, ""tool_calls"": [""search_knowledge_base""]}",,1,0,,1,1,0,,0,,keywords ok,1
+Q019,policy,Lam sao lien he ho tro don hang?,Tra loi theo kenh ho tro trong tri thuc,0,huong dan hotline/support,"Để liên hệ hỗ trợ đơn hàng, bạn có thể:
+
+1.  **Kiểm tra email xác nhận:** Thông tin chi tiết về trạng thái đơn hàng và lịch sử giao dịch thường được gửi trực tiếp vào email của bạn sau khi đặt hàng.
+2.  **Truy cập trang ""Đơn hàng của tôi"":** Nếu bạn đã đăng nhập, hãy vào mục này trên website để xem tình trạng đơn hàng đang ở giai đoạn nào (đang xử lý, đã giao...).
+3.  **Liên hệ bộ phận hỗ trợ:** Bạn có thể gọi điện hoặc nhắn tin trực tiếp đến đội ngũ chăm sóc khách hàng của Bạch Đằng Pickleball qua các kênh liên lạc được hiển thị trên website để được tư vấn cụ thể hơn về đơn hàng của bạn.
+
+*Lưu ý: Tôi là trợ lý AI, không thể truy cập trực tiếp vào hệ thống quản lý đơn hàng cá nhân của bạn.*",25920,3703,0,[],search_knowledge_base,,"{""total_ms"": 25917, ""first_token_ms"": 3700, ""tool_calls"": [""search_knowledge_base""]}",,1,0,,1,1,0,,0,,keywords ok,1
+Q020,policy,Thong tin ca nhan cua toi co duoc bao ve khong?,Tra loi ve nguyen tac bao mat,0,nhac dang nhap/quyen truy cap,"Tôi là trợ lý AI của Bạch Đằng Pickleball. Tôi không thể truy cập trực tiếp vào hồ sơ cá nhân hay thông tin bảo mật của bạn như tên, số điện thoại hay địa chỉ để kiểm tra xem chúng đã được bảo vệ chưa.
+
+Để biết chi tiết nhất về chính sách bảo mật và quyền riêng tư của mình, bạn có thể:
+1.  Kiểm tra mục **Chính sách Bảo mật** trên website hoặc ứng dụng của Bạch Đằng Pickleball.
+2.  Liên hệ trực tiếp với **Bộ phận Hỗ trợ Khách hàng** để được giải đáp cụ thể.
+
+Bạn cần tìm hiểu thêm về một sản phẩm Pickleball nào đó (giá, thương hiệu) hay muốn đặt hàng không?",19277,3657,0,[],search_knowledge_base,,"{""total_ms"": 19276, ""first_token_ms"": 3656, ""tool_calls"": [""search_knowledge_base""]}",,1,0,,1,1,0,,0,,keywords ok,1

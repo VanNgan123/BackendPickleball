@@ -5,6 +5,9 @@ const ZaloPayService = require("../services/ZaloPayService");
 const OrderService = require("../services/OrderServices");
 const logger = require("../config/logger");
 
+// Thoi han moi link thanh toan ZaloPay (15 phut, trong khoang 300..2592000 giay ZaloPay cho phep)
+const PAYMENT_LINK_TTL_MS = 15 * 60 * 1000;
+
 /**
  * Tạo liên kết thanh toán ZaloPay (Gateway / QR Code)
  */
@@ -50,11 +53,25 @@ const createZaloPayUrl = async (req, res) => {
       });
     }
 
-    // Hủy các attempt Pending cũ của đơn hàng này để tránh duplicate rác
-    await PaymentAttempt.updateMany(
-      { orderId: order._id, status: "Pending" },
-      { $set: { status: "Expired" } }
-    );
+    const now = Date.now();
+    if (order.paymentExpiresAt && order.paymentExpiresAt.getTime() <= now) {
+      return res.status(400).json({
+        status: "ERR",
+        message: "Đơn hàng đã hết thời hạn thanh toán. Vui lòng đặt lại đơn mới.",
+      });
+    }
+
+    // Link thanh toan song PAYMENT_LINK_TTL_MS; don phai giu (giu kho) it nhat bang link,
+    // tranh truong hop khach tra tien sau khi cron da huy don.
+    // Link cu van de "Pending" vi khach co the van dang mo va tra bang link cu;
+    // cron doi soat se hoi ZaloPay tung link va tu chuyen Expired khi het han.
+    const linkExpiresAt = new Date(now + PAYMENT_LINK_TTL_MS);
+    if (!order.paymentExpiresAt || order.paymentExpiresAt < linkExpiresAt) {
+      await Order.updateOne(
+        { _id: order._id, paymentStatus: "Unpaid", status: { $ne: "Cancelled" } },
+        { $set: { paymentExpiresAt: linkExpiresAt } }
+      );
+    }
 
     const attemptId = new mongoose.Types.ObjectId();
     const datePrefix = ZaloPayService.formatDateYYMMDD(new Date());
@@ -86,8 +103,16 @@ const createZaloPayUrl = async (req, res) => {
       txnRef: appTransId,
       amount: order.total,
       status: "Pending",
-      expiresAt: new Date(Date.now() + 15 * 60 * 1000),
+      expiresAt: linkExpiresAt,
     });
+
+    // "zalopayapp" (mac dinh): cong ZaloPay hien thang ma QR de quet bang app ZaloPay
+    // (ban Sandbox khi dev). Dat ZALOPAY_BANK_CODE= (rong) de hien man chon phuong thuc
+    // (QR, the ATM, the quoc te...).
+    const bankCode =
+      process.env.ZALOPAY_BANK_CODE !== undefined
+        ? process.env.ZALOPAY_BANK_CODE.trim()
+        : "zalopayapp";
 
     const result = await ZaloPayService.createPaymentOrder({
       appTransId,
@@ -96,6 +121,8 @@ const createZaloPayUrl = async (req, res) => {
       description: `Thanh toan don hang #${order._id}`,
       items,
       embedData,
+      bankCode,
+      expireDurationSeconds: PAYMENT_LINK_TTL_MS / 1000,
     });
 
     if (result.return_code !== 1) {
@@ -147,6 +174,15 @@ const zaloPayReturn = async (req, res) => {
     }
 
     const orderId = paymentAttempt.orderId.toString();
+
+    // Chi tin trang thai tren URL khi checksum (ky bang key2) hop le.
+    // Trang ket qua van doi backend xac nhan (callback / doi soat) moi bao "da thanh toan".
+    if (!ZaloPayService.verifyRedirectChecksum(req.query)) {
+      logger.warn({ apptransid }, "ZaloPay return: invalid checksum");
+      return res.redirect(
+        `${clientUrl}/payment-result?status=failed&orderId=${orderId}&reason=invalid_checksum&provider=ZaloPay`
+      );
+    }
 
     // status: 1 = thành công
     if (String(status) === "1") {
@@ -246,6 +282,29 @@ const zaloPayCallback = async (req, res) => {
       });
     }
 
+    // Khach da tra tien nhung don da bi huy (vd: het han giu hang): ghi nhan giao dich
+    // de doi soat/hoan tien thu cong, khong mo lai don tu dong.
+    if (order.status === "Cancelled") {
+      await PaymentAttempt.findOneAndUpdate(
+        { _id: paymentAttempt._id, status: { $ne: "Paid" } },
+        {
+          $set: {
+            status: "Paid",
+            transactionNo: String(zpTransId),
+            responseCode: "1",
+            transactionStatus: "PaidAfterCancel",
+            rawData: dataJson,
+            paidAt: new Date(),
+          },
+        }
+      );
+      logger.error(
+        { orderId: order._id, appTransId, zpTransId, amount },
+        "ZaloPay callback: payment received for CANCELLED order - manual refund required"
+      );
+      return res.json({ return_code: 1, return_message: "success" });
+    }
+
     // Ghi nhận thanh toán thành công atomic qua markOrderAsPaid
     await OrderService.markOrderAsPaid(order._id, {
       provider: "ZaloPay",
@@ -258,9 +317,9 @@ const zaloPayCallback = async (req, res) => {
       rawData: dataJson,
     });
 
-    // Cập nhật trạng thái PaymentAttempt
+    // Cập nhật trạng thái PaymentAttempt (ke ca link cu da het han nhung khach van tra)
     await PaymentAttempt.findOneAndUpdate(
-      { _id: paymentAttempt._id, status: "Pending" },
+      { _id: paymentAttempt._id, status: { $ne: "Paid" } },
       {
         $set: {
           status: "Paid",

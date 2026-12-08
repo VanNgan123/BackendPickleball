@@ -52,6 +52,31 @@ const parseCategories = (categories) => {
   return [categories];
 };
 
+/**
+ * Chuan hoa danh sach size.
+ * Chap nhan mang, chuoi JSON '["39","40"]', hoac chuoi ngan cach bang dau phay "39, 40, 41".
+ * Tra ve mang chuoi da trim, bo rong va bo trung (giu thu tu nhap).
+ */
+const parseSizes = (sizes) => {
+  if (!sizes) return [];
+
+  let list = sizes;
+  if (typeof sizes === "string") {
+    const trimmed = sizes.trim();
+    if (!trimmed) return [];
+    try {
+      const parsed = JSON.parse(trimmed);
+      list = Array.isArray(parsed) ? parsed : [parsed];
+    } catch {
+      list = trimmed.split(",");
+    }
+  }
+  if (!Array.isArray(list)) list = [list];
+
+  const cleaned = list.map((value) => String(value ?? "").trim()).filter(Boolean);
+  return [...new Set(cleaned)];
+};
+
 const parseSpecs = (specs) => {
   if (!specs) return {};
 
@@ -83,7 +108,7 @@ const parseSpecs = (specs) => {
 };
 
 const createProduct = async (data, imageUrls) => {
-  const { name, price, categories, specs, stock, salePrice, brand } = data;
+  const { name, price, categories, specs, stock, salePrice, brand, sizes } = data;
 
   if (!name || !price) throw new Error("Name or price is required");
 
@@ -108,6 +133,7 @@ const createProduct = async (data, imageUrls) => {
     brand: brand || null,
     categories: parsedCategories,
     specs: parseSpecs(specs),
+    sizes: parseSizes(sizes),
     stock: stock || 0,
     image: imageUrls || [],
   });
@@ -117,9 +143,10 @@ const createProduct = async (data, imageUrls) => {
 
 const getAllProduct = async (query = {}) => {
   try {
-    const { page = 1, limit = 12 } = query;
+    const { page = 1 } = query;
     const pageNumber = Math.max(Number(page) || 1, 1);
-    const limitNumber = Number(limit) || 12;
+    const parsedLimit = query.limit === undefined ? 12 : Number(query.limit);
+    const limitNumber = Number.isFinite(parsedLimit) ? parsedLimit : 12;
 
     // limit=0 nghĩa là lấy tất cả (dùng cho Admin)
     if (limitNumber <= 0) {
@@ -172,6 +199,7 @@ const searchAndFilterProducts = async (filters = {}) => {
       maxPrice = Number.MAX_VALUE,
       minRating = 0,
       brand,
+      promo,
       searchMode = "all",
       searchScope = "all",
       sort = "newest",
@@ -204,6 +232,10 @@ const searchAndFilterProducts = async (filters = {}) => {
     // Lọc theo brand
     if (brand) {
       query.brand = brand;
+    }
+
+    if (String(promo).toLowerCase() === "true") {
+      query.salePrice = { $gt: 0 };
     }
 
     // Xây dựng sort option
@@ -255,11 +287,18 @@ const searchAndFilterProducts = async (filters = {}) => {
 
 const getProductById = async (id) => {
   try {
-    const product = await Product.findById(id).populate(
-      "categories",
-      "name slug"
-    ).lean();
-    return product;
+    const product = await Product.findById(id).populate("categories", "name slug").lean();
+    if (!product) return null;
+
+    const Order = require("../models/Order");
+    const sold = await Order.aggregate([
+      { $match: { status: "Completed", "items.productId": product._id } },
+      { $unwind: "$items" },
+      { $match: { "items.productId": product._id } },
+      { $group: { _id: null, total: { $sum: "$items.qty" } } },
+    ]);
+
+    return { ...product, soldCount: sold[0]?.total || 0 };
   } catch (error) {
     logger.error({ err: error }, "Failed to get product by id");
     throw error;
@@ -287,6 +326,9 @@ const updateProduct = async (id, data, files) => {
   }
   if (data.specs !== undefined) {
     product.specs = parseSpecs(data.specs);
+  }
+  if (data.sizes !== undefined) {
+    product.sizes = parseSizes(data.sizes);
   }
 
   return await product.save();

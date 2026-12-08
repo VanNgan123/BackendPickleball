@@ -1,0 +1,47 @@
+# ─── BÍ MẬT — TUYỆT ĐỐI KHÔNG COMMIT ────────────────────────────────────
+# Chặn mọi biến thể .env (kể cả bản sao lưu .env.bak-*), chỉ chừa file mẫu.
+.env
+.env.*
+!.env.example
+!.env.docker.example
+
+# Mọi bản sao lưu: .bak, .bak-truoc-*, *.backup
+*.bak
+*.bak-*
+*.backup
+*~
+
+# Khóa, chứng chỉ
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.mobileprovision
+
+# ─── DỮ LIỆU RIÊNG TƯ ────────────────────────────────────────────────────
+# Bản sao lưu database có thể chứa tên, số điện thoại, địa chỉ khách hàng
+logs/
+*.log
+backup-*.json
+
+# ─── PHỤ THUỘC (cài lại bằng npm install / pip install) ──────────────────
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ─── SINH RA KHI BUILD / CHẠY ────────────────────────────────────────────
+dist/
+build/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# ─── HỆ ĐIỀU HÀNH / TRÌNH SOẠN THẢO ──────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -8,6 +8,8 @@ const previewItemSchema = new mongoose.Schema(
       required: true,
     },
     name: { type: String, required: true },
+    // Rong neu san pham khong co size
+    size: { type: String, default: "" },
     qty: { type: Number, required: true },
     unitPrice: { type: Number, required: true },
     lineTotal: { type: Number, required: true },
@@ -44,6 +46,18 @@ const agentCheckoutPreviewSchema = new mongoose.Schema(
       required: true,
     },
     couponCode: { type: String, default: null },
+    // "Mua ngay" tu chatbot: chi cac dong gio hang (san pham + size) da chon.
+    // Rong = dat ca gio hang (hanh vi cu).
+    selection: {
+      type: [
+        {
+          _id: false,
+          productId: { type: mongoose.Schema.Types.ObjectId, ref: "Product", required: true },
+          size: { type: String, default: "" },
+        },
+      ],
+      default: [],
+    },
     cartFingerprint: { type: String, required: true },
     quote: {
       items: [previewItemSchema],

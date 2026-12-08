@@ -18,6 +18,16 @@ def _auth_headers(user_token: str | None) -> dict:
     return {"Authorization": f"Bearer {token}"}
 
 
+def _cart_payload(product_id: str, quantity: int, size: str = "") -> dict:
+    """Body gui len /api/cart. Chi kem `size` khi that su co, de san pham
+    khong co size van gui dung dang cu."""
+    payload = {"productId": product_id, "qty": quantity}
+    cleaned = (size or "").strip()
+    if cleaned:
+        payload["size"] = cleaned
+    return payload
+
+
 async def execute_get_my_cart(user_token: str | None = None, **_kwargs) -> dict:
     """
     Lấy thông tin giỏ hàng hiện tại.
@@ -57,6 +67,7 @@ async def execute_get_my_cart(user_token: str | None = None, **_kwargs) -> dict:
                              if isinstance(item.get("productId"), dict)
                              else 0,
                     "quantity": item.get("qty", 0),
+                    "size": item.get("size", "") or "",
                 }
                 for item in items
             ]
@@ -78,6 +89,7 @@ async def execute_get_my_cart(user_token: str | None = None, **_kwargs) -> dict:
 async def execute_add_to_cart(
     product_id: str,
     quantity: int = 1,
+    size: str = "",
     user_token: str | None = None,
     **_kwargs,
 ) -> dict:
@@ -98,18 +110,20 @@ async def execute_add_to_cart(
         async with httpx.AsyncClient(timeout=10.0) as client:
             resp = await client.post(
                 f"{BACKEND_URL}/api/cart",
-                json={"productId": product_id, "qty": quantity},
+                json=_cart_payload(product_id, quantity, size),
                 headers=headers,
             )
             if resp.status_code == 401:
                 return {"error": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại."}
             if resp.status_code == 400:
+                # Backend tra loi ro neu san pham co size ma chua chon size
                 err = resp.json().get("message", "Yêu cầu không hợp lệ")
                 return {"error": err}
             resp.raise_for_status()
+            size_note = f" (size {size.strip()})" if size and size.strip() else ""
             return {
                 "success": True,
-                "message": f"Đã thêm {quantity} sản phẩm vào giỏ hàng thành công!",
+                "message": f"Đã thêm {quantity} sản phẩm{size_note} vào giỏ hàng thành công!",
             }
     except httpx.HTTPStatusError as e:
         return {"error": f"Lỗi API ({e.response.status_code}): {e.response.text[:200]}"}
@@ -120,6 +134,7 @@ async def execute_add_to_cart(
 async def execute_update_cart_item(
     product_id: str,
     quantity: int,
+    size: str = "",
     user_token: str | None = None,
     **_kwargs,
 ) -> dict:
@@ -140,7 +155,7 @@ async def execute_update_cart_item(
         async with httpx.AsyncClient(timeout=10.0) as client:
             resp = await client.put(
                 f"{BACKEND_URL}/api/cart",
-                json={"productId": product_id, "qty": quantity},
+                json=_cart_payload(product_id, quantity, size),
                 headers=headers,
             )
             if resp.status_code == 401:
@@ -181,7 +196,9 @@ CART_TOOL_DECLARATIONS = [
             "Đề xuất thêm sản phẩm vào giỏ hàng. Khi người dùng nói muốn mua, đặt hoặc thêm "
             "sản phẩm, hãy gọi ngay với product_id và quantity; runtime sẽ tự hiển thị bước "
             "xác nhận và CHƯA thực thi ở lần gọi này. Cần lấy product_id từ search_products "
-            "hoặc get_product_detail, tuyệt đối không tự bịa ID."
+            "hoặc get_product_detail, tuyệt đối không tự bịa ID. "
+            "Nếu sản phẩm có danh sách size (giày, áo, quần, tất, băng bảo vệ) thì BẮT BUỘC "
+            "phải hỏi khách chọn size rồi mới gọi tool, và truyền đúng size khách chọn."
         ),
         "parameters": {
             "type": "object",
@@ -193,6 +210,13 @@ CART_TOOL_DECLARATIONS = [
                 "quantity": {
                     "type": "integer",
                     "description": "Số lượng cần thêm (mặc định là 1)",
+                },
+                "size": {
+                    "type": "string",
+                    "description": (
+                        "Size khách chọn, lấy đúng một giá trị trong danh sách sizes của sản phẩm "
+                        "(vd '41' hoặc 'L'). Bỏ trống nếu sản phẩm không có size."
+                    ),
                 },
             },
             "required": ["product_id"],
@@ -215,6 +239,13 @@ CART_TOOL_DECLARATIONS = [
                 "quantity": {
                     "type": "integer",
                     "description": "Số lượng mới (0 = xóa khỏi giỏ)",
+                },
+                "size": {
+                    "type": "string",
+                    "description": (
+                        "Size của dòng cần sửa, lấy từ get_my_cart. Bắt buộc khi giỏ có cùng "
+                        "sản phẩm ở nhiều size, nếu không sẽ sửa nhầm dòng."
+                    ),
                 },
             },
             "required": ["product_id", "quantity"],

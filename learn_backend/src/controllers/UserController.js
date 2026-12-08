@@ -2,6 +2,7 @@ const UserService = require("../services/UserServices");
 const { getImageUrl } = require("../middleware/uploadMiddleware");
 
 const isProduction = process.env.NODE_ENV === "production";
+const isMobileClient = (req) => req.get("x-client-platform") === "mobile";
 
 const refreshCookieOptions = {
   httpOnly: true,
@@ -44,6 +45,7 @@ const loginUser = async (req, res) => {
       status: response.status,
       message: response.message,
       accessToken: response.accessToken,
+      ...(isMobileClient(req) ? { refreshToken: response.refreshToken } : {}),
       user: response.user,
     });
   } catch (error) {
@@ -59,7 +61,7 @@ const loginUser = async (req, res) => {
  */
 const refreshToken = async (req, res) => {
   try {
-    const token = req.cookies.refreshToken;
+    const token = req.cookies.refreshToken || req.body?.refreshToken;
     const response = await UserService.refreshAccessToken(token, {
       userAgent: req.get("user-agent"),
       ipAddress: req.ip,
@@ -70,6 +72,7 @@ const refreshToken = async (req, res) => {
     return res.status(200).json({
       status: "OK",
       accessToken: response.accessToken,
+      ...(isMobileClient(req) ? { refreshToken: response.refreshToken } : {}),
     });
   } catch (error) {
     return res.status(401).json({
@@ -225,7 +228,7 @@ const updateUserRole = async (req, res) => {
  */
 const logoutUser = async (req, res) => {
   try {
-    await UserService.logoutUser(req.cookies.refreshToken);
+    await UserService.logoutUser(req.cookies.refreshToken || req.body?.refreshToken);
 
     res.clearCookie("refreshToken", refreshCookieOptions);
 

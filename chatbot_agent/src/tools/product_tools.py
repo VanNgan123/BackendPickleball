@@ -96,6 +96,7 @@ async def execute_search_products(
                         "salePrice": product.get("salePrice"),
                         "brand": product.get("brand", ""),
                         "stock": product.get("stock", 0),
+                        "sizes": product.get("sizes") or [],
                         "specs": product.get("specs", {}),
                         "categories": [
                             c.get("name", c) if isinstance(c, dict) else c
@@ -136,6 +137,7 @@ async def execute_get_product_detail(product_id: str, **_kwargs) -> dict:
                 "salePrice": product.get("salePrice"),
                 "brand": product.get("brand", ""),
                 "stock": product.get("stock", 0),
+                "sizes": product.get("sizes") or [],
                 "specs": product.get("specs", {}),
                 "categories": [
                     c.get("name", c) if isinstance(c, dict) else c

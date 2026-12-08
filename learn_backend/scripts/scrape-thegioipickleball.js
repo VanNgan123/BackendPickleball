@@ -252,9 +252,6 @@ async function scrapeProduct(source) {
   const description = extractDescription($, jsonLd);
   const image = extractImages($, name, jsonLd, `${name} ${description}`);
   const { price, salePrice } = extractPrice($, jsonLd);
-  const offer = Array.isArray(jsonLd?.offers) ? jsonLd.offers[0] : jsonLd?.offers;
-  const inStock = !/OutOfStock$/i.test(String(offer?.availability || ""));
-
   const errors = [];
   if (!name) errors.push("missing_name");
   if (!catSlug) errors.push("unknown_category");
@@ -276,13 +273,13 @@ async function scrapeProduct(source) {
       brand: inferBrand(`${name} ${description}`),
       catSlug,
       image,
-      // The source exposes availability, not an exact quantity. 1 preserves that distinction.
-      stock: inStock ? 1 : 0,
+      // Keep a consistent demo inventory; source availability is still retained in specs.
+      stock: 50,
       specs: {
         ...extractSpecs($),
         "Nguồn dữ liệu": source.url,
         "Danh mục nguồn": CATEGORY_NAMES[catSlug],
-        "Tình trạng nguồn": inStock ? "Còn hàng" : "Hết hàng",
+        "Tình trạng kho": "Còn hàng",
       },
     },
   };

@@ -37,14 +37,20 @@ LLM_PROVIDER: str = os.getenv("LLM_PROVIDER", "ollama").strip().lower()
 LLM_FALLBACK_PROVIDER: str = os.getenv("LLM_FALLBACK_PROVIDER", "").strip().lower()
 
 OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434").rstrip("/")
-OLLAMA_CHAT_MODEL: str = os.getenv("OLLAMA_CHAT_MODEL", "qwen3.5:9b").strip()
+OLLAMA_CHAT_MODEL: str = os.getenv("OLLAMA_CHAT_MODEL", "qwen3.5:4b").strip()
 OLLAMA_CHAT_FALLBACK_MODELS: list[str] = _csv_values("OLLAMA_CHAT_FALLBACK_MODELS")
 OLLAMA_THINK: bool = _bool_value("OLLAMA_THINK", False)
-OLLAMA_NUM_CTX: int = int(os.getenv("OLLAMA_NUM_CTX", "4096"))
+OLLAMA_NUM_CTX: int = int(os.getenv("OLLAMA_NUM_CTX", "8192"))
 OLLAMA_KEEP_ALIVE: str = os.getenv("OLLAMA_KEEP_ALIVE", "1h").strip()
+# Giữ model embedding thường trú: nạp lại mất khoảng 8-10s, còn khi đã nạp thì
+# mỗi lần embed chỉ tốn ~0.15s.
 OLLAMA_EMBEDDING_KEEP_ALIVE: str = os.getenv(
-    "OLLAMA_EMBEDDING_KEEP_ALIVE", "0"
+    "OLLAMA_EMBEDDING_KEEP_ALIVE", "30m"
 ).strip()
+# Chạy embedding trên CPU (num_gpu=0) để không giành VRAM với model chat. Trên
+# GPU nhỏ, việc nạp embedding lên GPU sẽ đẩy model chat ra và phải nạp lại.
+# Đặt -1 nếu muốn Ollama tự quyết định.
+OLLAMA_EMBEDDING_NUM_GPU: int = int(os.getenv("OLLAMA_EMBEDDING_NUM_GPU", "0"))
 
 # Gemini chỉ được dùng khi người vận hành chủ động chọn hoặc bật fallback.
 GEMINI_API_KEY: str = os.getenv("API_KEY_CHAT", "").strip()
@@ -98,7 +104,7 @@ RAG_EMBED_BATCH_SIZE: int = int(os.getenv("RAG_EMBED_BATCH_SIZE", "32"))
 # Agent settings
 MAX_TOOL_ITERATIONS: int = int(os.getenv("MAX_TOOL_ITERATIONS", "3"))
 MAX_HISTORY_TURNS: int = int(os.getenv("MAX_HISTORY_TURNS", "8"))
-MAX_OUTPUT_TOKENS: int = int(os.getenv("MAX_OUTPUT_TOKENS", "512"))
+MAX_OUTPUT_TOKENS: int = int(os.getenv("MAX_OUTPUT_TOKENS", "640"))
 MODEL_TIMEOUT_SECONDS: float = float(os.getenv("MODEL_TIMEOUT_SECONDS", "120"))
 MODEL_WARMUP: bool = _bool_value("MODEL_WARMUP", True)
 RAG_TOP_K: int = int(os.getenv("RAG_TOP_K", "5"))

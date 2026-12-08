@@ -106,6 +106,7 @@ class CheckoutPreviewRequest(BaseModel):
     coupon_code: str | None = Field(default=None, max_length=50)
     product_id: str | None = Field(default=None, max_length=100)
     quantity: int | None = Field(default=None, ge=1, le=99)
+    size: str | None = Field(default=None, max_length=20)
 
 
 def _identity(request: Request, session_id: str) -> tuple[str | None, str]:
@@ -199,6 +200,7 @@ async def agent_checkout_preview(request: Request, body: CheckoutPreviewRequest)
             coupon_code=body.coupon_code,
             product_id=body.product_id,
             quantity=body.quantity,
+            size=body.size,
         )
     except PermissionError:
         raise HTTPException(status_code=403, detail="Bạn không có quyền sử dụng session này.")

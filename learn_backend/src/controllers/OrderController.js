@@ -20,6 +20,7 @@ const createAgentCheckoutPreview = async (req, res) => {
       shippingAddress: req.body.shippingAddress,
       paymentMethod: req.body.paymentMethod,
       couponCode: req.body.couponCode || null,
+      selection: req.body.items || [],
     });
     return res.status(201).json({
       status: "OK",

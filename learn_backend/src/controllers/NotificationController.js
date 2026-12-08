@@ -9,9 +9,11 @@ const getNotifications = async (req, res) => {
     const limit = Math.min(parseInt(req.query.limit) || 20, 50);
     const page = Math.max(parseInt(req.query.page) || 1, 1);
 
+    // Truyen vai tro hien tai de loc thong bao danh rieng cho admin/staff
     const result = await NotificationService.getUserNotifications(req.user.id, {
       limit,
       page,
+      role: req.user.role,
     });
 
     res.json({ status: "OK", ...result });
@@ -26,7 +28,7 @@ const getNotifications = async (req, res) => {
  */
 const getUnreadCount = async (req, res) => {
   try {
-    const count = await NotificationService.getUnreadCount(req.user.id);
+    const count = await NotificationService.getUnreadCount(req.user.id, req.user.role);
     res.json({ status: "OK", count });
   } catch (error) {
     res.status(500).json({ status: "ERR", message: error.message });
@@ -55,7 +57,7 @@ const markAsRead = async (req, res) => {
  */
 const markAllAsRead = async (req, res) => {
   try {
-    const updatedCount = await NotificationService.markAllAsRead(req.user.id);
+    const updatedCount = await NotificationService.markAllAsRead(req.user.id, req.user.role);
     res.json({
       status: "OK",
       message: `Đã đánh dấu đã đọc ${updatedCount} thông báo.`,

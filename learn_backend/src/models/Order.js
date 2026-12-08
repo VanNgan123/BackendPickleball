@@ -20,6 +20,8 @@ const orderSchema = new mongoose.Schema(
         },
         qty: { type: Number, required: true },
         price: { type: Number, required: true },
+        // Size khach da chon luc dat; rong neu san pham khong co size.
+        size: { type: String, default: "" },
       },
     ],
     shippingAddress: {

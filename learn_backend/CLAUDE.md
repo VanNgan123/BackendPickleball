@@ -5,9 +5,10 @@
 ## Quick Reference
 
 **Runtime**: Node.js, CommonJS (`require`/`module.exports`), Express v5  
-**Database**: MongoDB via Mongoose v8  
+**Database**: MongoDB via Mongoose v8 — must be a replica set (orders use transactions)  
 **Port**: 3001 (default)  
-**Entry point**: `src/server.js`
+**Entry point**: `src/index.js` (used by `npm start`/`npm run dev`) -> `require("./server")`  
+**Roles**: `customer`, `staff`, `admin` (no `manager`/`support`)
 
 ## Startup Sequence
 
@@ -50,7 +51,9 @@ res.status(4xx/5xx).json({ status: "ERR", message: "..." });
 ## Key Middleware (use as-is, do not duplicate)
 
 ```js
-const { authMiddleware, Admin } = require('./middleware/authMiddleware');
+const { authMiddleware, Admin, AdminOnly, Staff, requireRole } = require('./middleware/authMiddleware');
+// Staff = admin + staff (orders, reviews, chatbot config)
+// Admin / AdminOnly = admin only (products, categories, coupons, users, deletes)
 const { validateBody, validateParams } = require('./middleware/validateMiddleware');
 const { uploadProductImages, uploadUserAvatar, uploadCategoryImage, uploadReviewImages,
         handleMulterError, processUploadedImages, getImageUrl, getImageUrls, deleteImageFile }

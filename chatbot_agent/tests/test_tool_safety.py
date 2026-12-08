@@ -9,6 +9,7 @@ from src.agent_utils import (
     DISABLED_AGENT_TOOLS,
     SENSITIVE_TOOLS,
     build_confirmation_payload,
+    slim_tool_result_for_model,
 )
 
 
@@ -266,8 +267,15 @@ class ToolSafetyTest(unittest.IsolatedAsyncioTestCase):
         ).read_text(encoding="utf-8")
 
         self.assertIn("tool_result_message(call, model_tool_result)", agent_source)
-        self.assertIn('if key != "confirmation_token"', agent_source)
         self.assertNotIn("from google", agent_source)
+
+        # Token xác nhận phải bị loại khỏi payload trước khi nạp vào model.
+        slimmed = slim_tool_result_for_model(
+            "preview_order_from_cart",
+            {"confirmation_token": "secret-token", "total": 1_040_000},
+        )
+        self.assertNotIn("confirmation_token", slimmed)
+        self.assertEqual(slimmed["total"], 1_040_000)
 
 
 if __name__ == "__main__":

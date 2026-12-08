@@ -11,6 +11,10 @@ const productSchema = new mongoose.Schema(
         categories: [{ type: mongoose.Schema.Types.ObjectId, ref: "Category" }],
         image: [{ type: String }],
         stock: { type: Number, default: 0 },
+        // Danh sach size ban cho san pham nay (vd ["39","40","41"] hoac ["S","M","L"]).
+        // Rong = san pham khong co size (vot, bong, phu kien...) va giu nguyen hanh vi cu.
+        // Ton kho dung chung cho moi size, khong tach rieng tung size.
+        sizes: { type: [String], default: [] },
         specs: { type: Object },
     },
     { timestamps: true }

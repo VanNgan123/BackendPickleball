@@ -130,9 +130,14 @@ async def execute_preview_order_from_cart(
     payment_method: str = "COD",
     coupon_code: str | None = None,
     user_token: str | None = None,
+    items: list | None = None,
     **_kwargs,
 ) -> dict:
-    """Create a short-lived preview only; this does not create an order."""
+    """Create a short-lived preview only; this does not create an order.
+
+    `items` ([{product_id, size}]) = "Mua ngay": chi dat cac san pham da chon trong
+    cuoc chat; bo trong thi dat ca gio hang nhu truoc.
+    """
     if not user_token:
         return {"error": "Bạn cần đăng nhập để xem trước đơn hàng."}
     if not isinstance(shipping_address, dict):
@@ -144,6 +149,13 @@ async def execute_preview_order_from_cart(
     }
     if coupon_code:
         payload["couponCode"] = coupon_code
+    selection = [
+        {"productId": str(item.get("product_id")), "size": str(item.get("size") or "").strip()}
+        for item in (items or [])
+        if isinstance(item, dict) and item.get("product_id")
+    ]
+    if selection:
+        payload["items"] = selection
 
     try:
         async with httpx.AsyncClient(timeout=15.0) as client:
