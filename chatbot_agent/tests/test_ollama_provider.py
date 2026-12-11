@@ -136,5 +136,27 @@ class OllamaProviderTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response.text, "Xin chào")
 
 
+class OllamaWarmupTest(unittest.IsolatedAsyncioTestCase):
+    async def test_warmup_uses_same_num_ctx_as_chat(self):
+        # Warmup khac num_ctx thi Ollama nap model voi ngu canh khac, va cau hoi
+        # dau tien phai nap lai toan bo model (do duoc ~11s tren GTX 1650).
+        RecordingAsyncClient.instances.clear()
+        provider = OllamaChatProvider(model="qwen3.5:4b")
+        with patch("src.llm_provider.httpx.AsyncClient", RecordingAsyncClient):
+            await provider.warm_up()
+            await provider.generate(
+                messages=[{"role": "user", "content": "chào"}],
+                tools=[],
+                temperature=0.3,
+                max_output_tokens=16,
+            )
+
+        warm_url, warm = RecordingAsyncClient.instances[0].calls[0]
+        _, chat = RecordingAsyncClient.instances[1].calls[0]
+        self.assertTrue(warm_url.endswith("/api/generate"))
+        self.assertEqual(warm["json"]["options"]["num_ctx"], chat["json"]["options"]["num_ctx"])
+        self.assertEqual(warm["json"]["keep_alive"], chat["json"]["keep_alive"])
+
+
 if __name__ == "__main__":
     unittest.main()

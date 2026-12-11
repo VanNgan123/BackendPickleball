@@ -659,6 +659,7 @@ def _format_order_detail(result: dict[str, Any]) -> str:
 
 
 STRUCTURED_TOOL_FORMATTERS = {
+    "search_products": _format_product_search,
     "get_product_detail": _format_product_detail,
     "get_product_reviews": _format_product_reviews,
     "get_my_cart": _format_cart,
@@ -669,7 +670,73 @@ STRUCTURED_TOOL_FORMATTERS = {
 }
 
 
-def format_structured_tool_result(tool_name: str, result: Any) -> str | None:
+# Cau hoi TU VAN ve san pham: khach can loi giai thich, so sanh, ly do chon.
+# Voi nhung cau nay phai de model viet cau tra loi, khong dung cau dung san
+# tu _format_product_search (chi la mot dong dan vao danh sach san pham).
+# Cau TRA CUU thuan ("vot Joola", "gia vot Prova", "con hang khong") thi dung
+# ban dung san se nhanh hon mot luot goi model va khong co nguy co sai gia.
+_ADVISORY_PRODUCT_HINTS = (
+    "tu van", "nen mua", "nen chon", "nen lay", "minh nen", "toi nen",
+    "phu hop", "hop voi", "cho nguoi moi", "nguoi moi bat dau", "trinh do",
+    "so sanh", "khac nhau", "khac gi", "cai nao", "loai nao", "mau nao",
+    "goi y", "recommend", "co tot khong", "tot khong", "co nen",
+    "uu diem", "nhuoc diem", "danh gia the nao",
+)
+
+# Cau hoi co y dinh lam tiep sau khi tim (mua, them gio, ap ma, hoi ship, chon
+# size...): model can goi them tool hoac hoi lai khach, nen khong duoc dung lai
+# o cau dung san. Nhan nham o day chi lam mat phan tang toc, khong lam sai.
+_FOLLOWUP_INTENT_HINTS = (
+    "mua", "dat hang", "dat mua", "dat cho", "them vao", "vao gio", "gio hang",
+    "ma giam", "coupon", "voucher", "khuyen mai", "phi ship", "ship ve",
+    "van chuyen", "giao hang", "size", "thanh toan", "zalopay", "cod",
+)
+
+# Mac dinh ket qua cac tool nay duoc de model xu ly tiep (tim kiem thuong la
+# buoc 1 cua mot chuoi). Chi vong lap Agent moi duoc bat search_is_final, sau khi
+# da kiem tra next_action va noi dung cau hoi.
+_ADVISORY_SENSITIVE_TOOLS = ("search_products",)
+
+
+# Khach muon doi/xoa mot dong trong gio. Neu model goi get_my_cart truoc de lay
+# ID that thi phai de model di tiep toi update_cart_item, khong dung lai o cau
+# liet ke gio dung san (truoc day khach hoi "doi so luong" lai nhan ve danh sach gio).
+_CART_CHANGE_VERBS = ("doi", "sua", "cap nhat", "tang", "giam", "chinh", "dat lai", "de lai")
+_CART_REMOVE_HINTS = (
+    "xoa khoi gio", "bo khoi gio", "xoa san pham", "bo san pham", "xoa mon", "bo mon",
+)
+_QTY_TARGET_RE = re.compile(r"(thanh|len|xuong|con) ?[0-9]+")
+
+
+def is_cart_change_request(message: str | None) -> bool:
+    """Khách muốn đổi số lượng hoặc xóa sản phẩm trong giỏ."""
+    text = _strip_accents(normalize_text(message))
+    if not text:
+        return False
+    words = f" {text} "
+    if any(hint in text for hint in _CART_REMOVE_HINTS):
+        return True
+    if (" xoa " in words or " bo " in words) and ("khoi gio" in text or "trong gio" in text):
+        return True
+    has_verb = any(f" {verb} " in words for verb in _CART_CHANGE_VERBS)
+    return has_verb and ("so luong" in text or bool(_QTY_TARGET_RE.search(text)))
+
+
+def is_advisory_product_question(message: str | None) -> bool:
+    """Câu hỏi cần model giải thích hoặc làm tiếp, không trả lời bằng câu dựng sẵn."""
+    text = _strip_accents(normalize_text(message))
+    if not text:
+        return False
+    return any(hint in text for hint in _ADVISORY_PRODUCT_HINTS) or any(
+        hint in text for hint in _FOLLOWUP_INTENT_HINTS
+    )
+
+
+def format_structured_tool_result(
+    tool_name: str,
+    result: Any,
+    search_is_final: bool = False,
+) -> str | None:
     """Use a formatter registry after the model has already selected a tool."""
     if not isinstance(result, dict):
         return None
@@ -677,8 +744,81 @@ def format_structured_tool_result(tool_name: str, result: Any) -> str | None:
         return str(result["error"])
     if result.get("found") is False and result.get("message"):
         return str(result["message"])
+    if tool_name in _ADVISORY_SENSITIVE_TOOLS and not search_is_final:
+        return None
     formatter = STRUCTURED_TOOL_FORMATTERS.get(tool_name, lambda _result: None)
     return formatter(result)
+
+
+# ── Xác định dòng giỏ hàng cần sửa ─────────────────────────────────────────
+# Bo nho hoi thoai chi luu chu, khong luu ket qua tool, nen o luot sau model
+# khong con ID that va hay tu bia (vd "PJ758A" tu ten "Bo dau goi PJ 758A").
+# Truoc khi hoi xac nhan update_cart_item, runtime doi chieu voi gio that.
+_OBJECT_ID_RE = re.compile(r"^[0-9a-f]{24}$")
+
+
+def _compact(value: Any) -> str:
+    return re.sub(r"[^a-z0-9]", "", _strip_accents(normalize_text(str(value or ""))))
+
+
+def resolve_cart_line(
+    items: list[dict[str, Any]],
+    product_id: Any,
+    size: Any = "",
+) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
+    """Tìm đúng một dòng trong giỏ. Trả (dòng, các dòng ứng viên).
+
+    Thứ tự: khớp ID (kèm size nếu có) -> giỏ chỉ có 1 dòng -> tên chứa chuỗi
+    model đưa ra. Không chắc chắn thì trả None để hỏi lại khách, không đoán.
+    """
+    lines = [item for item in items or [] if isinstance(item, dict)]
+    wanted_id = str(product_id or "").strip()
+    wanted_size = str(size or "").strip()
+
+    by_id = [line for line in lines if str(line.get("product_id") or "") == wanted_id]
+    if wanted_size:
+        by_size = [line for line in by_id if str(line.get("size") or "") == wanted_size]
+        by_id = by_size or by_id
+    if len(by_id) == 1:
+        return by_id[0], by_id
+    if len(by_id) > 1:
+        return None, by_id
+    if len(lines) == 1:
+        return lines[0], lines
+
+    hint = _compact(wanted_id)
+    if len(hint) >= 3 and not _OBJECT_ID_RE.match(wanted_id.lower()):
+        by_name = [line for line in lines if hint in _compact(line.get("name"))]
+        if wanted_size:
+            by_name = [
+                line for line in by_name if str(line.get("size") or "") == wanted_size
+            ] or by_name
+        if len(by_name) == 1:
+            return by_name[0], by_name
+        if by_name:
+            return None, by_name
+    return None, lines
+
+
+def _cart_line_label(line: dict[str, Any]) -> str:
+    size = str(line.get("size") or "").strip()
+    size_note = f" (size {size})" if size else ""
+    return f"{line.get('name', 'Sản phẩm')}{size_note}"
+
+
+def cart_line_choice_message(candidates: list[dict[str, Any]]) -> str:
+    """Hỏi lại khách khi chưa xác định được dòng cần sửa."""
+    lines = [
+        f"- {_cart_line_label(line)} × {line.get('quantity', 0)}"
+        for line in candidates[:10]
+    ]
+    return "\n".join(
+        [
+            "Mình chưa xác định được sản phẩm cần đổi số lượng. Giỏ hàng của bạn đang có:",
+            *lines,
+            "Bạn muốn đổi số lượng sản phẩm nào, thành bao nhiêu?",
+        ]
+    )
 
 
 def build_confirmation_payload(
@@ -699,6 +839,16 @@ def build_confirmation_payload(
             f"Thêm {context.get('name', 'sản phẩm')} × "
             f"{args.get('quantity', 1)} vào giỏ hàng?"
         )
+    elif tool_name == "update_cart_item" and context:
+        new_qty = args.get("quantity", 0)
+        label = _cart_line_label(context)
+        if new_qty == 0:
+            message = f"Xóa {label} khỏi giỏ hàng?"
+        else:
+            message = (
+                f"Đổi số lượng {label} từ {context.get('quantity', 0)} "
+                f"thành {new_qty}?"
+            )
     elif tool_name == "create_order_from_preview" and context:
         def _confirm_line(item: dict[str, Any]) -> str:
             size = str(item.get("size") or "").strip()
