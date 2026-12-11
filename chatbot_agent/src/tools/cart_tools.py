@@ -18,6 +18,16 @@ def _auth_headers(user_token: str | None) -> dict:
     return {"Authorization": f"Bearer {token}"}
 
 
+def _backend_message(resp: httpx.Response, fallback: str) -> str:
+    """Lay cau thong bao nghiep vu backend tra ve ({status, message})."""
+    try:
+        data = resp.json()
+    except ValueError:
+        return fallback
+    message = data.get("message") if isinstance(data, dict) else None
+    return message.strip() if isinstance(message, str) and message.strip() else fallback
+
+
 def _cart_payload(product_id: str, quantity: int, size: str = "") -> dict:
     """Body gui len /api/cart. Chi kem `size` khi that su co, de san pham
     khong co size van gui dung dang cu."""
@@ -160,6 +170,10 @@ async def execute_update_cart_item(
             )
             if resp.status_code == 401:
                 return {"error": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại."}
+            if resp.status_code == 400:
+                # Backend tra loi nghiep vu ro rang (vd "San pham khong ton tai trong gio.").
+                # Khong boc thanh "Loi API" de khach khong bi bao nham la loi he thong.
+                return {"error": _backend_message(resp, "Không thể cập nhật giỏ hàng.")}
             resp.raise_for_status()
             if quantity == 0:
                 return {

@@ -111,10 +111,14 @@ class OllamaChatProvider:
         self.model = model
 
     async def warm_up(self) -> None:
+        # Phai cung num_ctx voi luc chat. Thieu num_ctx thi Ollama nap model voi
+        # ngu canh mac dinh (4096), roi cau hoi dau tien phai nap lai voi 8192
+        # (do duoc ~11s). Voi --reload, moi lan sua file .py la mat them lan nay.
         payload = {
             "model": self.model,
             "keep_alive": OLLAMA_KEEP_ALIVE,
             "stream": False,
+            "options": {"num_ctx": OLLAMA_NUM_CTX},
         }
         try:
             async with httpx.AsyncClient(timeout=MODEL_TIMEOUT_SECONDS) as client:

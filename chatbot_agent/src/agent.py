@@ -16,7 +16,11 @@ from src.agent_utils import (
     extract_product_cards,
     format_knowledge_context,
     friendly_tool_error,
+    cart_line_choice_message,
     format_structured_tool_result,
+    is_advisory_product_question,
+    is_cart_change_request,
+    resolve_cart_line,
     is_confirmation_message,
     is_knowledge_question,
     is_checkout_request,
@@ -479,6 +483,60 @@ class AgentRunner:
             confirmation=confirmation,
         )
 
+    async def _resolve_cart_update(
+        self,
+        args: dict[str, Any],
+        tool_results: list[tuple[str, dict[str, Any]]],
+        user_token: str,
+    ) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str | None]:
+        """Doi chieu de xuat update_cart_item voi gio that truoc khi hoi xac nhan.
+
+        Model khong con ID that o luot sau (bo nho chi luu chu) nen hay bia ID.
+        Lay dung product_id/size tu gio; khong xac dinh duoc thi hoi lai khach.
+        """
+        try:
+            quantity = int(args.get("quantity"))
+        except (TypeError, ValueError):
+            quantity = -1
+        if quantity < 0:
+            return None, None, "Bạn muốn đổi thành số lượng bao nhiêu?"
+
+        cart = next(
+            (
+                result
+                for name, result in reversed(tool_results)
+                if name == "get_my_cart" and isinstance(result, dict)
+            ),
+            None,
+        )
+        if cart is None:
+            cart = await self._execute_tool("get_my_cart", {}, user_token)
+        cart_error = self._format_tool_error(cart)
+        if cart_error:
+            return None, None, cart_error
+        items = cart.get("items") if isinstance(cart, dict) else None
+        if not items:
+            message = cart.get("message") if isinstance(cart, dict) else None
+            return None, None, str(message or "Giỏ hàng của bạn đang trống.")
+
+        line, candidates = resolve_cart_line(items, args.get("product_id"), args.get("size"))
+        if line is None:
+            return None, None, cart_line_choice_message(candidates or items)
+        if quantity == int(line.get("quantity") or 0):
+            return (
+                None,
+                None,
+                f"{line.get('name', 'Sản phẩm')} đã có số lượng {quantity} trong giỏ hàng rồi.",
+            )
+
+        resolved: dict[str, Any] = {
+            "product_id": str(line.get("product_id") or ""),
+            "quantity": quantity,
+        }
+        if str(line.get("size") or "").strip():
+            resolved["size"] = str(line["size"]).strip()
+        return resolved, line, None
+
     async def _prepare_sensitive_call(
         self,
         *,
@@ -490,6 +548,8 @@ class AgentRunner:
     ) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str | None]:
         pending_args = dict(call.args)
         confirmation_context: dict[str, Any] | None = None
+        if call.name == "update_cart_item":
+            return await self._resolve_cart_update(pending_args, tool_results, user_token)
         if call.name != "create_order_from_preview":
             return pending_args, None, None
 
@@ -787,6 +847,9 @@ class AgentRunner:
 
         tool_results: list[tuple[str, dict[str, Any]]] = []
         iteration = 0
+        # Model danh dau search_products voi next_action khac "view" nghia la con
+        # buoc tiep theo; khi do khong duoc tra loi bang cau dung san.
+        search_followup_expected = False
         while iteration < MAX_TOOL_ITERATIONS and response.tool_calls:
             messages.append(response.assistant_message)
             sensitive_call = next(
@@ -960,11 +1023,26 @@ class AgentRunner:
                     confirmation=confirmation,
                 )
 
+            search_followup_expected = search_followup_expected or any(
+                call.name == "search_products" and call.args.get("next_action") != "view"
+                for call in response.tool_calls
+            )
+            search_is_final = not search_followup_expected and not (
+                is_advisory_product_question(user_message)
+            )
+            cart_followup_expected = is_cart_change_request(user_message) and any(
+                name == "get_my_cart" and isinstance(result, dict) and result.get("items")
+                for name, result in tool_results
+            )
             formatted_results = [
-                format_structured_tool_result(name, result)
+                format_structured_tool_result(name, result, search_is_final)
                 for name, result in tool_results
             ]
-            if formatted_results and all(formatted_results):
+            if (
+                formatted_results
+                and all(formatted_results)
+                and not cart_followup_expected
+            ):
                 answer = "\n\n".join(str(item) for item in formatted_results)
                 products: list[dict[str, Any]] = []
                 for tool_name, tool_result in tool_results:
